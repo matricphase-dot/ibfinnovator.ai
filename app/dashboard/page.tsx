@@ -34,25 +34,36 @@ function DashboardContent() {
     e.preventDefault();
     if (!newTitle.trim()) return;
 
+    const titleClean = newTitle.trim();
+    if (titleClean.length < 2) {
+      toast.error("Project title must be at least 2 characters");
+      return;
+    }
+
     setSubmitting(true);
     try {
-      const ident = (newIdentifier.trim() || newTitle.slice(0, 3))
+      const ident = (newIdentifier.trim() || titleClean.slice(0, 3))
         .toUpperCase()
         .replace(/[^A-Z0-9]/g, "");
+      const desc = newDescription.trim();
+      const safeDescription =
+        desc.length >= 10
+          ? desc
+          : desc
+            ? `${desc} — engineering workspace for ${titleClean}.`
+            : `Core engineering workspace for ${titleClean}.`;
       const res = await fetch("/api/projects", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          title: newTitle.trim(),
-          name: newTitle.trim(),
-          description:
-            newDescription.trim() ||
-            `Core engineering workspace for ${newTitle.trim()}.`,
+          title: titleClean,
+          name: titleClean,
+          description: safeDescription,
           required_skills: ["Engineering", "Architecture", "Design"],
           domain: "Technology",
           stage: "BUILDING",
           identifier: ident || "INN",
-          workspace_id: currentWorkspace?.id,
+          ...(currentWorkspace?.id ? { workspace_id: currentWorkspace.id } : {}),
         }),
       });
 

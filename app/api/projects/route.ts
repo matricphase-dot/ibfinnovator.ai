@@ -2,11 +2,11 @@ import {NextRequest,NextResponse} from 'next/server';import {createClient,requir
 import { getActiveWorkspace } from "@/lib/workspace";
 
 const schema = z.object({
-  title: z.string().min(2).max(120),
-  name: z.string().min(2).max(120).optional(),
-  identifier: z.string().min(2).max(10).optional(),
+  title: z.string().trim().min(2).max(120),
+  name: z.string().trim().min(2).max(120).optional(),
+  identifier: z.string().trim().min(1).max(10).optional(),
   workspace_id: z.string().uuid().optional().nullable(),
-  description: z.string().min(10).max(10000).optional().default("Project workspace on Innovators.ai"),
+  description: z.string().trim().min(10).max(10000).optional().default("Project workspace on Innovators.ai"),
   required_skills: z.array(z.string()).min(1).max(20).optional().default(["Engineering", "Architecture"]),
   domain: z.string().max(80).optional().default("Technology"),
   stage: z.string().max(40).optional().default("BUILDING"),

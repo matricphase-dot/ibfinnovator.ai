@@ -30,6 +30,15 @@ export function toStatus(e: unknown): { status: number; message: string } {
     if (msg.length < 200 && !/constraint|violates|supabase|postgres|prisma|stack|at /i.test(msg))
       return { status: 400, message: msg };
   }
+  if (e && typeof e === "object") {
+    const pg = e as { code?: unknown; message?: unknown };
+    const code = typeof pg.code === "string" ? pg.code : "";
+    if (code === "42501") return { status: 403, message: "Permission denied" };
+    if (code === "23505") return { status: 409, message: "Already exists" };
+    if (code === "PGRST116") return { status: 404, message: "Not found" };
+    if (code === "22P02" || code === "23502" || code === "23514")
+      return { status: 400, message: "Invalid input" };
+  }
   return { status: 500, message: "Internal server error" };
 }
 
