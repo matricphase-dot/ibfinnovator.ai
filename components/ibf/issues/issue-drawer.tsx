@@ -333,16 +333,16 @@ export function IssueDrawer({
     : null;
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/65 backdrop-blur-xs animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/40 backdrop-blur-xs animate-in fade-in duration-200">
       {/* Click outside to close backdrop (only active when not fullscreen) */}
       {!isFullScreen && <div className="flex-1" onClick={onClose} />}
 
       {/* Side-Peek Issue Drawer Container */}
       <div
-        className={`${drawerWidthClass} h-full bg-[#080c14] border-l border-white/[0.08] shadow-2xl flex flex-col z-10 transition-all duration-200 overflow-hidden text-slate-100`}
+        className={`${drawerWidthClass} h-full bg-white border-l border-slate-200 shadow-2xl flex flex-col z-10 transition-all duration-200 overflow-hidden text-slate-900`}
       >
         {/* Top Header: ID + FullScreen + Copy + Close */}
-        <div className="px-6 py-3 border-b border-white/[0.06] flex items-center justify-between bg-[#0b101c]/80 backdrop-blur-md">
+        <div className="px-6 py-3 border-b border-slate-200 flex items-center justify-between bg-slate-50">
           <div className="flex items-center gap-3">
             <PlaneSequenceBadge
               identifier={projectIdentifier}
@@ -350,7 +350,7 @@ export function IssueDrawer({
               className="text-xs px-2.5 py-1"
             />
             {isSaving && (
-              <span className="flex items-center gap-1.5 text-[11px] text-cyan-400 font-medium">
+              <span className="flex items-center gap-1.5 text-[11px] text-cyan-700 font-medium">
                 <Loader2 size={12} className="animate-spin" />
                 Saving...
               </span>
@@ -362,7 +362,7 @@ export function IssueDrawer({
             <PlaneTooltip content={isFullScreen ? "Restore side drawer" : "Full screen view"}>
               <button
                 onClick={() => setIsFullScreen((prev) => !prev)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition"
+                className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 transition"
               >
                 {isFullScreen ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
               </button>
@@ -372,12 +372,12 @@ export function IssueDrawer({
             <PlaneTooltip content="Copy issue link">
               <button
                 onClick={handleCopyLink}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition flex items-center gap-1 text-xs"
+                className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 transition flex items-center gap-1 text-xs"
               >
                 {copied ? (
                   <>
-                    <Check size={14} className="text-emerald-400" />
-                    <span className="text-emerald-400 font-mono text-[11px]">Copied</span>
+                    <Check size={14} className="text-emerald-600" />
+                    <span className="text-emerald-600 font-mono text-[11px]">Copied</span>
                   </>
                 ) : (
                   <Copy size={14} />
@@ -390,19 +390,19 @@ export function IssueDrawer({
               <button
                 onClick={handleDelete}
                 disabled={isDeleting}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition"
+                className="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition"
               >
                 <Trash2 size={14} />
               </button>
             </PlaneTooltip>
 
-            <div className="h-4 w-[1px] bg-white/10 mx-1" />
+            <div className="h-4 w-[1px] bg-slate-200 mx-1" />
 
             {/* Close Button */}
             <PlaneTooltip content="Close drawer" shortcut="Esc">
               <button
                 onClick={onClose}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition"
+                className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 transition"
               >
                 <X size={16} />
               </button>
@@ -411,9 +411,9 @@ export function IssueDrawer({
         </div>
 
         {/* 2-Column Split: Content & Discussions (60%) vs Metadata (40%) */}
-        <div className="flex-1 overflow-y-auto grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-white/[0.06]">
+        <div className="flex-1 overflow-y-auto grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-slate-200">
           {/* LEFT PANEL: 60% Width */}
-          <div className="md:col-span-7 lg:col-span-7 p-6 flex flex-col gap-6 overflow-y-auto">
+          <div className="md:col-span-7 lg:col-span-7 p-6 flex flex-col gap-6 overflow-y-auto bg-white">
             {/* Title Input with Auto-Save */}
             <div>
               <input
@@ -436,24 +436,24 @@ export function IssueDrawer({
                   }
                 }}
                 placeholder="Issue title..."
-                className="w-full text-lg font-bold text-white bg-transparent border-none focus:outline-none focus:ring-0 placeholder-slate-600 leading-tight"
+                className="w-full text-lg font-bold text-slate-900 bg-transparent border-none focus:outline-none focus:ring-0 placeholder-slate-400 leading-tight"
               />
             </div>
 
             {/* Rich Markdown Description Editor */}
             <div className="flex flex-col gap-2">
               <div className="flex items-center justify-between">
-                <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
                   Description
                 </label>
-                <div className="flex items-center gap-1 p-0.5 bg-[#0e1626] border border-white/[0.06] rounded-lg text-[11px]">
+                <div className="flex items-center gap-1 p-0.5 bg-slate-100 border border-slate-200 rounded-lg text-[11px]">
                   <button
                     type="button"
                     onClick={() => setDescMode("write")}
                     className={`px-2 py-0.5 rounded flex items-center gap-1 transition ${
                       descMode === "write"
-                        ? "bg-cyan-400/20 text-cyan-300 font-bold"
-                        : "text-slate-400 hover:text-white"
+                        ? "bg-white text-cyan-700 font-bold shadow-2xs"
+                        : "text-slate-600 hover:text-slate-900"
                     }`}
                   >
                     <Edit3 size={11} />
@@ -464,8 +464,8 @@ export function IssueDrawer({
                     onClick={() => setDescMode("preview")}
                     className={`px-2 py-0.5 rounded flex items-center gap-1 transition ${
                       descMode === "preview"
-                        ? "bg-cyan-400/20 text-cyan-300 font-bold"
-                        : "text-slate-400 hover:text-white"
+                        ? "bg-white text-cyan-700 font-bold shadow-2xs"
+                        : "text-slate-600 hover:text-slate-900"
                     }`}
                   >
                     <Eye size={11} />
@@ -481,17 +481,17 @@ export function IssueDrawer({
                   onBlur={() => updateField({ description })}
                   placeholder="Add a detailed description, checklist items (- [ ]), or code blocks (Markdown supported)..."
                   rows={6}
-                  className="w-full p-3.5 rounded-xl bg-[#0b101c] border border-white/[0.08] text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-cyan-400/50 resize-y leading-relaxed transition font-mono"
+                  className="w-full p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-cyan-500 resize-y leading-relaxed transition font-mono"
                 />
               ) : (
-                <div className="w-full p-3.5 rounded-xl bg-[#0b101c] border border-white/[0.08] min-h-[140px]">
+                <div className="w-full p-3.5 rounded-xl bg-slate-50 border border-slate-200 min-h-[140px]">
                   <MarkdownPreview content={description} />
                 </div>
               )}
             </div>
 
             {/* Subtasks Checklist */}
-            <div className="pt-2 border-t border-white/[0.06]">
+            <div className="pt-2 border-t border-slate-200">
               <IssueSubtasks
                 parentIssueId={issue.id}
                 projectId={projectId}
@@ -501,14 +501,14 @@ export function IssueDrawer({
             </div>
 
             {/* Discussions & Activity Switcher Tabs */}
-            <div className="pt-4 border-t border-white/[0.06] flex flex-col gap-4">
-              <div className="flex items-center gap-2 border-b border-white/[0.06] pb-2">
+            <div className="pt-4 border-t border-slate-200 flex flex-col gap-4">
+              <div className="flex items-center gap-2 border-b border-slate-200 pb-2">
                 <button
                   onClick={() => setActiveTab("comments")}
                   className={`px-3 py-1 text-xs font-semibold rounded-lg transition ${
                     activeTab === "comments"
-                      ? "bg-cyan-400/10 text-cyan-300 font-bold"
-                      : "text-slate-400 hover:text-white"
+                      ? "bg-cyan-50 text-cyan-700 font-bold border border-cyan-200"
+                      : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
                   Discussions
@@ -517,8 +517,8 @@ export function IssueDrawer({
                   onClick={() => setActiveTab("activity")}
                   className={`px-3 py-1 text-xs font-semibold rounded-lg transition ${
                     activeTab === "activity"
-                      ? "bg-cyan-400/10 text-cyan-300 font-bold"
-                      : "text-slate-400 hover:text-white"
+                      ? "bg-cyan-50 text-cyan-700 font-bold border border-cyan-200"
+                      : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
                   Activity Audit
@@ -534,14 +534,14 @@ export function IssueDrawer({
           </div>
 
           {/* RIGHT PANEL: Metadata Inspector (40% Width) */}
-          <div className="md:col-span-5 lg:col-span-5 p-5 bg-[#070b12] flex flex-col gap-5 text-xs">
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+          <div className="md:col-span-5 lg:col-span-5 p-5 bg-slate-50 flex flex-col gap-5 text-xs">
+            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
               Properties
             </span>
 
             {/* State */}
             <div className="flex flex-col gap-1.5">
-              <label className="text-slate-400 text-[11px]">State</label>
+              <label className="text-slate-600 text-[11px]">State</label>
               <StateSelect
                 value={state}
                 onChange={(s) => {
@@ -553,7 +553,7 @@ export function IssueDrawer({
 
             {/* Priority */}
             <div className="flex flex-col gap-1.5">
-              <label className="text-slate-400 text-[11px]">Priority</label>
+              <label className="text-slate-600 text-[11px]">Priority</label>
               <PrioritySelect
                 value={priority}
                 onChange={(p) => {
@@ -565,8 +565,8 @@ export function IssueDrawer({
 
             {/* Assignee */}
             <div className="flex flex-col gap-1.5">
-              <label className="text-slate-400 text-[11px] flex items-center gap-1">
-                <User size={12} className="text-cyan-400" />
+              <label className="text-slate-600 text-[11px] flex items-center gap-1">
+                <User size={12} className="text-cyan-700" />
                 Assignee
               </label>
               <select
@@ -576,7 +576,7 @@ export function IssueDrawer({
                   setAssigneeId(val || "");
                   updateField({ assignee_id: val });
                 }}
-                className="w-full px-3 py-2 bg-[#0e1626] border border-white/[0.08] rounded-xl text-xs text-white focus:outline-none focus:ring-1 focus:ring-cyan-300 cursor-pointer"
+                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-cyan-500 cursor-pointer"
               >
                 <option value="">Unassigned</option>
                 {allMembers.map((m) => (
@@ -589,7 +589,7 @@ export function IssueDrawer({
 
             {/* Sprint (Cycle) */}
             <div className="flex flex-col gap-1.5">
-              <label className="text-slate-400 text-[11px]">Cycle / Sprint</label>
+              <label className="text-slate-600 text-[11px]">Cycle / Sprint</label>
               <select
                 value={cycleId}
                 onChange={(e) => {
@@ -597,7 +597,7 @@ export function IssueDrawer({
                   setCycleId(val || "");
                   updateField({ cycle_id: val });
                 }}
-                className="w-full px-3 py-2 bg-[#0e1626] border border-white/[0.08] rounded-xl text-xs text-white focus:outline-none focus:ring-1 focus:ring-cyan-300 cursor-pointer"
+                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-cyan-500 cursor-pointer"
               >
                 <option value="">No Cycle (Backlog)</option>
                 {cycles.map((c) => (
@@ -610,8 +610,8 @@ export function IssueDrawer({
 
             {/* Module (Epic) */}
             <div className="flex flex-col gap-1.5">
-              <label className="text-slate-400 text-[11px] flex items-center gap-1">
-                <Layers size={12} className="text-cyan-400" />
+              <label className="text-slate-600 text-[11px] flex items-center gap-1">
+                <Layers size={12} className="text-cyan-700" />
                 Module / Epic
               </label>
               <select
@@ -621,7 +621,7 @@ export function IssueDrawer({
                   setModuleId(val || "");
                   updateField({ module_id: val });
                 }}
-                className="w-full px-3 py-2 bg-[#0e1626] border border-white/[0.08] rounded-xl text-xs text-white focus:outline-none focus:ring-1 focus:ring-cyan-300 cursor-pointer"
+                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-cyan-500 cursor-pointer"
               >
                 <option value="">No Module</option>
                 {allModules.map((m) => (
@@ -634,8 +634,8 @@ export function IssueDrawer({
 
             {/* Story Points (Estimate) */}
             <div className="flex flex-col gap-1.5">
-              <label className="text-slate-400 text-[11px] flex items-center gap-1">
-                <Hash size={12} className="text-cyan-400" />
+              <label className="text-slate-600 text-[11px] flex items-center gap-1">
+                <Hash size={12} className="text-cyan-700" />
                 Estimate Points
               </label>
               <div className="flex items-center gap-1.5 flex-wrap">
@@ -650,8 +650,8 @@ export function IssueDrawer({
                     }}
                     className={`px-2.5 py-1 rounded-lg font-mono text-xs font-semibold transition ${
                       estimatePoints === pts
-                        ? "bg-cyan-400 text-slate-950 font-bold"
-                        : "bg-white/5 text-slate-300 hover:bg-white/10 border border-white/5"
+                        ? "bg-cyan-600 text-white font-bold"
+                        : "bg-white text-slate-700 hover:bg-slate-100 border border-slate-200"
                     }`}
                   >
                     {pts}
@@ -662,8 +662,8 @@ export function IssueDrawer({
 
             {/* Due Date */}
             <div className="flex flex-col gap-1.5">
-              <label className="text-slate-400 text-[11px] flex items-center gap-1">
-                <Calendar size={12} className="text-cyan-400" />
+              <label className="text-slate-600 text-[11px] flex items-center gap-1">
+                <Calendar size={12} className="text-cyan-700" />
                 Due Date
               </label>
               <input
@@ -673,14 +673,14 @@ export function IssueDrawer({
                   setDueDate(e.target.value);
                   updateField({ due_date: e.target.value || null });
                 }}
-                className="w-full px-3 py-2 bg-[#0e1626] border border-white/[0.08] rounded-xl text-xs text-white focus:outline-none focus:ring-1 focus:ring-cyan-300 cursor-pointer"
+                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-cyan-500 cursor-pointer"
               />
             </div>
 
             {/* Labels */}
-            <div className="flex flex-col gap-2 pt-2 border-t border-white/[0.06]">
-              <label className="text-slate-400 text-[11px] flex items-center gap-1">
-                <Tag size={12} className="text-cyan-400" />
+            <div className="flex flex-col gap-2 pt-2 border-t border-slate-200">
+              <label className="text-slate-600 text-[11px] flex items-center gap-1">
+                <Tag size={12} className="text-cyan-700" />
                 Labels
               </label>
               <div className="flex items-center gap-1.5 flex-wrap">
@@ -695,7 +695,7 @@ export function IssueDrawer({
                         type="button"
                         onClick={() => toggleLabel(lbl)}
                         className={`text-[11px] font-medium px-2 py-0.5 rounded-md border transition ${
-                          active ? "opacity-100 ring-1 ring-white/30" : "opacity-50 hover:opacity-80"
+                          active ? "opacity-100 ring-1 ring-slate-400" : "opacity-60 hover:opacity-90"
                         }`}
                         style={{
                           backgroundColor: `${lbl.color}20`,
@@ -712,10 +712,10 @@ export function IssueDrawer({
             </div>
 
             {/* Audit / Stamp Info */}
-            <div className="pt-3 mt-auto border-t border-white/[0.06] flex flex-col gap-1 text-[11px] text-slate-500 font-mono">
+            <div className="pt-3 mt-auto border-t border-slate-200 flex flex-col gap-1 text-[11px] text-slate-500 font-mono">
               {createdAtFormatted && (
                 <div className="flex items-center gap-1">
-                  <Clock size={11} className="text-slate-600" />
+                  <Clock size={11} className="text-slate-400" />
                   <span>Created: {createdAtFormatted}</span>
                 </div>
               )}

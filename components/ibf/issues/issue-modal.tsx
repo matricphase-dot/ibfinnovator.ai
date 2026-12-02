@@ -174,22 +174,22 @@ export function IssueModal({
   return (
     <div
       onKeyDown={handleKeyDown}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-150"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs animate-in fade-in duration-150"
     >
-      <div className="w-full max-w-lg bg-[#0e1626] border border-white/10 rounded-2xl p-6 shadow-2xl relative text-slate-100">
+      <div className="w-full max-w-lg bg-white border border-slate-200 rounded-2xl p-6 shadow-2xl relative text-slate-900">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-white/5 transition"
+          className="absolute top-4 right-4 p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition"
         >
           <X size={18} />
         </button>
 
         <div className="flex items-center gap-2 mb-4">
-          <h2 className="text-base font-bold text-white">
+          <h2 className="text-base font-bold text-slate-900">
             {isEditing ? "Edit Issue" : "Create New Issue"}
           </h2>
           {isEditing && issue && (
-            <span className="font-mono text-xs px-2 py-0.5 rounded-md bg-cyan-300/10 text-cyan-300 border border-cyan-300/20 font-bold">
+            <span className="font-mono text-xs px-2 py-0.5 rounded-md bg-cyan-50 text-cyan-700 border border-cyan-200 font-bold">
               {issue.project_identifier || "INN"}-{issue.sequence_id}
             </span>
           )}
@@ -210,7 +210,7 @@ export function IssueModal({
               placeholder="Issue title (e.g. Implement GitHub OAuth)"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-[#080d18] border border-white/10 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-cyan-300 transition"
+              className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-cyan-500 transition"
             />
           </div>
 
@@ -220,12 +220,12 @@ export function IssueModal({
               placeholder="Description (markdown supported)..."
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full px-3.5 py-2.5 bg-[#080d18] border border-white/10 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-cyan-300 transition resize-none leading-relaxed"
+              className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-cyan-500 transition resize-none leading-relaxed"
             />
           </div>
 
           {/* Properties Bar: State, Priority, Sprint Cycle, Due Date */}
-          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-white/[0.06]">
+          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200">
             <div>
               <StateSelect value={state} onChange={setState} />
             </div>
@@ -239,7 +239,7 @@ export function IssueModal({
                 <select
                   value={cycleId}
                   onChange={(e) => setCycleId(e.target.value)}
-                  className="appearance-none px-3 py-1.5 bg-[#0f172a] border border-white/10 rounded-lg text-xs font-medium text-slate-200 hover:border-white/20 focus:outline-none focus:ring-1 focus:ring-cyan-300 cursor-pointer"
+                  className="appearance-none px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-800 hover:border-slate-400 focus:outline-none focus:ring-1 focus:ring-cyan-500 cursor-pointer"
                 >
                   <option value="">No Sprint</option>
                   {cycles.map((c) => (
@@ -256,20 +256,20 @@ export function IssueModal({
                 type="date"
                 value={dueDate}
                 onChange={(e) => setDueDate(e.target.value)}
-                className="px-2.5 py-1.5 bg-[#0f172a] border border-white/10 rounded-lg text-xs text-slate-300 focus:outline-none focus:ring-1 focus:ring-cyan-300 cursor-pointer"
+                className="px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs text-slate-700 focus:outline-none focus:ring-1 focus:ring-cyan-500 cursor-pointer"
               />
             </div>
           </div>
 
-          {error && <p className="text-xs text-rose-400 mt-2">{error}</p>}
+          {error && <p className="text-xs text-rose-600 mt-2">{error}</p>}
 
-          <div className="flex items-center justify-between gap-2.5 pt-4 border-t border-white/[0.06]">
+          <div className="flex items-center justify-between gap-2.5 pt-4 border-t border-slate-200">
             {isEditing ? (
               <button
                 type="button"
                 disabled={deleting}
                 onClick={handleDelete}
-                className="px-3 py-2 text-xs font-semibold text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 rounded-xl transition flex items-center gap-1.5 disabled:opacity-50"
+                className="px-3 py-2 text-xs font-semibold text-rose-600 hover:text-rose-700 hover:bg-rose-50 rounded-xl transition flex items-center gap-1.5 disabled:opacity-50"
               >
                 {deleting ? (
                   <Loader2 size={13} className="animate-spin" />
@@ -290,7 +290,7 @@ export function IssueModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 text-xs font-semibold text-slate-400 hover:text-white hover:bg-white/5 rounded-xl transition"
+                className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition"
               >
                 Cancel
               </button>
@@ -299,7 +299,7 @@ export function IssueModal({
                   type="button"
                   disabled={loading || !title.trim()}
                   onClick={() => submitIssue(true)}
-                  className="px-3 py-2 text-xs font-semibold text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl transition disabled:opacity-50"
+                  className="px-3 py-2 text-xs font-semibold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 border border-slate-200 rounded-xl transition disabled:opacity-50"
                 >
                   Create & Next
                 </button>
@@ -307,7 +307,7 @@ export function IssueModal({
               <button
                 type="submit"
                 disabled={loading || !title.trim()}
-                className="px-4 py-2 text-xs font-bold bg-cyan-300 text-slate-950 hover:bg-cyan-200 rounded-xl transition disabled:opacity-50 flex items-center gap-1.5 shadow-sm"
+                className="btn btn-primary text-xs py-2 disabled:opacity-50"
               >
                 {loading && <Loader2 size={14} className="animate-spin" />}
                 {isEditing ? "Save Changes" : "Create Issue"}

@@ -11,7 +11,18 @@ import {
   PanelLeftClose,
   PanelLeft,
   Sparkles,
+  MessageSquare,
+  Users,
+  CalendarDays,
+  FileCheck2,
+  Bookmark,
+  BarChart3,
+  UserCircle2,
+  BriefcaseBusiness,
+  Compass,
+  Settings,
 } from "lucide-react";
+import { MARKETING_ORIGIN } from "@/lib/auth/domain";
 import { IbfWorkspaceSwitcher } from "./ibf-workspace-switcher";
 import { IbfProjectTree } from "./ibf-project-tree";
 import { IbfUserMenu } from "./ibf-user-menu";
@@ -73,45 +84,148 @@ export function IbfSidebar({
   const isFounder =
     userProfile?.role === "FOUNDER" || userProfile?.role === "SUPER_ADMIN";
 
-  const globalViews = [
-    ...(isFounder
-      ? [
-          {
-            id: "founder",
-            label: "Founder Hub",
-            href: "/founder",
-            icon: Sparkles,
-            isActive: pathname === "/founder",
-          },
-        ]
-      : []),
+  const isPathActive = (href: string) =>
+    pathname === href || (href !== "/dashboard" && pathname.startsWith(`${href}/`));
+
+  const navGroups = [
     {
-      id: "home",
-      label: isFounder ? "Workspace" : "Home / Overview",
-      href: "/dashboard",
-      icon: Home,
-      isActive: pathname === "/dashboard",
+      title: "Workspace",
+      items: [
+        ...(isFounder
+          ? [
+              {
+                id: "founder",
+                label: "Founder Hub",
+                href: "/founder",
+                icon: Sparkles,
+                isActive: isPathActive("/founder"),
+                external: false,
+              },
+            ]
+          : []),
+        {
+          id: "home",
+          label: isFounder ? "Workspace" : "Home / Overview",
+          href: "/dashboard",
+          icon: Home,
+          isActive: pathname === "/dashboard",
+          external: false,
+        },
+        {
+          id: "problem-statements",
+          label: "Problem Bank",
+          href: "/problem-statements",
+          icon: Lightbulb,
+          isActive: isPathActive("/problem-statements"),
+          external: false,
+        },
+        {
+          id: "your-issues",
+          label: "Your Issues",
+          href: "/your-issues",
+          icon: Flag,
+          isActive: isPathActive("/your-issues"),
+          external: false,
+        },
+        {
+          id: "notifications",
+          label: "Notifications",
+          href: "/notifications",
+          icon: Bell,
+          isActive: isPathActive("/notifications"),
+          external: false,
+        },
+      ],
     },
     {
-      id: "problem-statements",
-      label: "Problem Bank",
-      href: "/problem-statements",
-      icon: Lightbulb,
-      isActive: pathname === "/problem-statements",
+      title: "Collaborate",
+      items: [
+        {
+          id: "chat",
+          label: "Team Chat",
+          href: "/chat",
+          icon: MessageSquare,
+          isActive: isPathActive("/chat"),
+          external: false,
+        },
+        {
+          id: "team",
+          label: "Team Rooms",
+          href: "/team",
+          icon: Users,
+          isActive: isPathActive("/team"),
+          external: false,
+        },
+        {
+          id: "meetings",
+          label: "Meetings",
+          href: "/meetings",
+          icon: CalendarDays,
+          isActive: isPathActive("/meetings"),
+          external: false,
+        },
+        {
+          id: "applications",
+          label: "Applications",
+          href: "/applications",
+          icon: FileCheck2,
+          isActive: isPathActive("/applications"),
+          external: false,
+        },
+        {
+          id: "bookmarks",
+          label: "Bookmarks",
+          href: "/bookmarks",
+          icon: Bookmark,
+          isActive: isPathActive("/bookmarks"),
+          external: false,
+        },
+        {
+          id: "analytics",
+          label: "Analytics",
+          href: "/analytics",
+          icon: BarChart3,
+          isActive: isPathActive("/analytics"),
+          external: false,
+        },
+      ],
     },
     {
-      id: "your-issues",
-      label: "Your Issues",
-      href: "/your-issues",
-      icon: Flag,
-      isActive: pathname === "/your-issues",
-    },
-    {
-      id: "notifications",
-      label: "Notifications",
-      href: "/notifications",
-      icon: Bell,
-      isActive: pathname === "/notifications",
+      title: "Profile & Directory",
+      items: [
+        {
+          id: "profile",
+          label: "My Profile",
+          href: "/profile",
+          icon: UserCircle2,
+          isActive: pathname === "/profile",
+          external: false,
+        },
+        {
+          id: "portfolio",
+          label: "Portfolio Builder",
+          href: "/profile/edit",
+          icon: BriefcaseBusiness,
+          isActive: isPathActive("/profile/edit"),
+          external: false,
+        },
+        {
+          id: "explore-projects",
+          label: "Explore Projects",
+          href: `${MARKETING_ORIGIN}/projects`,
+          icon: Compass,
+          isActive: false,
+          external: true,
+        },
+        {
+          id: "settings",
+          label: "Settings",
+          href: "/settings",
+          icon: Settings,
+          isActive: isPathActive("/settings"),
+          external: false,
+        },
+      ],
     },
   ];
 
@@ -147,30 +261,38 @@ export function IbfSidebar({
 
         {/* 2. GLOBAL VIEWS */}
         <div className="space-y-0.5">
-          {!isCollapsed && (
-            <p className="px-2 pt-2 pb-1 text-[11px] font-mono uppercase tracking-wider text-slate-500 font-bold">
-              Global Views
-            </p>
-          )}
-
-          {globalViews.map((item) => {
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.id}
-                href={item.href}
-                className={`flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-xs font-semibold transition ${
+          {navGroups.map((group) => (
+            <div key={group.title} className="space-y-0.5 pt-2 first:pt-0">
+              {!isCollapsed && (
+                <p className="px-2 pt-1 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-500 font-bold">
+                  {group.title}
+                </p>
+              )}
+              {group.items.map((item) => {
+                const Icon = item.icon;
+                const cls = `flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold transition ${
                   item.isActive
                     ? "bg-cyan-50 text-cyan-700 font-bold border border-cyan-200 shadow-xs"
                     : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
-                } ${isCollapsed ? "justify-center px-1" : ""}`}
-                title={item.label}
-              >
-                <Icon size={16} className={item.isActive ? "text-cyan-600" : "opacity-80"} />
-                {!isCollapsed && <span>{item.label}</span>}
-              </Link>
-            );
-          })}
+                } ${isCollapsed ? "justify-center px-1 py-2" : ""}`;
+                const inner = (
+                  <>
+                    <Icon size={15} className={item.isActive ? "text-cyan-600 flex-shrink-0" : "opacity-80 flex-shrink-0"} />
+                    {!isCollapsed && <span className="truncate">{item.label}</span>}
+                  </>
+                );
+                return item.external ? (
+                  <a key={item.id} href={item.href} className={cls} title={item.label}>
+                    {inner}
+                  </a>
+                ) : (
+                  <Link key={item.id} href={item.href} className={cls} title={item.label}>
+                    {inner}
+                  </Link>
+                );
+              })}
+            </div>
+          ))}
         </div>
 
         {/* 3. PROJECTS TREE */}

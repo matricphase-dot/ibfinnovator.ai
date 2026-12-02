@@ -33,15 +33,15 @@ export const PlaneButton = forwardRef<HTMLButtonElement, PlaneButtonProps>(
     // 8-State styling: default, hover, focus-visible, active, disabled, loading
     const variantStyles: Record<PlaneButtonVariant, string> = {
       primary:
-        "bg-[#00f5d4] text-slate-950 font-bold hover:bg-[#2bfde1] active:bg-[#00d6b9] shadow-sm shadow-[#00f5d4]/20 border border-[#00f5d4]/40 focus-visible:ring-2 focus-visible:ring-[#00f5d4] focus-visible:ring-offset-1 focus-visible:ring-offset-[#080c14]",
+        "bg-[#0891b2] text-white font-bold hover:bg-[#0e7490] active:bg-[#155e75] shadow-xs border border-[#0891b2] focus-visible:ring-2 focus-visible:ring-[#0891b2] focus-visible:ring-offset-1 focus-visible:ring-offset-white",
       secondary:
-        "bg-[#131f38] text-slate-100 hover:bg-[#182645] hover:text-white active:bg-[#1e2f54] border border-white/[0.12] hover:border-white/[0.20] focus-visible:ring-2 focus-visible:ring-[#00f5d4] focus-visible:ring-offset-1 focus-visible:ring-offset-[#080c14]",
+        "bg-white text-slate-800 hover:bg-slate-50 hover:text-slate-900 active:bg-slate-100 border border-slate-300 hover:border-slate-400 focus-visible:ring-2 focus-visible:ring-[#0891b2] focus-visible:ring-offset-1 focus-visible:ring-offset-white",
       outline:
-        "bg-transparent text-slate-200 hover:bg-white/[0.06] hover:text-white active:bg-white/[0.10] border border-white/[0.16] hover:border-white/[0.30] focus-visible:ring-2 focus-visible:ring-[#00f5d4]",
+        "bg-transparent text-slate-700 hover:bg-slate-100 hover:text-slate-900 active:bg-slate-200 border border-slate-300 hover:border-slate-400 focus-visible:ring-2 focus-visible:ring-[#0891b2]",
       ghost:
-        "bg-transparent text-slate-300 hover:bg-white/[0.06] hover:text-white active:bg-white/[0.10] border border-transparent focus-visible:ring-2 focus-visible:ring-[#00f5d4]",
+        "bg-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900 active:bg-slate-200 border border-transparent focus-visible:ring-2 focus-visible:ring-[#0891b2]",
       danger:
-        "bg-rose-500/15 text-rose-300 hover:bg-rose-500/25 hover:text-rose-200 active:bg-rose-500/35 border border-rose-500/30 focus-visible:ring-2 focus-visible:ring-rose-500",
+        "bg-rose-50 text-rose-700 hover:bg-rose-100 hover:text-rose-800 active:bg-rose-200 border border-rose-200 focus-visible:ring-2 focus-visible:ring-rose-500",
     };
 
     const sizeStyles: Record<PlaneButtonSize, string> = {

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireUser } from "@/lib/supabase/server";
+import { apiError } from "@/lib/api";
 
 export async function GET(req: Request) {
   try {
@@ -53,10 +54,7 @@ export async function GET(req: Request) {
     if (error) throw error;
 
     return NextResponse.json({ issues: data || [] });
-  } catch (err: any) {
-    return NextResponse.json(
-      { error: err.message || "Failed to query issues" },
-      { status: 500 }
-    );
+  } catch (err: unknown) {
+    return apiError(err, "GET /api/issues");
   }
 }

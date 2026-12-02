@@ -49,11 +49,11 @@ export function PlaneTooltip({
 
       {visible && (
         <div
-          className={`absolute z-50 pointer-events-none whitespace-nowrap px-2 py-1 rounded-[6px] bg-[#070b13] border border-white/[0.14] text-[11px] font-medium text-slate-200 shadow-xl shadow-black/80 flex items-center gap-1.5 animate-in fade-in zoom-in-95 duration-100 ${positionClasses[position]}`}
+          className={`absolute z-50 pointer-events-none whitespace-nowrap px-2 py-1 rounded-[6px] bg-slate-900 border border-slate-700 text-[11px] font-medium text-white shadow-lg flex items-center gap-1.5 animate-in fade-in zoom-in-95 duration-100 ${positionClasses[position]}`}
         >
           <span>{content}</span>
           {shortcut && (
-            <kbd className="font-mono text-[9px] px-1 py-0.2 rounded bg-white/[0.08] text-slate-400 border border-white/10 uppercase">
+            <kbd className="font-mono text-[9px] px-1 py-0.2 rounded bg-white/15 text-slate-200 border border-white/20 uppercase">
               {shortcut}
             </kbd>
           )}

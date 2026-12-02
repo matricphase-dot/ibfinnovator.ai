@@ -319,14 +319,14 @@ export default function Meetings() {
         </div>
 
         {error && (
-          <p className="mt-5 p-3 border border-red-400/20 bg-red-400/[.06] text-red-300 rounded-xl">
+          <p className="mt-5 p-3 border border-rose-200 bg-rose-50 text-rose-700 rounded-xl text-sm">
             {error}
           </p>
         )}
 
         {loading ? (
           <div className="grid place-items-center py-32">
-            <Loader2 className="animate-spin text-cyan-300" />
+            <Loader2 className="animate-spin text-cyan-600" />
           </div>
         ) : meetings.length ? (
           <div className="grid md:grid-cols-2 gap-4 mt-8">
@@ -348,37 +348,37 @@ export default function Meetings() {
 
               return (
                 <article
-                  className="bg-[#0d1728]/90 backdrop-blur-xl border border-white/10 rounded-2xl p-5 shadow-xl shadow-black/10"
+                  className="bg-white border border-slate-200 rounded-2xl p-5 shadow-2xs"
                   key={meeting.id}
                 >
                   <div className="flex gap-3">
-                    <span className="h-11 w-11 shrink-0 rounded-xl bg-cyan-300/10 text-cyan-300 grid place-items-center">
+                    <span className="h-11 w-11 shrink-0 rounded-xl bg-cyan-50 border border-cyan-200 text-cyan-700 grid place-items-center">
                       <CalendarDays />
                     </span>
                     <div>
-                      <b className="text-white">{meeting.title}</b>
+                      <b className="text-slate-900">{meeting.title}</b>
                       <p className="text-xs text-slate-500 mt-1">
                         {meeting.project?.title || 'IBF collaboration'}
                       </p>
                     </div>
                     {isInvite && (
-                      <span className="ml-auto pill bg-cyan-300/10 text-cyan-300">
+                      <span className="ml-auto pill bg-cyan-50 text-cyan-700 border border-cyan-200">
                         {statusLabel(meeting.my_status)}
                       </span>
                     )}
                   </div>
 
-                  <p className="mt-5 text-sm text-slate-400">
+                  <p className="mt-5 text-sm text-slate-600">
                     {meeting.description || 'No description provided.'}
                   </p>
                   <p className="mt-3 text-xs text-slate-500">
                     Organized by{' '}
-                    <span className="text-slate-300">
+                    <span className="text-slate-700 font-medium">
                       {organizer?.name || 'IBF member'}
                     </span>
                   </p>
 
-                  <div className="mt-5 pt-4 border-t border-white/[.07] flex flex-wrap gap-4 text-xs text-slate-500">
+                  <div className="mt-5 pt-4 border-t border-slate-200 flex flex-wrap gap-4 text-xs text-slate-500">
                     <span className="flex gap-1.5">
                       <Clock size={14} />
                       {new Date(meeting.starts_at).toLocaleString()} –{' '}
@@ -391,7 +391,7 @@ export default function Meetings() {
                   </div>
 
                   <div className="mt-4">
-                    <p className="text-xs font-bold text-slate-400 flex items-center gap-1.5">
+                    <p className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
                       <UserRound size={14} /> Attendees
                     </p>
                     {attendees.length ? (
@@ -399,7 +399,7 @@ export default function Meetings() {
                         {attendees.map((attendee) => (
                           <li
                             key={attendee.user_id}
-                            className="flex items-center text-sm text-slate-400"
+                            className="flex items-center text-sm text-slate-700"
                           >
                             <span>
                               {attendee.profile?.name ||
@@ -407,7 +407,7 @@ export default function Meetings() {
                                   ? 'You'
                                   : 'IBF member')}
                             </span>
-                            <span className="ml-auto text-xs text-cyan-300">
+                            <span className="ml-auto text-xs font-mono text-cyan-700">
                               {statusLabel(attendee.status)}
                             </span>
                           </li>
@@ -439,7 +439,7 @@ export default function Meetings() {
                         type="button"
                         disabled={respondingId === meeting.id}
                         onClick={() => void respond(meeting.id, 'DECLINED')}
-                        className="btn flex-1 border border-white/10"
+                        className="btn btn-secondary flex-1"
                       >
                         <X size={15} /> Decline
                       </button>
@@ -459,7 +459,7 @@ export default function Meetings() {
                         type="button"
                         disabled={cancellingId === meeting.id}
                         onClick={() => void cancelMeeting(meeting.id)}
-                        className="btn flex-1 border border-red-400/20 text-red-300"
+                        className="btn flex-1 border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100"
                       >
                         {cancellingId === meeting.id ? (
                           <Loader2 size={15} className="animate-spin" />
@@ -475,34 +475,34 @@ export default function Meetings() {
             })}
           </div>
         ) : (
-          <div className="mt-8 py-24 border border-dashed border-white/10 rounded-2xl text-center">
-            <CalendarDays className="mx-auto text-slate-600" size={38} />
-            <h2 className="font-bold mt-4">No meetings scheduled</h2>
-            <p className="text-sm text-slate-500 mt-2">
+          <div className="mt-8 py-24 bg-white border border-dashed border-slate-300 rounded-2xl text-center">
+            <CalendarDays className="mx-auto text-slate-400" size={38} />
+            <h2 className="font-bold text-slate-900 mt-4">No meetings scheduled</h2>
+            <p className="text-sm text-slate-600 mt-2">
               Create your first project meeting when your team is ready.
             </p>
           </div>
         )}
 
         {open && (
-          <div className="fixed inset-0 z-[100] bg-black/70 backdrop-blur-sm grid place-items-center p-4">
+          <div className="fixed inset-0 z-[100] bg-slate-900/40 backdrop-blur-xs grid place-items-center p-4">
             <form
               onSubmit={submit}
-              className="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-[#111827] border border-white/10 rounded-2xl p-6"
+              className="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-white border border-slate-200 rounded-2xl p-6 shadow-2xl"
             >
-              <div className="flex">
-                <h2 className="text-xl font-bold">Schedule meeting</h2>
+              <div className="flex items-center">
+                <h2 className="text-xl font-bold text-slate-900">Schedule meeting</h2>
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  className="ml-auto"
+                  className="ml-auto text-slate-400 hover:text-slate-700"
                   aria-label="Close meeting form"
                 >
                   <X />
                 </button>
               </div>
 
-              <label className="block text-sm font-bold mt-5">
+              <label className="block text-sm font-bold text-slate-800 mt-5">
                 Project
                 <select
                   required
@@ -523,12 +523,12 @@ export default function Meetings() {
                 </select>
               </label>
               {!projects.length && (
-                <p className="text-xs text-amber-300 mt-2">
+                <p className="text-xs text-amber-700 mt-2">
                   Create a project before scheduling a meeting.
                 </p>
               )}
 
-              <label className="block text-sm font-bold mt-4">
+              <label className="block text-sm font-bold text-slate-800 mt-4">
                 Title
                 <input
                   required
@@ -537,12 +537,12 @@ export default function Meetings() {
                   placeholder="Weekly product review"
                 />
               </label>
-              <label className="block text-sm font-bold mt-4">
+              <label className="block text-sm font-bold text-slate-800 mt-4">
                 Description
                 <textarea name="description" className="field mt-2" />
               </label>
               <div className="grid sm:grid-cols-2 gap-3 mt-4">
-                <label className="text-sm font-bold">
+                <label className="text-sm font-bold text-slate-800">
                   Starts
                   <input
                     required
@@ -551,7 +551,7 @@ export default function Meetings() {
                     className="field mt-2"
                   />
                 </label>
-                <label className="text-sm font-bold">
+                <label className="text-sm font-bold text-slate-800">
                   Ends
                   <input
                     required
@@ -561,7 +561,7 @@ export default function Meetings() {
                   />
                 </label>
               </div>
-              <label className="block text-sm font-bold mt-4">
+              <label className="block text-sm font-bold text-slate-800 mt-4">
                 Location or meeting URL
                 <input
                   name="location"
@@ -571,11 +571,11 @@ export default function Meetings() {
               </label>
 
               <fieldset className="mt-5">
-                <legend className="text-sm font-bold">
+                <legend className="text-sm font-bold text-slate-800">
                   Invite accepted collaborators
                 </legend>
                 {connectionsError && (
-                  <p className="mt-2 text-xs text-red-300">
+                  <p className="mt-2 text-xs text-rose-700">
                     {connectionsError}
                   </p>
                 )}
@@ -585,11 +585,11 @@ export default function Meetings() {
                     collaborators…
                   </p>
                 ) : collaborators.length ? (
-                  <div className="mt-3 space-y-2 rounded-xl border border-white/10 p-3">
+                  <div className="mt-3 space-y-2 rounded-xl border border-slate-200 p-3 bg-slate-50">
                     {collaborators.map((collaborator) => (
                       <label
                         key={collaborator.id}
-                        className="flex items-center gap-3 text-sm text-slate-300"
+                        className="flex items-center gap-3 text-sm text-slate-700"
                       >
                         <input
                           type="checkbox"
@@ -621,7 +621,7 @@ export default function Meetings() {
               </fieldset>
 
               {formError && (
-                <p className="mt-4 p-3 rounded-xl border border-red-400/20 bg-red-400/[.06] text-sm text-red-300">
+                <p className="mt-4 p-3 rounded-xl border border-rose-200 bg-rose-50 text-sm text-rose-700">
                   {formError}
                 </p>
               )}

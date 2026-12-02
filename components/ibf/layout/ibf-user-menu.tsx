@@ -48,9 +48,9 @@ export function IbfUserMenu({ userProfile, isCollapsed = false }: IbfUserMenuPro
     };
   }, [isOpen]);
 
-  const name = userProfile?.name || "Jatin Patel";
-  const email = userProfile?.email || "jatin@innovators-global.com";
-  const role = userProfile?.role ? String(userProfile.role).replace("_", " ") : "Founder";
+  const name = userProfile?.name || "IBF Member";
+  const email = userProfile?.email || "";
+  const role = userProfile?.role ? String(userProfile.role).replace("_", " ") : "Member";
   const initials = name
     .split(" ")
     .map((s) => s[0])

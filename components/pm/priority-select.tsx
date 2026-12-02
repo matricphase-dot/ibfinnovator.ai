@@ -47,10 +47,10 @@ export function PrioritySelect({ value, onChange, disabled }: PrioritySelectProp
         disabled={disabled}
         onChange={(e) => onChange(e.target.value as Priority)}
         aria-label="Select priority"
-        className="appearance-none pl-7 pr-4 py-1.5 bg-[#0f172a] border border-white/10 rounded-lg text-xs font-medium text-slate-200 hover:border-white/20 focus:outline-none focus:ring-1 focus:ring-cyan-300 disabled:opacity-50 cursor-pointer"
+        className="appearance-none pl-7 pr-4 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-800 hover:border-slate-400 focus:outline-none focus:ring-1 focus:ring-cyan-500 disabled:opacity-50 cursor-pointer"
       >
         {options.map((opt) => (
-          <option key={opt.value} value={opt.value} className="bg-[#0f172a] text-slate-200">
+          <option key={opt.value} value={opt.value} className="bg-white text-slate-900">
             {opt.label}
           </option>
         ))}

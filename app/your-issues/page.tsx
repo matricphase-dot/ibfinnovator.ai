@@ -95,29 +95,29 @@ export default function YourIssuesPage() {
     >
       <div className="max-w-6xl mx-auto p-6 md:p-8 space-y-6">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.06] pb-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-5">
           <div>
-            <div className="flex items-center gap-2 text-cyan-300 font-mono text-[10px] uppercase tracking-wider font-bold">
+            <div className="flex items-center gap-2 text-cyan-700 font-mono text-[10px] uppercase tracking-wider font-bold">
               <Flag size={14} />
               Cross-Project Task Tracker
             </div>
-            <h1 className="text-2xl font-black text-white tracking-tight mt-1">
+            <h1 className="text-2xl font-black text-slate-900 tracking-tight mt-1">
               Your Issues
             </h1>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-xs text-slate-600 mt-1">
               All issues and action items assigned to or created by you across projects.
             </p>
           </div>
 
           {/* Filter Tabs: Assigned to me vs Created by me */}
-          <div className="flex items-center gap-1 p-1 bg-[#0e1626] border border-white/[0.08] rounded-xl self-start sm:self-auto">
+          <div className="flex items-center gap-1 p-1 bg-slate-100 border border-slate-200 rounded-xl self-start sm:self-auto">
             <button
               type="button"
               onClick={() => setFilterType("assigned")}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
                 filterType === "assigned"
-                  ? "bg-cyan-300 text-slate-950 font-bold shadow-xs"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-white text-cyan-700 font-bold border border-cyan-200 shadow-xs"
+                  : "text-slate-600 hover:text-slate-900"
               }`}
             >
               Assigned to me
@@ -127,8 +127,8 @@ export default function YourIssuesPage() {
               onClick={() => setFilterType("created")}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
                 filterType === "created"
-                  ? "bg-cyan-300 text-slate-950 font-bold shadow-xs"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-white text-cyan-700 font-bold border border-cyan-200 shadow-xs"
+                  : "text-slate-600 hover:text-slate-900"
               }`}
             >
               Created by me
@@ -145,11 +145,11 @@ export default function YourIssuesPage() {
                 placeholder="Filter issues by title, identifier, or project..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 bg-[#0d1424] border border-white/[0.08] rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-300/60"
+                className="w-full pl-9 pr-4 py-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-cyan-500 shadow-2xs"
               />
               <Search
                 size={14}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none"
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"
               />
             </div>
           </div>
@@ -159,7 +159,7 @@ export default function YourIssuesPage() {
               <select
                 value={stateFilter}
                 onChange={(e) => setStateFilter(e.target.value)}
-                className="appearance-none pl-7 pr-4 py-1.5 bg-[#0d1424] border border-white/[0.08] rounded-xl text-xs font-semibold text-slate-300 hover:text-white focus:outline-none focus:ring-1 focus:ring-cyan-300 cursor-pointer"
+                className="appearance-none pl-7 pr-4 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 hover:text-slate-900 focus:outline-none focus:ring-1 focus:ring-cyan-500 cursor-pointer shadow-2xs"
               >
                 <option value="all">All States</option>
                 <option value="backlog">Backlog</option>
@@ -168,7 +168,7 @@ export default function YourIssuesPage() {
                 <option value="done">Done</option>
                 <option value="canceled">Canceled</option>
               </select>
-              <Filter size={12} className="absolute left-2.5 text-slate-500 pointer-events-none" />
+              <Filter size={12} className="absolute left-2.5 text-slate-400 pointer-events-none" />
             </div>
 
             <span className="text-xs font-mono text-slate-500">
@@ -178,26 +178,26 @@ export default function YourIssuesPage() {
         </div>
 
         {/* Issues List Table */}
-        <div className="bg-[#0d1424] border border-white/[0.08] rounded-2xl overflow-hidden shadow-xl">
+        <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
           {loading ? (
-            <div className="py-20 flex items-center justify-center gap-2 text-xs text-slate-400">
-              <Loader2 size={16} className="animate-spin text-cyan-300" />
+            <div className="py-20 flex items-center justify-center gap-2 text-xs text-slate-500">
+              <Loader2 size={16} className="animate-spin text-cyan-600" />
               Loading your issues…
             </div>
           ) : filteredIssues.length === 0 ? (
             <div className="py-16 text-center">
-              <div className="w-12 h-12 rounded-2xl bg-cyan-400/10 border border-cyan-400/20 text-cyan-300 flex items-center justify-center mx-auto mb-3">
+              <div className="w-12 h-12 rounded-2xl bg-cyan-50 border border-cyan-200 text-cyan-700 flex items-center justify-center mx-auto mb-3">
                 <CheckCircle2 size={24} />
               </div>
-              <p className="text-sm font-bold text-white">You're all caught up!</p>
-              <p className="text-xs text-slate-400 mt-1 max-w-sm mx-auto">
+              <p className="text-sm font-bold text-slate-900">You&apos;re all caught up!</p>
+              <p className="text-xs text-slate-600 mt-1 max-w-sm mx-auto">
                 {filterType === "assigned"
                   ? "No open issues are currently assigned to you."
                   : "You haven't created any issues yet."}
               </p>
             </div>
           ) : (
-            <div className="divide-y divide-white/[0.04]">
+            <div className="divide-y divide-slate-200">
               {filteredIssues.map((issue: any) => {
                 const projectIdent = issue.project?.identifier || "INN";
                 const projectName = issue.project?.name || issue.project?.title || "Project";
@@ -207,28 +207,28 @@ export default function YourIssuesPage() {
                   <div
                     key={issue.id}
                     onClick={() => handleSelectIssue(issue)}
-                    className="flex items-center justify-between gap-4 px-4 py-3 hover:bg-white/[0.03] transition cursor-pointer group"
+                    className="flex items-center justify-between gap-4 px-4 py-3 hover:bg-slate-50 transition cursor-pointer group"
                   >
                     {/* Left: Project tag + Identifier + Title */}
                     <div className="flex items-center gap-3 min-w-0 flex-1">
                       {/* State Icon */}
                       <div className="flex-shrink-0">
                         {issue.state === "done" ? (
-                          <CheckCircle2 size={16} className="text-emerald-400" />
+                          <CheckCircle2 size={16} className="text-emerald-600" />
                         ) : issue.state === "in_progress" ? (
-                          <Clock size={16} className="text-amber-400" />
+                          <Clock size={16} className="text-amber-600" />
                         ) : (
-                          <Circle size={16} className="text-slate-500" />
+                          <Circle size={16} className="text-slate-400" />
                         )}
                       </div>
 
                       {/* Project Monogram & Identifier Tag */}
-                      <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-cyan-400/10 text-cyan-300 border border-cyan-400/20 flex-shrink-0 font-bold">
+                      <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-cyan-50 text-cyan-700 border border-cyan-200 flex-shrink-0 font-bold">
                         {seqLabel}
                       </span>
 
                       {/* Title */}
-                      <span className="text-xs font-semibold text-white group-hover:text-cyan-300 transition truncate">
+                      <span className="text-xs font-semibold text-slate-900 group-hover:text-cyan-700 transition truncate">
                         {issue.title}
                       </span>
 
@@ -248,7 +248,7 @@ export default function YourIssuesPage() {
                           {STATE_CONFIG[issue.state as IssueState].label}
                         </span>
                       )}
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-white/5 border border-white/5 text-slate-300">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 border border-slate-200 text-slate-700">
                         <PriorityIcon priority={issue.priority || "none"} size={12} />
                         <span className="capitalize">{issue.priority || "none"}</span>
                       </span>

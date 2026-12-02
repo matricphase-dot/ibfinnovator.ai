@@ -25,11 +25,11 @@ export function StateIcon({ state, size = 14, className = "" }: StateIconProps) 
 }
 
 export const STATE_CONFIG: Record<IssueState, { label: string; color: string; bg: string; border: string }> = {
-  backlog: { label: "Backlog", color: "text-slate-400", bg: "bg-slate-500/10", border: "border-slate-500/20" },
-  todo: { label: "To Do", color: "text-slate-200", bg: "bg-slate-300/10", border: "border-slate-300/20" },
-  in_progress: { label: "In Progress", color: "text-amber-400", bg: "bg-amber-400/10", border: "border-amber-400/20" },
-  done: { label: "Done", color: "text-emerald-400", bg: "bg-emerald-400/10", border: "border-emerald-400/20" },
-  canceled: { label: "Canceled", color: "text-slate-500", bg: "bg-slate-500/10", border: "border-slate-500/20" },
+  backlog: { label: "Backlog", color: "text-slate-600", bg: "bg-slate-100", border: "border-slate-200" },
+  todo: { label: "To Do", color: "text-slate-700", bg: "bg-slate-100", border: "border-slate-300" },
+  in_progress: { label: "In Progress", color: "text-amber-700", bg: "bg-amber-50", border: "border-amber-200" },
+  done: { label: "Done", color: "text-emerald-700", bg: "bg-emerald-50", border: "border-emerald-200" },
+  canceled: { label: "Canceled", color: "text-slate-500", bg: "bg-slate-100", border: "border-slate-200" },
 };
 
 interface StateSelectProps {
@@ -54,10 +54,10 @@ export function StateSelect({ value, onChange, disabled }: StateSelectProps) {
         disabled={disabled}
         onChange={(e) => onChange(e.target.value as IssueState)}
         aria-label="Select state"
-        className="appearance-none pl-7 pr-4 py-1.5 bg-[#0f172a] border border-white/10 rounded-lg text-xs font-medium text-slate-200 hover:border-white/20 focus:outline-none focus:ring-1 focus:ring-cyan-300 disabled:opacity-50 cursor-pointer"
+        className="appearance-none pl-7 pr-4 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-800 hover:border-slate-400 focus:outline-none focus:ring-1 focus:ring-cyan-500 disabled:opacity-50 cursor-pointer"
       >
         {options.map((opt) => (
-          <option key={opt.value} value={opt.value} className="bg-[#0f172a] text-slate-200">
+          <option key={opt.value} value={opt.value} className="bg-white text-slate-900">
             {opt.label}
           </option>
         ))}

@@ -92,14 +92,14 @@ export function PlaneDropdown<T = string>({
 
       {isOpen && (
         <div
-          className={`absolute z-50 mt-1 min-w-[200px] max-w-[280px] rounded-xl bg-[#0f172a] border border-white/[0.14] shadow-2xl shadow-black/80 py-1.5 overflow-hidden animate-in fade-in zoom-in-95 duration-100 ${
+          className={`absolute z-50 mt-1 min-w-[200px] max-w-[280px] rounded-xl bg-white border border-slate-200 shadow-xl py-1.5 overflow-hidden animate-in fade-in zoom-in-95 duration-100 ${
             align === "right" ? "right-0" : "left-0"
           } ${className}`}
         >
           {searchable && (
-            <div className="px-2.5 py-1.5 border-b border-white/[0.08] mb-1">
+            <div className="px-2.5 py-1.5 border-b border-slate-200 mb-1">
               <div className="relative flex items-center">
-                <Search size={12} className="absolute left-2.5 text-slate-500 pointer-events-none" />
+                <Search size={12} className="absolute left-2.5 text-slate-400 pointer-events-none" />
                 <input
                   ref={searchInputRef}
                   type="text"
@@ -109,7 +109,7 @@ export function PlaneDropdown<T = string>({
                     setActiveIndex(0);
                   }}
                   placeholder={searchPlaceholder}
-                  className="w-full bg-[#0a0f1d] text-xs text-slate-200 placeholder-slate-500 pl-8 pr-2.5 py-1 rounded-lg border border-white/10 focus:outline-none focus:ring-1 focus:ring-cyan-400"
+                  className="w-full bg-slate-50 text-xs text-slate-900 placeholder-slate-400 pl-8 pr-2.5 py-1 rounded-lg border border-slate-200 focus:outline-none focus:ring-1 focus:ring-cyan-500"
                 />
               </div>
             </div>
@@ -134,13 +134,13 @@ export function PlaneDropdown<T = string>({
                     onMouseEnter={() => setActiveIndex(idx)}
                     className={`flex items-center justify-between px-2.5 py-1.5 rounded-lg cursor-pointer text-xs font-medium transition ${
                       isActive
-                        ? "bg-white/[0.08] text-white"
-                        : "text-slate-300 hover:bg-white/[0.04]"
+                        ? "bg-slate-100 text-slate-900"
+                        : "text-slate-700 hover:bg-slate-50"
                     }`}
                   >
                     <div className="flex items-center gap-2 min-w-0 pr-2">
                       {Icon && (
-                        <Icon size={14} className={item.iconColor || "text-slate-400"} />
+                        <Icon size={14} className={item.iconColor || "text-slate-500"} />
                       )}
                       <div className="truncate">
                         <span className="truncate">{item.label}</span>
@@ -153,7 +153,7 @@ export function PlaneDropdown<T = string>({
                     </div>
 
                     {isSelected && (
-                      <Check size={13} className="text-cyan-400 shrink-0 ml-1" />
+                      <Check size={13} className="text-cyan-700 shrink-0 ml-1" />
                     )}
                   </div>
                 );

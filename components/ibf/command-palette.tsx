@@ -458,16 +458,16 @@ export function IbfCommandPalette({
     <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-20 px-4 select-none">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-950/80 backdrop-blur-md transition-opacity"
+        className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
 
       {/* Modal Dialog */}
-      <div className="relative w-full max-w-2xl bg-[#0d1424] border border-cyan-500/20 rounded-2xl shadow-2xl shadow-black/90 overflow-hidden z-50 animate-in fade-in zoom-in-95 duration-150 flex flex-col max-h-[80vh]">
+      <div className="relative w-full max-w-2xl bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden z-50 animate-in fade-in zoom-in-95 duration-150 flex flex-col max-h-[80vh]">
         {/* Search Input Bar */}
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-white/[0.08] bg-[#0a0f1d] shrink-0">
-          <Search size={18} className="text-cyan-400 flex-shrink-0" />
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-slate-200 bg-slate-50 shrink-0">
+          <Search size={18} className="text-cyan-700 flex-shrink-0" />
           <input
             ref={inputRef}
             type="text"
@@ -477,19 +477,19 @@ export function IbfCommandPalette({
               setSelectedIndex(0);
             }}
             placeholder="Type a command or search issues, projects, cycles, modules, docs..."
-            className="w-full bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none"
+            className="w-full bg-transparent text-sm text-slate-900 placeholder-slate-400 focus:outline-none"
           />
-          {searchLoading && <Loader2 size={15} className="animate-spin text-cyan-400 shrink-0" />}
+          {searchLoading && <Loader2 size={15} className="animate-spin text-cyan-600 shrink-0" />}
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
-              className="text-slate-500 hover:text-white p-1 rounded"
+              className="text-slate-400 hover:text-slate-700 p-1 rounded"
             >
               <X size={14} />
             </button>
           )}
-          <kbd className="hidden sm:inline font-mono text-[10px] bg-white/5 border border-white/10 px-2 py-0.5 rounded text-slate-400">
+          <kbd className="hidden sm:inline font-mono text-[10px] bg-white border border-slate-300 px-2 py-0.5 rounded text-slate-500">
             ESC
           </kbd>
         </div>
@@ -498,8 +498,8 @@ export function IbfCommandPalette({
         <div className="overflow-y-auto p-2 space-y-1 flex-1">
           {allDisplayItems.length === 0 ? (
             <div className="py-14 text-center">
-              <Search size={28} className="mx-auto text-slate-600 mb-2" />
-              <p className="text-sm text-slate-300 font-semibold font-display">No results found</p>
+              <Search size={28} className="mx-auto text-slate-400 mb-2" />
+              <p className="text-sm text-slate-800 font-semibold font-display">No results found</p>
               <p className="text-xs text-slate-500 mt-1">
                 Try searching by issue identifier (e.g. #INN-1), keyword, or document title.
               </p>
@@ -516,16 +516,16 @@ export function IbfCommandPalette({
                   onMouseEnter={() => setSelectedIndex(idx)}
                   className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl cursor-pointer transition ${
                     isSelected
-                      ? "bg-cyan-400/10 text-cyan-300 border border-cyan-400/25"
-                      : "text-slate-300 hover:bg-white/[0.04] border border-transparent"
+                      ? "bg-cyan-50 text-cyan-800 border border-cyan-200"
+                      : "text-slate-700 hover:bg-slate-50 border border-transparent"
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0 pr-3">
                     <div
                       className={`p-1.5 rounded-lg border shrink-0 ${
                         isSelected
-                          ? "bg-cyan-400/20 border-cyan-400/30 text-cyan-300"
-                          : "bg-white/5 border-white/10 text-slate-400"
+                          ? "bg-white border-cyan-300 text-cyan-700"
+                          : "bg-slate-100 border-slate-200 text-slate-500"
                       }`}
                     >
                       <Icon size={16} />
@@ -534,7 +534,7 @@ export function IbfCommandPalette({
                     <div className="min-w-0">
                       <p
                         className={`text-xs font-semibold truncate ${
-                          isSelected ? "text-white" : "text-slate-200"
+                          isSelected ? "text-cyan-900" : "text-slate-900"
                         }`}
                       >
                         {item.title}
@@ -548,10 +548,10 @@ export function IbfCommandPalette({
                   </div>
 
                   <div className="flex items-center gap-2 flex-shrink-0">
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 px-2 py-0.5 rounded bg-white/5 border border-white/5">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-slate-600 px-2 py-0.5 rounded bg-slate-100 border border-slate-200">
                       {item.hotkey || item.category}
                     </span>
-                    {isSelected && <ArrowRight size={14} className="text-cyan-400" />}
+                    {isSelected && <ArrowRight size={14} className="text-cyan-700" />}
                   </div>
                 </div>
               );
@@ -560,13 +560,13 @@ export function IbfCommandPalette({
         </div>
 
         {/* Footer Navigation Bar */}
-        <div className="px-4 py-2 border-t border-white/[0.06] bg-[#090d18] flex items-center justify-between text-[11px] font-mono text-slate-500 shrink-0">
+        <div className="px-4 py-2 border-t border-slate-200 bg-slate-50 flex items-center justify-between text-[11px] font-mono text-slate-500 shrink-0">
           <div className="flex items-center gap-3">
             <span>↑↓ Navigate</span>
             <span>↵ Select</span>
             <span>ESC Close</span>
           </div>
-          <span className="text-cyan-400/90 font-medium">IBF Plane Engine (Cmd+K)</span>
+          <span className="text-cyan-700 font-medium">IBF Workspace Search (Cmd+K)</span>
         </div>
       </div>
     </div>

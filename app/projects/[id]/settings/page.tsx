@@ -135,37 +135,37 @@ export default function ProjectSettingsPage() {
     <AppShell activeView="settings" showTabs={true}>
       <div className="max-w-4xl mx-auto p-6 md:p-8 space-y-8">
         {/* Header */}
-        <div className="flex items-center justify-between pb-5 border-b border-white/[0.06]">
+        <div className="flex items-center justify-between pb-5 border-b border-slate-200">
           <div>
-            <div className="flex items-center gap-2 text-cyan-300 font-mono text-[10px] uppercase tracking-wider font-bold">
+            <div className="flex items-center gap-2 text-cyan-700 font-mono text-[10px] uppercase tracking-wider font-bold">
               <Settings size={14} />
               Project Settings
             </div>
-            <h1 className="text-2xl font-black text-white tracking-tight mt-1">
+            <h1 className="text-2xl font-black text-slate-900 tracking-tight mt-1">
               {project ? (project.name || project.title) : "Settings"}
             </h1>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-xs text-slate-600 mt-1">
               Configure project name, identifier code, venture stage, and team labels.
             </p>
           </div>
         </div>
 
         {loading ? (
-          <div className="py-20 flex items-center justify-center gap-2 text-xs text-slate-400">
-            <Loader2 size={16} className="animate-spin text-cyan-300" />
+          <div className="py-20 flex items-center justify-center gap-2 text-xs text-slate-500">
+            <Loader2 size={16} className="animate-spin text-cyan-600" />
             Loading project settings…
           </div>
         ) : (
           <div className="space-y-8">
             {/* General Project Settings Form */}
-            <form onSubmit={handleSaveSettings} className="bg-[#0d1424] border border-white/[0.08] rounded-2xl p-6 shadow-xl space-y-5">
-              <h2 className="text-sm font-bold text-white tracking-tight border-b border-white/[0.06] pb-3">
+            <form onSubmit={handleSaveSettings} className="bg-white border border-slate-200 rounded-2xl p-6 shadow-2xs space-y-5">
+              <h2 className="text-sm font-bold text-slate-900 tracking-tight border-b border-slate-200 pb-3">
                 General Information
               </h2>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-mono font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                  <label className="block text-xs font-mono font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                     Project Title
                   </label>
                   <input
@@ -173,12 +173,12 @@ export default function ProjectSettingsPage() {
                     required
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-[#080d18] border border-white/[0.1] rounded-xl text-sm text-white focus:outline-none focus:border-cyan-300 transition"
+                    className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-cyan-500 transition"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                  <label className="block text-xs font-mono font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                     Identifier Prefix (e.g. INN)
                   </label>
                   <input
@@ -189,32 +189,32 @@ export default function ProjectSettingsPage() {
                     onChange={(e) =>
                       setIdentifier(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""))
                     }
-                    className="w-full px-3.5 py-2.5 bg-[#080d18] border border-white/[0.1] rounded-xl text-sm font-mono text-cyan-300 focus:outline-none focus:border-cyan-300 transition uppercase"
+                    className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-mono text-cyan-700 focus:outline-none focus:border-cyan-500 transition uppercase"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-mono font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                <label className="block text-xs font-mono font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                   Description
                 </label>
                 <textarea
                   rows={3}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-[#080d18] border border-white/[0.1] rounded-xl text-sm text-white focus:outline-none focus:border-cyan-300 transition resize-none"
+                  className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-cyan-500 transition resize-none"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-mono font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                  <label className="block text-xs font-mono font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                     Domain / Vertical
                   </label>
                   <select
                     value={domain}
                     onChange={(e) => setDomain(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-[#080d18] border border-white/[0.1] rounded-xl text-sm text-white focus:outline-none focus:border-cyan-300 transition"
+                    className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-cyan-500 transition"
                   >
                     <option value="Technology">Technology & Software</option>
                     <option value="AI & Machine Learning">AI & Machine Learning</option>
@@ -226,13 +226,13 @@ export default function ProjectSettingsPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                  <label className="block text-xs font-mono font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                     Venture Stage
                   </label>
                   <select
                     value={stage}
                     onChange={(e) => setStage(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-[#080d18] border border-white/[0.1] rounded-xl text-sm text-white focus:outline-none focus:border-cyan-300 transition"
+                    className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 focus:outline-none focus:border-cyan-500 transition"
                   >
                     <option value="IDEATION">Ideation & Planning</option>
                     <option value="BUILDING">Building (MVP In Progress)</option>
@@ -247,7 +247,7 @@ export default function ProjectSettingsPage() {
                 <button
                   type="submit"
                   disabled={saving || !title.trim()}
-                  className="flex items-center gap-2 px-5 py-2.5 bg-cyan-300 hover:bg-cyan-200 text-slate-950 font-bold text-xs rounded-xl transition disabled:opacity-50 shadow-md"
+                  className="btn btn-primary disabled:opacity-50"
                 >
                   {saving ? (
                     <>
@@ -264,10 +264,10 @@ export default function ProjectSettingsPage() {
             </form>
 
             {/* Labels Management */}
-            <div className="bg-[#0d1424] border border-white/[0.08] rounded-2xl p-6 shadow-xl space-y-4">
-              <h2 className="text-sm font-bold text-white tracking-tight border-b border-white/[0.06] pb-3 flex items-center justify-between">
+            <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-2xs space-y-4">
+              <h2 className="text-sm font-bold text-slate-900 tracking-tight border-b border-slate-200 pb-3 flex items-center justify-between">
                 <span className="flex items-center gap-2">
-                  <Tag size={16} className="text-cyan-300" />
+                  <Tag size={16} className="text-cyan-700" />
                   Issue Labels
                 </span>
                 <span className="text-xs font-mono text-slate-500 font-normal">
@@ -300,13 +300,13 @@ export default function ProjectSettingsPage() {
               </div>
 
               {/* Add Label Form */}
-              <form onSubmit={handleAddLabel} className="pt-3 border-t border-white/[0.04] flex flex-wrap items-center gap-2">
+              <form onSubmit={handleAddLabel} className="pt-3 border-t border-slate-200 flex flex-wrap items-center gap-2">
                 <input
                   type="text"
                   placeholder="New label name (e.g. Bug, Feature)..."
                   value={newLabelName}
                   onChange={(e) => setNewLabelName(e.target.value)}
-                  className="flex-1 min-w-[200px] px-3 py-1.5 bg-[#080d18] border border-white/[0.1] rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-300"
+                  className="flex-1 min-w-[200px] px-3 py-1.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-cyan-500"
                 />
                 <input
                   type="color"
@@ -318,7 +318,7 @@ export default function ProjectSettingsPage() {
                 <button
                   type="submit"
                   disabled={addingLabel || !newLabelName.trim()}
-                  className="flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-white/15 text-white text-xs font-semibold rounded-xl transition disabled:opacity-50"
+                  className="btn btn-secondary text-xs py-1.5 disabled:opacity-50"
                 >
                   <Plus size={14} /> Add Label
                 </button>

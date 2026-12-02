@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireUser } from "@/lib/supabase/server";
 import { getActiveWorkspace, Workspace } from "@/lib/workspace";
+import { apiError } from "@/lib/api";
 
 export async function GET(req: Request) {
   try {
@@ -136,11 +137,7 @@ export async function GET(req: Request) {
         role: profile?.role || "Member",
       },
     });
-  } catch (err: any) {
-    console.error("Workspace GET error:", err);
-    return NextResponse.json(
-      { error: err.message || "Failed to fetch workspace context" },
-      { status: 500 }
-    );
+  } catch (err: unknown) {
+    return apiError(err, "GET /api/workspace");
   }
 }

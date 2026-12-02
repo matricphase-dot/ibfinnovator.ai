@@ -305,40 +305,40 @@ export default function Help() {
         {selected && (
           <div
             onClick={() => setSelected(null)}
-            className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm flex justify-end"
+            className="fixed inset-0 z-[100] bg-slate-900/40 backdrop-blur-xs flex justify-end"
           >
             <article
               onClick={(e) => e.stopPropagation()}
-              className="h-full w-full max-w-xl bg-[#0d1322] border-l border-white/10 p-6 md:p-9 overflow-y-auto"
+              className="h-full w-full max-w-xl bg-white border-l border-slate-200 p-6 md:p-9 overflow-y-auto shadow-2xl"
             >
               <button
                 onClick={() => setSelected(null)}
-                className="float-right h-9 w-9 rounded-lg border border-white/10 grid place-items-center text-slate-400 hover:text-white"
+                className="float-right h-9 w-9 rounded-lg border border-slate-200 grid place-items-center text-slate-500 hover:text-slate-900 hover:bg-slate-50"
               >
                 <X size={18} />
               </button>
               <span className="feature-icon">
                 <BookOpen />
               </span>
-              <p className="text-[10px] tracking-[.18em] text-cyan-300 font-bold mt-7">
+              <p className="text-[10px] tracking-[.18em] text-cyan-700 font-bold mt-7">
                 {selected.category.toUpperCase()}
               </p>
-              <h2 className="text-3xl font-black mt-2">{selected.title}</h2>
-              <p className="text-slate-400 leading-7 mt-4">{selected.desc}</p>
+              <h2 className="text-3xl font-black text-slate-900 mt-2">{selected.title}</h2>
+              <p className="text-slate-600 leading-7 mt-4">{selected.desc}</p>
               <div className="mt-8 space-y-4">
                 {selected.steps.map((s, i) => (
-                  <div key={i} className="flex gap-3 p-4 rounded-xl border border-white/[.07] bg-white/[.02]">
-                    <span className="h-7 w-7 shrink-0 rounded-full bg-cyan-300 text-slate-950 grid place-items-center text-xs font-black">
+                  <div key={i} className="flex gap-3 p-4 rounded-xl border border-slate-200 bg-slate-50">
+                    <span className="h-7 w-7 shrink-0 rounded-full bg-cyan-600 text-white grid place-items-center text-xs font-black">
                       {i + 1}
                     </span>
-                    <p className="text-sm text-slate-300 leading-6">{s}</p>
+                    <p className="text-sm text-slate-700 leading-6">{s}</p>
                   </div>
                 ))}
               </div>
-              <div className="mt-9 p-5 rounded-xl bg-cyan-300/[.06] border border-cyan-300/15">
-                <Sparkles className="text-cyan-300" size={18} />
-                <b className="block mt-3">Still need help?</b>
-                <p className="text-sm text-slate-500 mt-2">
+              <div className="mt-9 p-5 rounded-xl bg-cyan-50 border border-cyan-200">
+                <Sparkles className="text-cyan-700" size={18} />
+                <b className="block text-slate-900 mt-3">Still need help?</b>
+                <p className="text-sm text-slate-600 mt-2">
                   Contact support and include the page URL plus a screenshot of
                   the problem.
                 </p>

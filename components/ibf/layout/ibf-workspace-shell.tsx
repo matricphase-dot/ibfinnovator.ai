@@ -81,7 +81,7 @@ function WorkspaceShellInner({
           currentWorkspace={
             currentWorkspace || {
               id: "default",
-              name: "My Workspace",
+              name: "Workspace",
               slug: "workspace",
             }
           }
@@ -106,7 +106,7 @@ function WorkspaceShellInner({
         currentWorkspace={
           currentWorkspace || {
             id: "default",
-            name: "My Workspace",
+            name: "Workspace",
             slug: "workspace",
           }
         }
