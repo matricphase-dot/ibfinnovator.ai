@@ -238,31 +238,31 @@ export function ModuleDetailDrawer({
     switch (status) {
       case "in_progress":
         return (
-          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-sky-400 bg-sky-400/10 px-2 py-0.5 rounded-md border border-sky-400/20 font-mono">
+          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md border border-sky-200 font-mono">
             <PlayCircle size={12} /> In Progress
           </span>
         );
       case "completed":
         return (
-          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-400 bg-emerald-400/10 px-2 py-0.5 rounded-md border border-emerald-400/20 font-mono">
+          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200 font-mono">
             <CheckCircle2 size={12} /> Completed
           </span>
         );
       case "paused":
         return (
-          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded-md border border-amber-400/20 font-mono">
+          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200 font-mono">
             <PauseCircle size={12} /> Paused
           </span>
         );
       case "canceled":
         return (
-          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-400 bg-rose-400/10 px-2 py-0.5 rounded-md border border-rose-400/20 font-mono">
+          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-rose-700 bg-rose-50 px-2 py-0.5 rounded-md border border-rose-200 font-mono">
             <XCircle size={12} /> Canceled
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-400 bg-white/5 px-2 py-0.5 rounded-md border border-white/10 font-mono">
+          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200 font-mono">
             <Clock size={12} /> Planned
           </span>
         );
@@ -275,18 +275,18 @@ export function ModuleDetailDrawer({
   );
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden bg-black/60 backdrop-blur-xs flex justify-end transition-opacity animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-50 overflow-hidden bg-slate-900/40 backdrop-blur-xs flex justify-end transition-opacity animate-in fade-in duration-150">
       <div
-        className="relative w-full max-w-2xl bg-[#080d18] border-l border-white/10 h-full flex flex-col shadow-2xl animate-in slide-in-from-right duration-200"
+        className="relative w-full max-w-2xl bg-white border-l border-slate-200 h-full flex flex-col shadow-2xl animate-in slide-in-from-right duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Header */}
-        <div className="px-6 py-4 border-b border-white/[0.08] flex items-center justify-between bg-[#0b1220]/70 backdrop-blur-md">
+        <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/90 backdrop-blur-md">
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg bg-cyan-400/10 text-cyan-300 grid place-items-center">
+            <div className="w-7 h-7 rounded-lg bg-cyan-50 border border-cyan-200 text-cyan-700 grid place-items-center">
               <Layers size={16} />
             </div>
-            <span className="text-xs font-mono font-bold tracking-wider uppercase text-cyan-300">
+            <span className="text-xs font-mono font-bold tracking-wider uppercase text-cyan-700">
               Feature Epic Details
             </span>
           </div>
@@ -296,7 +296,7 @@ export function ModuleDetailDrawer({
               <>
                 <button
                   onClick={() => onEditModule(moduleData)}
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition"
+                  className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition"
                   title="Edit Module Details"
                 >
                   <Edit3 size={15} />
@@ -304,17 +304,17 @@ export function ModuleDetailDrawer({
                 <button
                   onClick={handleDeleteModule}
                   disabled={isDeleting}
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition"
+                  className="p-1.5 rounded-lg text-slate-500 hover:text-rose-700 hover:bg-rose-50 transition"
                   title="Delete Module"
                 >
-                  {isDeleting ? <Loader2 size={15} className="animate-spin text-rose-400" /> : <Trash2 size={15} />}
+                  {isDeleting ? <Loader2 size={15} className="animate-spin text-rose-600" /> : <Trash2 size={15} />}
                 </button>
               </>
             )}
-            <div className="w-[1px] h-4 bg-white/10 mx-1" />
+            <div className="w-[1px] h-4 bg-slate-200 mx-1" />
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition"
+              className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition"
               title="Close drawer (Esc)"
             >
               <X size={18} />
@@ -324,12 +324,12 @@ export function ModuleDetailDrawer({
 
         {/* Drawer Body Content */}
         {loading ? (
-          <div className="flex-1 flex items-center justify-center gap-2 text-slate-400 text-xs">
-            <Loader2 size={18} className="animate-spin text-cyan-300" />
+          <div className="flex-1 flex items-center justify-center gap-2 text-slate-600 text-xs">
+            <Loader2 size={18} className="animate-spin text-cyan-600" />
             Loading module details…
           </div>
         ) : error ? (
-          <div className="m-6 p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs flex items-center gap-2">
+          <div className="m-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
             <AlertCircle size={16} />
             {error}
           </div>
@@ -340,21 +340,21 @@ export function ModuleDetailDrawer({
               <div className="flex items-center gap-2 mb-2">
                 {getStatusBadge(moduleData.status)}
               </div>
-              <h2 className="text-xl font-bold text-white tracking-tight leading-snug">
+              <h2 className="text-xl font-bold text-slate-900 tracking-tight leading-snug">
                 {moduleData.name}
               </h2>
               {moduleData.description && (
-                <p className="mt-2 text-xs text-slate-300 leading-relaxed">
+                <p className="mt-2 text-xs text-slate-600 leading-relaxed">
                   {moduleData.description}
                 </p>
               )}
             </div>
 
             {/* Metadata Bar */}
-            <div className="grid grid-cols-2 gap-3 p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+            <div className="grid grid-cols-2 gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
               {/* Lead */}
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-full bg-cyan-50 border border-cyan-200 flex items-center justify-center shrink-0">
                   {moduleData.lead?.avatar_url ? (
                     <img
                       src={moduleData.lead.avatar_url}
@@ -362,25 +362,25 @@ export function ModuleDetailDrawer({
                       className="w-full h-full rounded-full object-cover"
                     />
                   ) : (
-                    <span className="text-xs font-bold text-cyan-300">
+                    <span className="text-xs font-bold text-cyan-700">
                       {leadName.slice(0, 1).toUpperCase()}
                     </span>
                   )}
                 </div>
                 <div className="min-w-0">
                   <div className="text-[10px] uppercase font-mono text-slate-500">Lead Owner</div>
-                  <div className="text-xs font-semibold text-slate-200 truncate">{leadName}</div>
+                  <div className="text-xs font-semibold text-slate-900 truncate">{leadName}</div>
                 </div>
               </div>
 
               {/* Target Date */}
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shrink-0 text-slate-400">
+                <div className="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center shrink-0 text-slate-500">
                   <Calendar size={15} />
                 </div>
                 <div className="min-w-0">
                   <div className="text-[10px] uppercase font-mono text-slate-500">Target Date</div>
-                  <div className="text-xs font-semibold font-mono text-slate-200">
+                  <div className="text-xs font-semibold font-mono text-slate-900">
                     {moduleData.target_date
                       ? new Date(moduleData.target_date).toLocaleDateString(undefined, {
                           month: "short",
@@ -394,17 +394,17 @@ export function ModuleDetailDrawer({
             </div>
 
             {/* Scope & Progress */}
-            <div className="p-4 rounded-xl bg-[#0b1220] border border-white/[0.08] space-y-2.5">
+            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-white">
+                <span className="font-semibold text-slate-900">
                   Progress: {completedIssues} of {totalIssues} Issues Completed
                 </span>
-                <span className="font-mono font-bold text-cyan-300">{progressPercent}%</span>
+                <span className="font-mono font-bold text-cyan-700">{progressPercent}%</span>
               </div>
-              <div className="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+              <div className="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
                 <div
                   className={`h-full rounded-full transition-all duration-300 ${
-                    progressPercent === 100 ? "bg-emerald-400" : "bg-cyan-400"
+                    progressPercent === 100 ? "bg-emerald-500" : "bg-cyan-500"
                   }`}
                   style={{ width: `${progressPercent}%` }}
                 />
@@ -414,12 +414,12 @@ export function ModuleDetailDrawer({
             {/* Linked Issues Section */}
             <div className="space-y-3 pt-2">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-bold font-mono uppercase tracking-wider text-slate-400">
+                <h3 className="text-xs font-bold font-mono uppercase tracking-wider text-slate-500">
                   Linked Issues ({moduleData.issues?.length || 0})
                 </h3>
                 <button
                   onClick={handleOpenAddPicker}
-                  className="flex items-center gap-1 text-xs font-semibold text-cyan-300 hover:text-cyan-200 transition"
+                  className="flex items-center gap-1 text-xs font-semibold text-cyan-700 hover:text-cyan-800 transition"
                 >
                   <Plus size={14} /> Link Issue
                 </button>
@@ -427,12 +427,12 @@ export function ModuleDetailDrawer({
 
               {/* Add Issue Inline Picker Drawer Tray */}
               {showAddPicker && (
-                <div className="p-4 rounded-xl bg-[#0d1627] border border-cyan-500/30 space-y-3 animate-in fade-in">
+                <div className="p-4 rounded-xl bg-slate-50 border border-cyan-200 space-y-3 animate-in fade-in">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-white">Select Issues to Link</span>
+                    <span className="text-xs font-bold text-slate-900">Select Issues to Link</span>
                     <button
                       onClick={() => setShowAddPicker(false)}
-                      className="text-xs text-slate-400 hover:text-white"
+                      className="text-xs text-slate-500 hover:text-slate-900"
                     >
                       Close
                     </button>
@@ -448,13 +448,13 @@ export function ModuleDetailDrawer({
                       placeholder="Search unlinked issues by key or title…"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full pl-9 pr-3 py-1.5 bg-[#080d18] border border-white/10 rounded-lg text-xs text-white placeholder-slate-500 focus:outline-hidden focus:border-cyan-400"
+                      className="w-full pl-9 pr-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs text-slate-900 placeholder-slate-400 focus:outline-hidden focus:border-cyan-500"
                     />
                   </div>
 
                   {loadingAvailable ? (
-                    <div className="py-4 text-center text-xs text-slate-400 flex items-center justify-center gap-2">
-                      <Loader2 size={14} className="animate-spin text-cyan-300" />
+                    <div className="py-4 text-center text-xs text-slate-500 flex items-center justify-center gap-2">
+                      <Loader2 size={14} className="animate-spin text-cyan-600" />
                       Loading backlog issues…
                     </div>
                   ) : filteredAvailable.length === 0 ? (
@@ -466,18 +466,18 @@ export function ModuleDetailDrawer({
                       {filteredAvailable.map((issue) => (
                         <div
                           key={issue.id}
-                          className="flex items-center justify-between p-2 rounded-lg bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.04] text-xs transition"
+                          className="flex items-center justify-between p-2 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs transition"
                         >
                           <div className="flex items-center gap-2 min-w-0 pr-2">
-                            <span className="font-mono text-[11px] text-slate-400 shrink-0">
+                            <span className="font-mono text-[11px] text-slate-500 shrink-0">
                               {projectIdentifier}-{issue.sequence_id}
                             </span>
-                            <span className="text-slate-200 truncate">{issue.title}</span>
+                            <span className="text-slate-800 truncate">{issue.title}</span>
                           </div>
                           <button
                             onClick={() => handleLinkIssue(issue.id)}
                             disabled={actionLoadingId === issue.id}
-                            className="flex items-center gap-1 px-2 py-1 rounded-md bg-cyan-400/20 hover:bg-cyan-400/30 text-cyan-300 font-bold text-[11px] shrink-0 transition"
+                            className="flex items-center gap-1 px-2 py-1 rounded-md bg-cyan-50 hover:bg-cyan-100 border border-cyan-200 text-cyan-700 font-bold text-[11px] shrink-0 transition"
                           >
                             {actionLoadingId === issue.id ? (
                               <Loader2 size={12} className="animate-spin" />
@@ -495,7 +495,7 @@ export function ModuleDetailDrawer({
 
               {/* Linked Issues List */}
               {(!moduleData.issues || moduleData.issues.length === 0) ? (
-                <div className="py-8 text-center rounded-xl bg-white/[0.01] border border-dashed border-white/10 text-xs text-slate-500">
+                <div className="py-8 text-center rounded-xl bg-slate-50 border border-dashed border-slate-300 text-xs text-slate-500">
                   No issues linked to this module yet. Click &quot;Link Issue&quot; above to connect roadmap items.
                 </div>
               ) : (
@@ -505,7 +505,7 @@ export function ModuleDetailDrawer({
                     return (
                       <div
                         key={issue.id}
-                        className="flex items-center justify-between p-2.5 rounded-xl bg-[#0a0f1d] hover:bg-[#0c1426] border border-white/[0.06] hover:border-cyan-500/20 transition group"
+                        className="flex items-center justify-between p-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 hover:border-cyan-300 transition group"
                       >
                         <div
                           onClick={() => onSelectIssue?.(issue.id)}
@@ -515,22 +515,22 @@ export function ModuleDetailDrawer({
                           <div
                             className={`w-4 h-4 rounded-md border flex items-center justify-center shrink-0 transition ${
                               isDone
-                                ? "bg-emerald-500/20 border-emerald-500 text-emerald-400"
-                                : "border-slate-600 group-hover:border-slate-400 text-transparent"
+                                ? "bg-emerald-50 border-emerald-500 text-emerald-600"
+                                : "border-slate-300 group-hover:border-slate-400 text-transparent"
                             }`}
                           >
                             <CheckCircle2 size={12} />
                           </div>
 
                           {/* Identifier */}
-                          <span className="font-mono text-[11px] font-bold text-slate-400 shrink-0">
+                          <span className="font-mono text-[11px] font-bold text-slate-500 shrink-0">
                             {projectIdentifier}-{issue.sequence_id}
                           </span>
 
                           {/* Title */}
                           <span
                             className={`text-xs truncate ${
-                              isDone ? "text-slate-500 line-through" : "text-slate-200"
+                              isDone ? "text-slate-400 line-through" : "text-slate-800"
                             }`}
                           >
                             {issue.title}
@@ -543,10 +543,10 @@ export function ModuleDetailDrawer({
                           <span
                             className={`text-[10px] font-mono px-2 py-0.5 rounded-md font-semibold uppercase ${
                               isDone
-                                ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
+                                ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
                                 : issue.state === "in_progress"
-                                ? "bg-sky-500/10 text-sky-400 border border-sky-500/20"
-                                : "bg-white/5 text-slate-400 border border-white/10"
+                                ? "bg-sky-50 text-sky-700 border border-sky-200"
+                                : "bg-slate-100 text-slate-600 border border-slate-200"
                             }`}
                           >
                             {issue.state.replace("_", " ")}
@@ -556,11 +556,11 @@ export function ModuleDetailDrawer({
                           <button
                             onClick={() => handleUnlinkIssue(issue.id)}
                             disabled={actionLoadingId === issue.id}
-                            className="p-1 rounded-md text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition"
+                            className="p-1 rounded-md text-slate-400 hover:text-rose-700 hover:bg-rose-50 transition"
                             title="Unlink from Module"
                           >
                             {actionLoadingId === issue.id ? (
-                              <Loader2 size={13} className="animate-spin text-rose-400" />
+                              <Loader2 size={13} className="animate-spin text-rose-600" />
                             ) : (
                               <MinusCircle size={14} />
                             )}

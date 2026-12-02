@@ -125,15 +125,15 @@ export function CyclesView({
   }
 
   return (
-    <div className="flex flex-col gap-6 w-full max-w-7xl mx-auto text-slate-100">
+    <div className="flex flex-col gap-6 w-full max-w-7xl mx-auto text-slate-900">
       {/* Top Header */}
       <div className="flex items-center justify-between flex-wrap gap-4">
         <div>
-          <h2 className="text-base font-bold text-white flex items-center gap-2">
-            <RotateCw size={18} className="text-cyan-400" />
+          <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
+            <RotateCw size={18} className="text-cyan-700" />
             Sprints & Deliverable Cycles
           </h2>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <p className="text-xs text-slate-600 mt-0.5">
             Iterative scope planning with automated velocity tracking, live countdowns, and backlog rollovers.
           </p>
         </div>
@@ -143,7 +143,7 @@ export function CyclesView({
             setEditingCycle(null);
             setCreateModalOpen(true);
           }}
-          className="flex items-center gap-1.5 px-3.5 py-2 bg-cyan-300 text-slate-950 font-bold text-xs rounded-xl hover:bg-cyan-200 transition shadow-sm"
+          className="btn btn-primary text-xs py-2"
         >
           <Plus size={15} />
           Create Sprint
@@ -165,20 +165,20 @@ export function CyclesView({
           }}
         />
       ) : (
-        <div className="p-8 bg-[#080d18] border border-dashed border-white/[0.08] rounded-2xl flex flex-col items-center justify-center text-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-cyan-400/10 text-cyan-400 border border-cyan-400/20 grid place-items-center">
+        <div className="p-8 bg-white border border-dashed border-slate-300 rounded-2xl flex flex-col items-center justify-center text-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-cyan-50 text-cyan-700 border border-cyan-200 grid place-items-center">
             <PlayCircle size={20} />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-white">No Sprint Currently Active</h3>
-            <p className="text-xs text-slate-400 max-w-md mt-1">
+            <h3 className="text-sm font-bold text-slate-900">No Sprint Currently Active</h3>
+            <p className="text-xs text-slate-600 max-w-md mt-1">
               Activate an upcoming sprint or create a new cycle to begin tracking team velocity and burn rate.
             </p>
           </div>
           {upcomingCycles.length > 0 && (
             <button
               onClick={() => handleStartCycle(upcomingCycles[0].id)}
-              className="mt-1 flex items-center gap-1.5 px-4 py-2 bg-cyan-300 text-slate-950 font-bold text-xs rounded-xl hover:bg-cyan-200 transition shadow-sm"
+              className="btn btn-primary mt-1 text-xs py-2"
             >
               Start {upcomingCycles[0].name}
               <ArrowRight size={14} />
@@ -188,13 +188,13 @@ export function CyclesView({
       )}
 
       {/* Tabs Filter: All / Upcoming / Completed */}
-      <div className="flex items-center gap-2 border-b border-white/[0.06] pb-2">
+      <div className="flex items-center gap-2 border-b border-slate-200 pb-2">
         <button
           onClick={() => setActiveTab("all")}
           className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
             activeTab === "all"
-              ? "bg-white/10 text-white font-bold"
-              : "text-slate-400 hover:text-white"
+              ? "bg-cyan-50 text-cyan-700 border border-cyan-200 font-bold"
+              : "text-slate-600 hover:text-slate-900"
           }`}
         >
           All Sprints ({cycles.length})
@@ -203,8 +203,8 @@ export function CyclesView({
           onClick={() => setActiveTab("planned")}
           className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
             activeTab === "planned"
-              ? "bg-white/10 text-white font-bold"
-              : "text-slate-400 hover:text-white"
+              ? "bg-cyan-50 text-cyan-700 border border-cyan-200 font-bold"
+              : "text-slate-600 hover:text-slate-900"
           }`}
         >
           Upcoming ({upcomingCycles.length})
@@ -213,8 +213,8 @@ export function CyclesView({
           onClick={() => setActiveTab("completed")}
           className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
             activeTab === "completed"
-              ? "bg-white/10 text-white font-bold"
-              : "text-slate-400 hover:text-white"
+              ? "bg-cyan-50 text-cyan-700 border border-cyan-200 font-bold"
+              : "text-slate-600 hover:text-slate-900"
           }`}
         >
           Completed ({completedCycles.length})
@@ -242,10 +242,10 @@ export function CyclesView({
             return (
               <div
                 key={cycle.id}
-                className={`p-5 bg-[#080d18] border rounded-2xl transition flex flex-col justify-between shadow-sm hover:border-cyan-400/40 ${
+                className={`p-5 bg-white border rounded-2xl transition flex flex-col justify-between shadow-2xs hover:border-cyan-400 ${
                   isCurrentActive
-                    ? "border-cyan-400/30 ring-1 ring-cyan-400/20"
-                    : "border-white/[0.06]"
+                    ? "border-cyan-300 ring-1 ring-cyan-200"
+                    : "border-slate-200"
                 }`}
               >
                 <div>
@@ -253,10 +253,10 @@ export function CyclesView({
                     <span
                       className={`text-[10px] font-bold px-2 py-0.5 rounded-md uppercase font-mono border ${
                         cycle.status === "active"
-                          ? "bg-emerald-400/10 text-emerald-400 border-emerald-400/20"
+                          ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                           : cycle.status === "completed"
-                          ? "bg-white/5 text-slate-400 border-white/10"
-                          : "bg-cyan-400/10 text-cyan-300 border-cyan-400/20"
+                          ? "bg-slate-100 text-slate-600 border-slate-200"
+                          : "bg-cyan-50 text-cyan-700 border-cyan-200"
                       }`}
                     >
                       {cycle.status}
@@ -266,25 +266,25 @@ export function CyclesView({
                         setEditingCycle(cycle);
                         setCreateModalOpen(true);
                       }}
-                      className="text-[11px] text-slate-500 hover:text-slate-300 transition"
+                      className="text-[11px] text-slate-500 hover:text-slate-900 transition"
                     >
                       Settings
                     </button>
                   </div>
 
-                  <h4 className="text-sm font-bold text-white mb-1">{cycle.name}</h4>
+                  <h4 className="text-sm font-bold text-slate-900 mb-1">{cycle.name}</h4>
                   {cycle.description && (
-                    <p className="text-xs text-slate-400 line-clamp-2 mb-3 leading-relaxed">
+                    <p className="text-xs text-slate-600 line-clamp-2 mb-3 leading-relaxed">
                       {cycle.description}
                     </p>
                   )}
                 </div>
 
-                <div className="pt-4 border-t border-white/[0.04] space-y-3">
+                <div className="pt-4 border-t border-slate-200 space-y-3">
                   {/* Date Range */}
                   {(cycle.start_date || cycle.end_date) && (
-                    <div className="flex items-center gap-1.5 text-[11px] text-slate-400 font-mono">
-                      <Calendar size={12} className="text-slate-500" />
+                    <div className="flex items-center gap-1.5 text-[11px] text-slate-500 font-mono">
+                      <Calendar size={12} className="text-slate-400" />
                       <span>
                         {cycle.start_date || "Start"} – {cycle.end_date || "End"}
                       </span>
@@ -294,14 +294,14 @@ export function CyclesView({
                   {/* Progress Bar */}
                   <div>
                     <div className="flex items-center justify-between text-[11px] mb-1">
-                      <span className="text-slate-400">
+                      <span className="text-slate-600">
                         {completedIssues} / {totalIssues} Issues Done
                       </span>
-                      <span className="font-mono font-bold text-cyan-300">{percent}%</span>
+                      <span className="font-mono font-bold text-cyan-700">{percent}%</span>
                     </div>
-                    <div className="w-full h-1.5 rounded-full bg-white/5 overflow-hidden">
+                    <div className="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
                       <div
-                        className="h-full bg-cyan-400 rounded-full transition-all duration-300"
+                        className="h-full bg-cyan-600 rounded-full transition-all duration-300"
                         style={{ width: `${percent}%` }}
                       />
                     </div>
@@ -311,7 +311,7 @@ export function CyclesView({
                   {cycle.status === "planned" && (
                     <button
                       onClick={() => handleStartCycle(cycle.id)}
-                      className="w-full py-1.5 rounded-lg text-xs font-bold text-cyan-300 bg-cyan-400/10 hover:bg-cyan-400/20 border border-cyan-400/20 transition flex items-center justify-center gap-1.5"
+                      className="w-full py-1.5 rounded-lg text-xs font-bold text-cyan-700 bg-cyan-50 hover:bg-cyan-100 border border-cyan-200 transition flex items-center justify-center gap-1.5"
                     >
                       <PlayCircle size={13} />
                       Start Sprint

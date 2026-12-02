@@ -158,10 +158,10 @@ export function PageToolbar({
   ];
 
   return (
-    <div className="flex items-center gap-1 px-4 py-2 bg-[#090e18] border-b border-white/[0.06] overflow-x-auto select-none scrollbar-none text-slate-300">
+    <div className="flex items-center gap-1 px-4 py-2 bg-slate-50 border-b border-slate-200 overflow-x-auto select-none scrollbar-none text-slate-700">
       {tools.map((group, gIdx) => (
         <React.Fragment key={group.group}>
-          {gIdx > 0 && <div className="h-4 w-[1px] bg-white/[0.08] mx-1 shrink-0" />}
+          {gIdx > 0 && <div className="h-4 w-[1px] bg-slate-200 mx-1 shrink-0" />}
           <div className="flex items-center gap-0.5 shrink-0">
             {group.items.map((item) => {
               const Icon = item.icon;
@@ -172,7 +172,7 @@ export function PageToolbar({
                   disabled={disabled}
                   onClick={item.action}
                   title={`${item.label} ${item.shortcut ? `(${item.shortcut})` : ""}`}
-                  className="p-1.5 rounded-md hover:bg-white/[0.08] hover:text-white transition active:scale-95 text-slate-400 hover:text-cyan-300 disabled:opacity-40 disabled:pointer-events-none"
+                  className="p-1.5 rounded-md hover:bg-slate-200/70 transition active:scale-95 text-slate-600 hover:text-cyan-700 disabled:opacity-40 disabled:pointer-events-none"
                 >
                   <Icon size={14} />
                 </button>
@@ -185,13 +185,13 @@ export function PageToolbar({
       {/* # Issue Embed Summoner Button */}
       {onOpenIssueEmbed && (
         <>
-          <div className="h-4 w-[1px] bg-white/[0.08] mx-1 shrink-0" />
+          <div className="h-4 w-[1px] bg-slate-200 mx-1 shrink-0" />
           <button
             type="button"
             disabled={disabled}
             onClick={onOpenIssueEmbed}
             title="Embed Issue Reference (or type # anywhere)"
-            className="flex items-center gap-1 px-2 py-1 rounded-md bg-cyan-400/10 hover:bg-cyan-400/20 text-cyan-300 border border-cyan-400/20 text-xs font-mono font-semibold transition active:scale-95 shrink-0"
+            className="flex items-center gap-1 px-2 py-1 rounded-md bg-cyan-50 hover:bg-cyan-100 text-cyan-700 border border-cyan-200 text-xs font-mono font-semibold transition active:scale-95 shrink-0"
           >
             <Hash size={12} />
             <span>Embed Issue</span>

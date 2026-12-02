@@ -56,23 +56,23 @@ export function IssueActivities({ issueId }: IssueActivitiesProps) {
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex items-center gap-2 text-xs font-bold text-slate-300">
-        <History size={14} className="text-cyan-400" />
+      <div className="flex items-center gap-2 text-xs font-bold text-slate-800">
+        <History size={14} className="text-cyan-600" />
         <span>Activity History ({activities.length})</span>
       </div>
 
       {loading ? (
         <div className="py-6 flex items-center justify-center gap-2 text-xs text-slate-500">
-          <Loader2 size={14} className="animate-spin text-cyan-400" />
+          <Loader2 size={14} className="animate-spin text-cyan-600" />
           Loading audit log...
         </div>
       ) : activities.length === 0 ? (
-        <div className="py-8 px-4 text-center rounded-xl bg-white/[0.02] border border-white/[0.05]">
-          <p className="text-xs text-slate-400">No activity logged yet.</p>
-          <p className="text-[11px] text-slate-600 mt-0.5">Changes to state, priority, or assignee will appear here.</p>
+        <div className="py-8 px-4 text-center rounded-xl bg-slate-50 border border-slate-200">
+          <p className="text-xs text-slate-600">No activity logged yet.</p>
+          <p className="text-[11px] text-slate-500 mt-0.5">Changes to state, priority, or assignee will appear here.</p>
         </div>
       ) : (
-        <div className="relative pl-6 space-y-4 before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-[1px] before:bg-white/10">
+        <div className="relative pl-6 space-y-4 before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-[1px] before:bg-slate-200">
           {activities.map((act) => {
             const actorName = act.actor?.full_name || act.actor?.name || "System / User";
             const dateStr = new Date(act.created_at).toLocaleString(undefined, {
@@ -89,22 +89,22 @@ export function IssueActivities({ issueId }: IssueActivitiesProps) {
             return (
               <div key={act.id} className="relative flex flex-col gap-1 text-xs">
                 {/* Node icon */}
-                <div className="absolute -left-6 top-0.5 w-3 h-3 rounded-full bg-[#0a0f1d] border-2 border-cyan-400" />
+                <div className="absolute -left-6 top-0.5 w-3 h-3 rounded-full bg-white border-2 border-cyan-500" />
 
-                <div className="flex items-center gap-2 flex-wrap text-slate-400">
-                  <span className="font-semibold text-white">{actorName}</span>
+                <div className="flex items-center gap-2 flex-wrap text-slate-600">
+                  <span className="font-semibold text-slate-900">{actorName}</span>
                   <span>changed</span>
-                  <span className="font-mono text-cyan-300 font-medium px-1.5 py-0.5 rounded bg-cyan-400/10 text-[11px]">
+                  <span className="font-mono text-cyan-700 font-medium px-1.5 py-0.5 rounded bg-cyan-50 border border-cyan-200 text-[11px]">
                     {fieldLabel}
                   </span>
                   {act.old_value && (
                     <>
                       <span>from</span>
-                      <span className="line-through text-slate-500 font-mono text-[11px]">{oldValFormatted}</span>
+                      <span className="line-through text-slate-400 font-mono text-[11px]">{oldValFormatted}</span>
                     </>
                   )}
                   <span>to</span>
-                  <span className="font-semibold text-slate-200 font-mono text-[11px]">{newValFormatted}</span>
+                  <span className="font-semibold text-slate-900 font-mono text-[11px]">{newValFormatted}</span>
                 </div>
                 <span className="text-[10px] text-slate-500 font-mono">{dateStr}</span>
               </div>

@@ -71,33 +71,33 @@ export function PageIssueEmbed({
 
   const stateColors: Record<string, { bg: string; text: string; border: string; icon: any }> = {
     done: {
-      bg: "bg-emerald-500/10",
-      text: "text-emerald-400",
-      border: "border-emerald-500/30",
+      bg: "bg-emerald-50",
+      text: "text-emerald-700",
+      border: "border-emerald-200",
       icon: CheckCircle2,
     },
     in_progress: {
-      bg: "bg-cyan-500/10",
-      text: "text-cyan-400",
-      border: "border-cyan-500/30",
+      bg: "bg-cyan-50",
+      text: "text-cyan-700",
+      border: "border-cyan-200",
       icon: Clock,
     },
     todo: {
-      bg: "bg-slate-500/10",
-      text: "text-slate-400",
-      border: "border-slate-500/20",
+      bg: "bg-slate-100",
+      text: "text-slate-700",
+      border: "border-slate-200",
       icon: Circle,
     },
     backlog: {
-      bg: "bg-indigo-500/10",
-      text: "text-indigo-400",
-      border: "border-indigo-500/30",
+      bg: "bg-indigo-50",
+      text: "text-indigo-700",
+      border: "border-indigo-200",
       icon: Layers,
     },
     canceled: {
-      bg: "bg-rose-500/10",
-      text: "text-rose-400",
-      border: "border-rose-500/30",
+      bg: "bg-rose-50",
+      text: "text-rose-700",
+      border: "border-rose-200",
       icon: XCircle,
     },
   };
@@ -105,9 +105,9 @@ export function PageIssueEmbed({
   const stateInfo = issue?.state && stateColors[issue.state]
     ? stateColors[issue.state]
     : {
-        bg: "bg-slate-500/10",
-        text: "text-slate-400",
-        border: "border-slate-500/20",
+        bg: "bg-slate-100",
+        text: "text-slate-600",
+        border: "border-slate-200",
         icon: Circle,
       };
 
@@ -118,8 +118,8 @@ export function PageIssueEmbed({
 
   if (loading) {
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[#111a2e] border border-white/10 text-xs text-slate-400 font-mono align-middle my-0.5">
-        <Loader2 size={11} className="animate-spin text-cyan-400" />
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-xs text-slate-600 font-mono align-middle my-0.5">
+        <Loader2 size={11} className="animate-spin text-cyan-600" />
         <span>#{cleanId}</span>
       </span>
     );
@@ -127,7 +127,7 @@ export function PageIssueEmbed({
 
   if (!issue) {
     return (
-      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-xs font-mono text-cyan-400 hover:underline align-middle my-0.5">
+      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-xs font-mono text-cyan-700 hover:underline align-middle my-0.5">
         #{cleanId}
       </span>
     );
@@ -136,10 +136,10 @@ export function PageIssueEmbed({
   return (
     <span
       onClick={() => onOpenIssue?.(issue.id)}
-      className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-[#0e172a] hover:bg-[#131f38] border border-white/[0.12] hover:border-cyan-400/40 text-xs transition cursor-pointer group shadow-sm align-middle my-0.5 select-none"
+      className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 hover:border-cyan-300 text-xs transition cursor-pointer group shadow-xs align-middle my-0.5 select-none"
       title={`Issue: ${displayIdentifier} · ${issue.title} (${issue.state})`}
     >
-      <span className="font-mono font-bold text-cyan-400 group-hover:text-cyan-300 transition">
+      <span className="font-mono font-bold text-cyan-700 group-hover:text-cyan-800 transition">
         #{displayIdentifier}
       </span>
 
@@ -148,11 +148,11 @@ export function PageIssueEmbed({
         <span className="capitalize">{issue.state.replace("_", " ")}</span>
       </span>
 
-      <span className="text-slate-200 group-hover:text-white truncate max-w-[200px] md:max-w-[280px]">
+      <span className="text-slate-800 group-hover:text-slate-950 truncate max-w-[200px] md:max-w-[280px]">
         {issue.title}
       </span>
 
-      <ExternalLink size={11} className="text-slate-500 group-hover:text-cyan-300 opacity-0 group-hover:opacity-100 transition shrink-0" />
+      <ExternalLink size={11} className="text-slate-400 group-hover:text-cyan-600 opacity-0 group-hover:opacity-100 transition shrink-0" />
     </span>
   );
 }
@@ -234,20 +234,20 @@ export function IssueAutocompleteDropdown({
   return (
     <div
       ref={dropdownRef}
-      className="absolute z-50 mt-1 w-80 md:w-96 rounded-xl bg-[#0d1424] border border-cyan-500/30 shadow-2xl shadow-black/80 overflow-hidden animate-in fade-in duration-100"
+      className="absolute z-50 mt-1 w-80 md:w-96 rounded-xl bg-white border border-slate-200 shadow-2xl overflow-hidden animate-in fade-in duration-100"
     >
-      <div className="px-3 py-2 border-b border-white/[0.08] bg-[#0a0f1d] flex items-center justify-between text-[11px] font-mono text-slate-400">
-        <span className="flex items-center gap-1.5 text-cyan-400">
+      <div className="px-3 py-2 border-b border-slate-200 bg-slate-50 flex items-center justify-between text-[11px] font-mono text-slate-600">
+        <span className="flex items-center gap-1.5 text-cyan-700 font-semibold">
           <Search size={12} />
           Link an Issue ({query || "#"})
         </span>
         <span className="text-[10px] text-slate-500">↑↓ to navigate · ↵ select</span>
       </div>
 
-      <div className="max-h-60 overflow-y-auto p-1.5 divide-y divide-white/[0.04]">
+      <div className="max-h-60 overflow-y-auto p-1.5 divide-y divide-slate-100">
         {loading ? (
-          <div className="py-6 flex items-center justify-center gap-2 text-xs text-slate-400">
-            <Loader2 size={13} className="animate-spin text-cyan-400" />
+          <div className="py-6 flex items-center justify-center gap-2 text-xs text-slate-500">
+            <Loader2 size={13} className="animate-spin text-cyan-600" />
             Searching issues...
           </div>
         ) : issues.length === 0 ? (
@@ -268,20 +268,20 @@ export function IssueAutocompleteDropdown({
                 onMouseEnter={() => setSelectedIndex(idx)}
                 className={`flex items-center justify-between px-3 py-2 rounded-lg cursor-pointer transition ${
                   isSelected
-                    ? "bg-cyan-500/15 border border-cyan-400/30 text-white"
-                    : "text-slate-300 hover:bg-white/[0.04]"
+                    ? "bg-cyan-50 border border-cyan-200 text-slate-900"
+                    : "text-slate-700 hover:bg-slate-50"
                 }`}
               >
                 <div className="min-w-0 pr-2">
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-mono font-bold text-cyan-400">
+                    <span className="text-[11px] font-mono font-bold text-cyan-700">
                       #{ident}
                     </span>
-                    <span className="text-[10px] uppercase font-mono px-1.5 py-0.2 rounded bg-white/5 text-slate-400">
+                    <span className="text-[10px] uppercase font-mono px-1.5 py-0.2 rounded bg-slate-100 text-slate-600 border border-slate-200">
                       {item.state}
                     </span>
                   </div>
-                  <p className="text-xs truncate font-medium mt-0.5 text-slate-200">
+                  <p className="text-xs truncate font-medium mt-0.5 text-slate-900">
                     {item.title}
                   </p>
                 </div>

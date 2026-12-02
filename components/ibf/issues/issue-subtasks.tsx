@@ -104,14 +104,14 @@ export function IssueSubtasks({
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2 text-xs font-bold text-slate-300">
-          <CheckSquare size={14} className="text-cyan-400" />
+        <div className="flex items-center gap-2 text-xs font-bold text-slate-800">
+          <CheckSquare size={14} className="text-cyan-600" />
           <span>
             Subtasks ({completedCount}/{subtasks.length})
           </span>
         </div>
         {subtasks.length > 0 && (
-          <span className="font-mono text-[11px] text-cyan-300 font-semibold">
+          <span className="font-mono text-[11px] text-cyan-700 font-semibold">
             {progressPercent}%
           </span>
         )}
@@ -130,14 +130,14 @@ export function IssueSubtasks({
             <div
               key={task.id}
               onClick={() => handleToggle(task)}
-              className="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-[#0a0f1d] hover:bg-[#0f172a] border border-white/[0.05] hover:border-white/10 transition cursor-pointer group"
+              className="flex items-center gap-2.5 px-3 py-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 hover:border-slate-300 transition cursor-pointer group"
             >
               <button
                 type="button"
-                className="text-slate-500 group-hover:text-cyan-400 transition"
+                className="text-slate-400 group-hover:text-cyan-600 transition"
               >
                 {isDone ? (
-                  <CheckCircle2 size={15} className="text-emerald-400" />
+                  <CheckCircle2 size={15} className="text-emerald-600" />
                 ) : (
                   <Circle size={15} />
                 )}
@@ -150,7 +150,7 @@ export function IssueSubtasks({
               />
               <span
                 className={`text-xs flex-1 transition ${
-                  isDone ? "line-through text-slate-500" : "text-slate-200"
+                  isDone ? "line-through text-slate-400" : "text-slate-800"
                 }`}
               >
                 {task.title}
@@ -169,12 +169,12 @@ export function IssueSubtasks({
             onChange={(e) => setNewTitle(e.target.value)}
             placeholder="Subtask title... (Press Enter)"
             autoFocus
-            className="flex-1 px-3 py-1.5 rounded-lg bg-[#0a0f1d] border border-cyan-400/50 text-xs text-white focus:outline-none"
+            className="flex-1 px-3 py-1.5 rounded-lg bg-white border border-cyan-500 text-xs text-slate-900 placeholder-slate-400 focus:outline-none"
           />
           <button
             type="submit"
             disabled={!newTitle.trim() || loading}
-            className="px-2.5 py-1.5 rounded-lg bg-cyan-300 text-slate-950 font-bold text-xs hover:bg-cyan-200 transition"
+            className="btn btn-primary px-2.5 py-1.5 rounded-lg font-bold text-xs transition"
           >
             {loading ? <Loader2 size={13} className="animate-spin" /> : "Add"}
           </button>
@@ -184,7 +184,7 @@ export function IssueSubtasks({
               setIsAdding(false);
               setNewTitle("");
             }}
-            className="px-2 py-1.5 text-xs text-slate-400 hover:text-white"
+            className="px-2 py-1.5 text-xs text-slate-500 hover:text-slate-900"
           >
             Cancel
           </button>
@@ -193,7 +193,7 @@ export function IssueSubtasks({
         <button
           type="button"
           onClick={() => setIsAdding(true)}
-          className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-cyan-300 font-medium py-1 px-2 rounded-md hover:bg-white/5 transition w-fit"
+          className="flex items-center gap-1.5 text-xs text-slate-600 hover:text-cyan-700 font-medium py-1 px-2 rounded-md hover:bg-slate-100 transition w-fit"
         >
           <Plus size={13} />
           Add subtask

@@ -69,20 +69,20 @@ export function IssueComments({ issueId }: IssueCommentsProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center gap-2 text-xs font-bold text-slate-300">
-        <MessageSquare size={14} className="text-cyan-400" />
+      <div className="flex items-center gap-2 text-xs font-bold text-slate-800">
+        <MessageSquare size={14} className="text-cyan-600" />
         <span>Discussion ({comments.length})</span>
       </div>
 
       {loading ? (
         <div className="py-6 flex items-center justify-center gap-2 text-xs text-slate-500">
-          <Loader2 size={14} className="animate-spin text-cyan-400" />
+          <Loader2 size={14} className="animate-spin text-cyan-600" />
           Loading comments...
         </div>
       ) : comments.length === 0 ? (
-        <div className="py-8 px-4 text-center rounded-xl bg-white/[0.02] border border-white/[0.05]">
-          <p className="text-xs text-slate-400">No comments yet.</p>
-          <p className="text-[11px] text-slate-600 mt-0.5">Start the discussion below.</p>
+        <div className="py-8 px-4 text-center rounded-xl bg-slate-50 border border-slate-200">
+          <p className="text-xs text-slate-600">No comments yet.</p>
+          <p className="text-[11px] text-slate-500 mt-0.5">Start the discussion below.</p>
         </div>
       ) : (
         <div className="flex flex-col gap-3">
@@ -98,7 +98,7 @@ export function IssueComments({ issueId }: IssueCommentsProps) {
             return (
               <div
                 key={comment.id}
-                className="p-3.5 rounded-xl bg-[#0b101c] border border-white/[0.06] flex flex-col gap-2 hover:border-white/10 transition"
+                className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col gap-2 hover:border-slate-300 transition"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
@@ -107,11 +107,11 @@ export function IssueComments({ issueId }: IssueCommentsProps) {
                       src={comment.actor?.avatar_url || undefined}
                       size="xs"
                     />
-                    <span className="text-xs font-semibold text-white">{authorName}</span>
+                    <span className="text-xs font-semibold text-slate-900">{authorName}</span>
                   </div>
                   <span className="text-[10px] text-slate-500 font-mono">{timeStr}</span>
                 </div>
-                <div className="text-xs text-slate-300 whitespace-pre-wrap leading-relaxed pl-7">
+                <div className="text-xs text-slate-700 whitespace-pre-wrap leading-relaxed pl-7">
                   {comment.comment_html}
                 </div>
               </div>
@@ -122,14 +122,14 @@ export function IssueComments({ issueId }: IssueCommentsProps) {
 
       {/* Post comment input */}
       <form onSubmit={handlePostComment} className="flex flex-col gap-2 pt-2">
-        {error && <p className="text-[11px] text-rose-400">{error}</p>}
+        {error && <p className="text-[11px] text-rose-700">{error}</p>}
         <div className="relative">
           <textarea
             value={newComment}
             onChange={(e) => setNewComment(e.target.value)}
             placeholder="Write a comment, note, or @mention..."
             rows={3}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-[#090e18] border border-white/[0.08] text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-cyan-400 focus:border-cyan-400/50 resize-none transition"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-cyan-500 focus:border-cyan-500 resize-none transition"
             onKeyDown={(e) => {
               if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
                 handlePostComment(e);
@@ -142,7 +142,7 @@ export function IssueComments({ issueId }: IssueCommentsProps) {
           <button
             type="submit"
             disabled={!newComment.trim() || submitting}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-300 hover:bg-cyan-200 disabled:opacity-40 disabled:hover:bg-cyan-300 text-slate-950 font-bold text-xs transition"
+            className="btn btn-primary flex items-center gap-1.5 px-3 py-1.5 rounded-lg disabled:opacity-40 font-bold text-xs transition"
           >
             {submitting ? (
               <Loader2 size={13} className="animate-spin" />

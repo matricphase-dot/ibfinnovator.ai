@@ -126,22 +126,22 @@ export function CycleModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-150">
-      <div className="w-full max-w-lg bg-[#0e1626] border border-white/10 rounded-2xl p-6 shadow-2xl relative text-slate-100">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs animate-in fade-in duration-150">
+      <div className="w-full max-w-lg bg-white border border-slate-200 rounded-2xl p-6 shadow-2xl relative text-slate-900">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-white/5 transition"
+          className="absolute top-4 right-4 p-1.5 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition"
         >
           <X size={18} />
         </button>
 
-        <h2 className="text-base font-bold text-white mb-4">
+        <h2 className="text-base font-bold text-slate-900 mb-4">
           {isEditing ? "Edit Sprint Cycle" : "Create New Sprint"}
         </h2>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+            <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">
               Sprint Name
             </label>
             <input
@@ -151,12 +151,12 @@ export function CycleModal({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Sprint 5 · Core Architecture"
-              className="w-full px-3.5 py-2.5 bg-[#080d18] border border-white/10 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-cyan-300"
+              className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-cyan-500"
             />
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+            <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">
               Sprint Goal / Description
             </label>
             <textarea
@@ -164,64 +164,64 @@ export function CycleModal({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Key deliverable goals or focus areas..."
-              className="w-full px-3.5 py-2.5 bg-[#080d18] border border-white/10 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:ring-1 focus:ring-cyan-300 resize-none leading-relaxed"
+              className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-cyan-500 resize-none leading-relaxed"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+              <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">
                 Start Date
               </label>
               <input
                 type="date"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
-                className="w-full px-3 py-2 bg-[#080d18] border border-white/10 rounded-xl text-xs text-slate-300 focus:outline-none focus:ring-1 focus:ring-cyan-300 cursor-pointer"
+                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-cyan-500 cursor-pointer"
               />
             </div>
             <div>
-              <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+              <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">
                 End Date
               </label>
               <input
                 type="date"
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
-                className="w-full px-3 py-2 bg-[#080d18] border border-white/10 rounded-xl text-xs text-slate-300 focus:outline-none focus:ring-1 focus:ring-cyan-300 cursor-pointer"
+                className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-cyan-500 cursor-pointer"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">
+            <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">
               Lifecycle Status
             </label>
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value as any)}
-              className="w-full px-3 py-2 bg-[#080d18] border border-white/10 rounded-xl text-xs text-white focus:outline-none focus:ring-1 focus:ring-cyan-300 cursor-pointer"
+              className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-1 focus:ring-cyan-500 cursor-pointer"
             >
               <option value="planned">Draft / Upcoming</option>
               <option value="active">Active (Current Sprint)</option>
               <option value="completed">Completed (Archived)</option>
             </select>
             {status === "active" && (
-              <p className="text-[11px] text-amber-400 mt-1">
+              <p className="text-[11px] text-amber-700 mt-1">
                 Setting this sprint to Active will demote any other active sprint in this project.
               </p>
             )}
           </div>
 
-          {error && <p className="text-xs text-rose-400 mt-2">{error}</p>}
+          {error && <p className="text-xs text-rose-600 mt-2">{error}</p>}
 
-          <div className="flex items-center justify-between gap-2.5 pt-4 border-t border-white/[0.06]">
+          <div className="flex items-center justify-between gap-2.5 pt-4 border-t border-slate-200">
             {isEditing ? (
               <button
                 type="button"
                 disabled={deleting}
                 onClick={handleDelete}
-                className="px-3 py-2 text-xs font-semibold text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 rounded-xl transition flex items-center gap-1.5 disabled:opacity-50"
+                className="px-3 py-2 text-xs font-semibold text-rose-600 hover:text-rose-700 hover:bg-rose-50 rounded-xl transition flex items-center gap-1.5 disabled:opacity-50"
               >
                 {deleting ? (
                   <Loader2 size={13} className="animate-spin" />
@@ -238,14 +238,14 @@ export function CycleModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 text-xs font-semibold text-slate-400 hover:text-white hover:bg-white/5 rounded-xl transition"
+                className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={loading || !name.trim()}
-                className="px-4 py-2 text-xs font-bold bg-cyan-300 text-slate-950 hover:bg-cyan-200 rounded-xl transition disabled:opacity-50 flex items-center gap-1.5 shadow-sm"
+                className="btn btn-primary text-xs py-2 disabled:opacity-50"
               >
                 {loading && <Loader2 size={14} className="animate-spin" />}
                 {isEditing ? "Save Sprint" : "Create Sprint"}

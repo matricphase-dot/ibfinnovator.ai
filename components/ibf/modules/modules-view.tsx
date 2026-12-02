@@ -147,17 +147,17 @@ export function ModulesView({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-base font-bold text-white flex items-center gap-2">
-            <Layers size={18} className="text-cyan-400" />
+          <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
+            <Layers size={18} className="text-cyan-700" />
             Feature Modules (Epics)
           </h2>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <p className="text-xs text-slate-600 mt-0.5">
             Group related issues into strategic roadmap initiatives and track milestone delivery.
           </p>
         </div>
         <button
           onClick={handleOpenCreateModal}
-          className="self-start sm:self-auto flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-cyan-300 hover:bg-cyan-200 text-slate-950 font-bold text-xs transition shadow-sm"
+          className="btn btn-primary self-start sm:self-auto text-xs py-2"
         >
           <Plus size={15} />
           New Module
@@ -166,43 +166,43 @@ export function ModulesView({
 
       {/* Summary Metrics Bar */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div className="p-3.5 rounded-2xl bg-[#090e18] border border-white/[0.08] flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-white/5 text-slate-400 grid place-items-center">
+        <div className="p-3.5 rounded-2xl bg-white border border-slate-200 flex items-center gap-3 shadow-2xs">
+          <div className="w-9 h-9 rounded-xl bg-slate-100 text-slate-600 grid place-items-center">
             <Layers size={18} />
           </div>
           <div>
             <div className="text-[10px] uppercase font-mono text-slate-500">Total Epics</div>
-            <div className="text-lg font-bold text-white font-mono">{totalCount}</div>
+            <div className="text-lg font-bold text-slate-900 font-mono">{totalCount}</div>
           </div>
         </div>
 
-        <div className="p-3.5 rounded-2xl bg-[#090e18] border border-white/[0.08] flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-sky-400/10 text-sky-400 grid place-items-center">
+        <div className="p-3.5 rounded-2xl bg-white border border-slate-200 flex items-center gap-3 shadow-2xs">
+          <div className="w-9 h-9 rounded-xl bg-sky-50 border border-sky-200 text-sky-700 grid place-items-center">
             <PlayCircle size={18} />
           </div>
           <div>
             <div className="text-[10px] uppercase font-mono text-slate-500">In Progress</div>
-            <div className="text-lg font-bold text-sky-400 font-mono">{inProgressCount}</div>
+            <div className="text-lg font-bold text-sky-700 font-mono">{inProgressCount}</div>
           </div>
         </div>
 
-        <div className="p-3.5 rounded-2xl bg-[#090e18] border border-white/[0.08] flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-emerald-400/10 text-emerald-400 grid place-items-center">
+        <div className="p-3.5 rounded-2xl bg-white border border-slate-200 flex items-center gap-3 shadow-2xs">
+          <div className="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 grid place-items-center">
             <CheckCircle2 size={18} />
           </div>
           <div>
             <div className="text-[10px] uppercase font-mono text-slate-500">Completed</div>
-            <div className="text-lg font-bold text-emerald-400 font-mono">{completedCount}</div>
+            <div className="text-lg font-bold text-emerald-700 font-mono">{completedCount}</div>
           </div>
         </div>
 
-        <div className="p-3.5 rounded-2xl bg-[#090e18] border border-white/[0.08] flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-cyan-400/10 text-cyan-300 grid place-items-center">
+        <div className="p-3.5 rounded-2xl bg-white border border-slate-200 flex items-center gap-3 shadow-2xs">
+          <div className="w-9 h-9 rounded-xl bg-cyan-50 border border-cyan-200 text-cyan-700 grid place-items-center">
             <BarChart3 size={18} />
           </div>
           <div>
             <div className="text-[10px] uppercase font-mono text-slate-500">Roadmap Velocity</div>
-            <div className="text-lg font-bold text-cyan-300 font-mono">{overallProgress}%</div>
+            <div className="text-lg font-bold text-cyan-700 font-mono">{overallProgress}%</div>
           </div>
         </div>
       </div>
@@ -210,7 +210,7 @@ export function ModulesView({
       {/* Filter and Search Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         {/* Status Filter Tabs */}
-        <div className="flex items-center gap-1 p-1 bg-[#090e18] rounded-xl border border-white/[0.08] overflow-x-auto">
+        <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-xl border border-slate-200 overflow-x-auto">
           {(
             [
               { id: "all", label: "All" },
@@ -225,8 +225,8 @@ export function ModulesView({
               onClick={() => setActiveFilter(tab.id)}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition whitespace-nowrap ${
                 activeFilter === tab.id
-                  ? "bg-white/10 text-white font-bold"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-white text-cyan-700 border border-cyan-200 font-bold shadow-2xs"
+                  : "text-slate-600 hover:text-slate-900"
               }`}
             >
               {tab.label}
@@ -242,42 +242,42 @@ export function ModulesView({
             placeholder="Search epics…"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 bg-[#090e18] border border-white/[0.08] rounded-xl text-xs text-white placeholder-slate-500 focus:outline-hidden focus:border-cyan-400"
+            className="w-full pl-9 pr-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs text-slate-900 placeholder-slate-400 focus:outline-hidden focus:border-cyan-500 shadow-2xs"
           />
         </div>
       </div>
 
       {/* Main Content Area */}
       {loading ? (
-        <div className="py-20 flex items-center justify-center gap-2 text-xs text-slate-400">
-          <Loader2 size={16} className="animate-spin text-cyan-400" />
+        <div className="py-20 flex items-center justify-center gap-2 text-xs text-slate-500">
+          <Loader2 size={16} className="animate-spin text-cyan-600" />
           Loading feature modules…
         </div>
       ) : error ? (
-        <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs">
+        <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs">
           {error}
         </div>
       ) : modules.length === 0 ? (
-        <div className="py-16 px-6 text-center rounded-2xl bg-[#090e18] border border-white/[0.08] flex flex-col items-center justify-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-cyan-400/10 text-cyan-300 grid place-items-center">
+        <div className="py-16 px-6 text-center rounded-2xl bg-white border border-dashed border-slate-300 flex flex-col items-center justify-center gap-3">
+          <div className="w-12 h-12 rounded-2xl bg-cyan-50 border border-cyan-200 text-cyan-700 grid place-items-center">
             <Layers size={24} />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-white">No feature modules yet</h3>
-            <p className="text-xs text-slate-400 max-w-sm mt-1">
+            <h3 className="text-sm font-bold text-slate-900">No feature modules yet</h3>
+            <p className="text-xs text-slate-600 max-w-sm mt-1">
               Organize your backlog into high-level Epics like &quot;Authentication&quot;, &quot;Payment Gateway&quot;, or &quot;AI Engine&quot;.
             </p>
           </div>
           <button
             onClick={handleOpenCreateModal}
-            className="flex items-center gap-1.5 px-4 py-2 mt-2 rounded-xl bg-cyan-300 hover:bg-cyan-200 text-slate-950 font-bold text-xs transition"
+            className="btn btn-primary mt-2 text-xs py-2"
           >
             <Plus size={14} />
             Create First Module
           </button>
         </div>
       ) : filteredModules.length === 0 ? (
-        <div className="py-12 text-center text-xs text-slate-500 bg-[#090e18]/50 rounded-xl border border-white/[0.04]">
+        <div className="py-12 text-center text-xs text-slate-500 bg-white rounded-xl border border-slate-200">
           No feature modules match your search or filter criteria.
         </div>
       ) : (

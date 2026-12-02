@@ -198,14 +198,14 @@ export function PagesView({ projectId, onOpenIssue }: PagesViewProps) {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <div className="p-1.5 rounded-lg bg-cyan-400/10 text-cyan-400 border border-cyan-400/20">
+            <div className="p-1.5 rounded-lg bg-cyan-50 text-cyan-700 border border-cyan-200">
               <FileText size={18} />
             </div>
-            <h1 className="text-lg md:text-xl font-extrabold text-white font-display tracking-tight">
+            <h1 className="text-lg md:text-xl font-extrabold text-slate-900 font-display tracking-tight">
               Pages & Documentation
             </h1>
           </div>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-slate-600 mt-1">
             Collaborative technical specifications, PRDs, architecture guides, and team RFCs.
           </p>
         </div>
@@ -214,11 +214,11 @@ export function PagesView({ projectId, onOpenIssue }: PagesViewProps) {
           type="button"
           onClick={handleCreatePage}
           disabled={creating}
-          className="flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-cyan-300 hover:bg-cyan-200 text-slate-950 font-bold text-xs transition shadow-md hover:shadow-cyan-400/20 active:scale-95 disabled:opacity-50 shrink-0"
+          className="btn btn-primary flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl font-bold text-xs transition shadow-sm active:scale-95 disabled:opacity-50 shrink-0"
         >
           {creating ? (
             <>
-              <Loader2 size={14} className="animate-spin text-slate-950" />
+              <Loader2 size={14} className="animate-spin" />
               <span>Creating...</span>
             </>
           ) : (
@@ -231,32 +231,32 @@ export function PagesView({ projectId, onOpenIssue }: PagesViewProps) {
       </div>
 
       {loading ? (
-        <div className="py-24 flex flex-col items-center justify-center gap-3 text-xs text-slate-400">
-          <Loader2 size={24} className="animate-spin text-cyan-400" />
+        <div className="py-24 flex flex-col items-center justify-center gap-3 text-xs text-slate-500">
+          <Loader2 size={24} className="animate-spin text-cyan-600" />
           <p className="font-mono">Loading documentation catalog...</p>
         </div>
       ) : error ? (
-        <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs flex items-center justify-between">
+        <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center justify-between">
           <span>{error}</span>
           <button
             type="button"
             onClick={loadPages}
-            className="underline hover:text-white font-mono"
+            className="underline hover:text-rose-900 font-mono font-semibold"
           >
             Retry
           </button>
         </div>
       ) : pages.length === 0 ? (
         /* Empty State */
-        <div className="py-20 px-6 text-center rounded-2xl bg-[#090e18] border border-white/[0.08] flex flex-col items-center justify-center gap-4">
-          <div className="w-14 h-14 rounded-2xl bg-cyan-400/10 text-cyan-300 border border-cyan-400/20 grid place-items-center shadow-lg shadow-cyan-500/10">
+        <div className="py-20 px-6 text-center rounded-2xl bg-white border border-slate-200 flex flex-col items-center justify-center gap-4 shadow-xs">
+          <div className="w-14 h-14 rounded-2xl bg-cyan-50 text-cyan-700 border border-cyan-200 grid place-items-center">
             <FileText size={28} />
           </div>
           <div className="max-w-md">
-            <h3 className="text-base font-bold text-white font-display">
+            <h3 className="text-base font-bold text-slate-900 font-display">
               No technical documents yet
             </h3>
-            <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
+            <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">
               Create Product Requirement Documents (PRDs), RFCs, and architecture specifications
               with Notion-grade Markdown, auto-save, and inline live issue tracking.
             </p>
@@ -265,7 +265,7 @@ export function PagesView({ projectId, onOpenIssue }: PagesViewProps) {
             type="button"
             onClick={handleCreatePage}
             disabled={creating}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-cyan-300 hover:bg-cyan-200 text-slate-950 font-bold text-xs transition shadow-md active:scale-95"
+            className="btn btn-primary flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs transition shadow-sm active:scale-95"
           >
             <Plus size={15} />
             <span>Create First Document</span>
@@ -276,7 +276,7 @@ export function PagesView({ projectId, onOpenIssue }: PagesViewProps) {
           {/* 2. Pinned / Favorite Documents Carousel */}
           {favoritePages.length > 0 && (
             <div className="flex flex-col gap-3">
-              <span className="text-[11px] font-bold text-amber-400 uppercase font-mono tracking-wider flex items-center gap-1.5">
+              <span className="text-[11px] font-bold text-amber-700 uppercase font-mono tracking-wider flex items-center gap-1.5">
                 <Star size={13} fill="currentColor" />
                 Pinned Documents ({favoritePages.length})
               </span>
@@ -285,19 +285,19 @@ export function PagesView({ projectId, onOpenIssue }: PagesViewProps) {
                   <div
                     key={p.id}
                     onClick={() => handleSelectPage(p)}
-                    className="p-4 rounded-xl bg-[#0a0f1d] hover:bg-[#0f172a] border border-amber-400/20 hover:border-amber-400/50 transition cursor-pointer group flex flex-col justify-between gap-3 shadow-sm hover:shadow-amber-400/10"
+                    className="p-4 rounded-xl bg-white hover:bg-slate-50 border border-amber-200 hover:border-amber-400 transition cursor-pointer group flex flex-col justify-between gap-3 shadow-xs"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-2.5 truncate">
-                        <FileText size={16} className="text-amber-400 shrink-0" />
-                        <span className="text-xs font-bold text-slate-100 group-hover:text-amber-300 transition truncate">
+                        <FileText size={16} className="text-amber-600 shrink-0" />
+                        <span className="text-xs font-bold text-slate-900 group-hover:text-amber-700 transition truncate">
                           {p.title || "Untitled Document"}
                         </span>
                       </div>
-                      <Star size={13} className="text-amber-400 shrink-0" fill="currentColor" />
+                      <Star size={13} className="text-amber-500 shrink-0" fill="currentColor" />
                     </div>
 
-                    <div className="flex items-center justify-between text-[11px] text-slate-500 font-mono pt-2 border-t border-white/[0.04]">
+                    <div className="flex items-center justify-between text-[11px] text-slate-500 font-mono pt-2 border-t border-slate-100">
                       <span className="truncate">
                         {p.author?.full_name || p.author?.name || "Team member"}
                       </span>
@@ -316,31 +316,31 @@ export function PagesView({ projectId, onOpenIssue }: PagesViewProps) {
           )}
 
           {/* 3. Search & Filter Bar */}
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-2 rounded-xl bg-[#090e18] border border-white/[0.06]">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-2 rounded-xl bg-white border border-slate-200 shadow-xs">
             {/* Search Input */}
             <div className="relative flex-1">
               <Search
                 size={15}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500"
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
               />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search documents by title or markdown content..."
-                className="w-full bg-transparent pl-9 pr-4 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none"
+                className="w-full bg-transparent pl-9 pr-4 py-1.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none border-0 shadow-none"
               />
             </div>
 
             {/* Filter Tabs */}
-            <div className="flex items-center gap-1 p-0.5 rounded-lg bg-white/5 border border-white/5 text-xs shrink-0 self-start sm:self-auto">
+            <div className="flex items-center gap-1 p-0.5 rounded-lg bg-slate-100 border border-slate-200 text-xs shrink-0 self-start sm:self-auto">
               <button
                 type="button"
                 onClick={() => setFilterMode("all")}
                 className={`px-3 py-1 rounded-md transition font-medium ${
                   filterMode === "all"
-                    ? "bg-cyan-400 text-slate-950 font-bold"
-                    : "text-slate-400 hover:text-white"
+                    ? "bg-white text-slate-900 font-bold shadow-xs"
+                    : "text-slate-600 hover:text-slate-900"
                 }`}
               >
                 All Docs ({pages.length})
@@ -350,8 +350,8 @@ export function PagesView({ projectId, onOpenIssue }: PagesViewProps) {
                 onClick={() => setFilterMode("favorites")}
                 className={`flex items-center gap-1 px-3 py-1 rounded-md transition font-medium ${
                   filterMode === "favorites"
-                    ? "bg-amber-400 text-slate-950 font-bold"
-                    : "text-slate-400 hover:text-white"
+                    ? "bg-amber-100 text-amber-800 font-bold shadow-xs"
+                    : "text-slate-600 hover:text-slate-900"
                 }`}
               >
                 <Star size={12} fill={filterMode === "favorites" ? "currentColor" : "none"} />
@@ -361,9 +361,9 @@ export function PagesView({ projectId, onOpenIssue }: PagesViewProps) {
           </div>
 
           {/* 4. Document Table */}
-          <div className="rounded-2xl border border-white/[0.08] bg-[#0a0f1d] overflow-hidden shadow-xl shadow-black/40">
+          <div className="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-xs">
             {/* Table Header */}
-            <div className="px-5 py-2.5 border-b border-white/[0.06] bg-[#0c1324] flex items-center justify-between text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400">
+            <div className="px-5 py-2.5 border-b border-slate-200 bg-slate-50 flex items-center justify-between text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500">
               <div className="flex items-center gap-3">
                 <span className="w-5 text-center">★</span>
                 <span>Document Title</span>
@@ -380,7 +380,7 @@ export function PagesView({ projectId, onOpenIssue }: PagesViewProps) {
                 No documents match the current filter or search criteria.
               </div>
             ) : (
-              <div className="divide-y divide-white/[0.04]">
+              <div className="divide-y divide-slate-100">
                 {filteredPages.map((p) => (
                   <PageRow
                     key={p.id}

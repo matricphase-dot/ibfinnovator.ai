@@ -221,41 +221,41 @@ export function PageEditor({
 
   return (
     <div
-      className={`flex flex-col bg-[#080c14] text-slate-100 transition-all ${
+      className={`flex flex-col bg-white text-slate-900 transition-all ${
         isFullscreen
           ? "fixed inset-0 z-50 rounded-none h-screen w-screen"
-          : "h-full min-h-[680px] rounded-2xl border border-white/[0.08] overflow-hidden"
+          : "h-full min-h-[680px] rounded-2xl border border-slate-200 overflow-hidden shadow-xs"
       }`}
     >
       {/* 1. Header Toolbar */}
-      <div className="px-5 py-3 border-b border-white/[0.06] flex items-center justify-between bg-[#0b101c]/90 backdrop-blur-md select-none shrink-0">
+      <div className="px-5 py-3 border-b border-slate-200 flex items-center justify-between bg-slate-50/90 backdrop-blur-md select-none shrink-0">
         {/* Left: Back to Docs + Title breadcrumb + Star */}
         <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"
             onClick={onBack}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/[0.06] transition text-xs font-semibold shrink-0"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-200/60 transition text-xs font-semibold shrink-0"
           >
             <ArrowLeft size={14} />
             <span className="hidden sm:inline">Back to Docs</span>
           </button>
 
-          <div className="h-4 w-[1px] bg-white/10 shrink-0" />
+          <div className="h-4 w-[1px] bg-slate-200 shrink-0" />
 
           <button
             type="button"
             onClick={handleToggleFavorite}
             className={`p-1.5 rounded-lg transition shrink-0 ${
               isFavorite
-                ? "text-amber-400 bg-amber-400/10 border border-amber-400/20"
-                : "text-slate-400 hover:text-white hover:bg-white/5"
+                ? "text-amber-600 bg-amber-50 border border-amber-200"
+                : "text-slate-500 hover:text-slate-900 hover:bg-slate-100"
             }`}
             title={isFavorite ? "Unpin document" : "Pin document"}
           >
             <Star size={14} fill={isFavorite ? "currentColor" : "none"} />
           </button>
 
-          <span className="text-xs text-slate-400 font-medium truncate max-w-[200px] md:max-w-xs">
+          <span className="text-xs text-slate-600 font-medium truncate max-w-[200px] md:max-w-xs">
             {title || "Untitled Document"}
           </span>
         </div>
@@ -263,33 +263,33 @@ export function PageEditor({
         {/* Right: Cloud Status + View Switcher + Fullscreen + Share */}
         <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
           {/* Cloud Auto-save Status */}
-          <div className="flex items-center gap-1.5 text-[11px] font-mono text-slate-400">
+          <div className="flex items-center gap-1.5 text-[11px] font-mono text-slate-500">
             {isSaving ? (
               <>
-                <Loader2 size={13} className="animate-spin text-cyan-400" />
-                <span className="text-cyan-300 hidden sm:inline">Saving...</span>
+                <Loader2 size={13} className="animate-spin text-cyan-600" />
+                <span className="text-cyan-700 hidden sm:inline">Saving...</span>
               </>
             ) : (
               <>
-                <Cloud size={13} className="text-emerald-400" />
-                <span className="text-slate-400 hidden sm:inline">
+                <Cloud size={13} className="text-emerald-600" />
+                <span className="text-slate-500 hidden sm:inline">
                   Saved {lastSaved.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                 </span>
               </>
             )}
           </div>
 
-          <div className="h-4 w-[1px] bg-white/10 hidden sm:block" />
+          <div className="h-4 w-[1px] bg-slate-200 hidden sm:block" />
 
           {/* View Mode Switcher (Edit / Split / Preview) */}
-          <div className="flex items-center p-0.5 rounded-lg bg-white/5 border border-white/5 text-xs">
+          <div className="flex items-center p-0.5 rounded-lg bg-slate-100 border border-slate-200 text-xs">
             <button
               type="button"
               onClick={() => setViewMode("edit")}
               className={`p-1.5 rounded-md transition ${
                 viewMode === "edit"
-                  ? "bg-cyan-400 text-slate-950 font-bold"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-white text-slate-900 font-bold shadow-xs"
+                  : "text-slate-500 hover:text-slate-900"
               }`}
               title="Edit Mode"
             >
@@ -300,8 +300,8 @@ export function PageEditor({
               onClick={() => setViewMode("split")}
               className={`hidden md:block p-1.5 rounded-md transition ${
                 viewMode === "split"
-                  ? "bg-cyan-400 text-slate-950 font-bold"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-white text-slate-900 font-bold shadow-xs"
+                  : "text-slate-500 hover:text-slate-900"
               }`}
               title="Split View (Side-by-Side)"
             >
@@ -312,8 +312,8 @@ export function PageEditor({
               onClick={() => setViewMode("preview")}
               className={`p-1.5 rounded-md transition ${
                 viewMode === "preview"
-                  ? "bg-cyan-400 text-slate-950 font-bold"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-white text-slate-900 font-bold shadow-xs"
+                  : "text-slate-500 hover:text-slate-900"
               }`}
               title="Preview Mode"
             >
@@ -326,7 +326,7 @@ export function PageEditor({
             type="button"
             onClick={handleCopyShareLink}
             title="Copy share link"
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition"
+            className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition"
           >
             <Share2 size={14} />
           </button>
@@ -336,7 +336,7 @@ export function PageEditor({
             type="button"
             onClick={() => setIsFullscreen(!isFullscreen)}
             title={isFullscreen ? "Exit Fullscreen (Esc)" : "Fullscreen Mode"}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition"
+            className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition"
           >
             {isFullscreen ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
           </button>
@@ -356,8 +356,8 @@ export function PageEditor({
         {/* Left / Main Editor Pane */}
         {(viewMode === "edit" || viewMode === "split") && (
           <div
-            className={`flex flex-col h-full overflow-y-auto p-6 md:p-8 ${
-              viewMode === "split" ? "w-1/2 border-r border-white/[0.06]" : "w-full max-w-4xl mx-auto"
+            className={`flex flex-col h-full overflow-y-auto p-6 md:p-8 bg-white ${
+              viewMode === "split" ? "w-1/2 border-r border-slate-200" : "w-full max-w-4xl mx-auto"
             }`}
           >
             {/* Title Input */}
@@ -366,7 +366,7 @@ export function PageEditor({
               value={title}
               onChange={handleTitleChange}
               placeholder="Untitled Document"
-              className="text-2xl md:text-3xl font-extrabold text-white bg-transparent border-none focus:outline-none placeholder-slate-600 mb-6 font-display"
+              className="text-2xl md:text-3xl font-extrabold text-slate-900 bg-transparent border-none shadow-none focus:outline-none placeholder-slate-400 mb-6 font-display"
             />
 
             {/* Markdown Textarea */}
@@ -377,7 +377,7 @@ export function PageEditor({
                 onChange={handleContentChange}
                 onKeyDown={handleKeyDown}
                 placeholder="Write your technical documentation, PRD specifications, or meeting notes here... (type # to link issues)"
-                className="w-full flex-1 bg-transparent border-none text-slate-200 text-sm leading-relaxed focus:outline-none resize-none placeholder-slate-600 font-mono"
+                className="w-full flex-1 bg-transparent border-none shadow-none text-slate-800 text-sm leading-relaxed focus:outline-none resize-none placeholder-slate-400 font-mono"
               />
 
               {/* Autocomplete Dropdown */}
@@ -398,12 +398,12 @@ export function PageEditor({
         {/* Right / Preview Pane */}
         {(viewMode === "preview" || viewMode === "split") && (
           <div
-            className={`flex flex-col h-full overflow-y-auto p-6 md:p-8 bg-[#090d18]/50 ${
+            className={`flex flex-col h-full overflow-y-auto p-6 md:p-8 bg-slate-50/70 ${
               viewMode === "split" ? "w-1/2" : "w-full max-w-4xl mx-auto"
             }`}
           >
             {/* Rendered Document Header */}
-            <h1 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight font-display mb-6 border-b border-white/[0.08] pb-4">
+            <h1 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight font-display mb-6 border-b border-slate-200 pb-4">
               {title || "Untitled Document"}
             </h1>
 
@@ -439,7 +439,7 @@ function MarkdownRenderer({
 }: MarkdownRendererProps) {
   if (!markdown || !markdown.trim()) {
     return (
-      <div className="py-12 text-center text-slate-600 text-sm italic">
+      <div className="py-12 text-center text-slate-500 text-sm italic">
         No content written yet. Switch to Edit mode to write your document.
       </div>
     );
@@ -510,10 +510,10 @@ function MarkdownRenderer({
     } else if (inTable) {
       // Close table
       renderedElements.push(
-        <div key={`table-${i}`} className="my-4 overflow-x-auto rounded-xl border border-white/[0.08]">
+        <div key={`table-${i}`} className="my-4 overflow-x-auto rounded-xl border border-slate-200 bg-white">
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="bg-[#0e1628] border-b border-white/[0.08] text-slate-300 font-bold font-mono">
+              <tr className="bg-slate-50 border-b border-slate-200 text-slate-700 font-bold font-mono">
                 {tableHeader.map((th, hIdx) => (
                   <th key={hIdx} className="px-4 py-2.5">
                     {th}
@@ -521,9 +521,9 @@ function MarkdownRenderer({
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.04] text-slate-300">
+            <tbody className="divide-y divide-slate-100 text-slate-700">
               {tableRows.map((row, rIdx) => (
-                <tr key={rIdx} className="hover:bg-white/[0.02]">
+                <tr key={rIdx} className="hover:bg-slate-50">
                   {row.map((cell, cIdx) => (
                     <td key={cIdx} className="px-4 py-2 font-mono">
                       {cell}
@@ -543,7 +543,7 @@ function MarkdownRenderer({
     // 3. Horizontal Rule
     if (/^---+$|^\*\*\*+$/.test(line.trim())) {
       renderedElements.push(
-        <hr key={`hr-${i}`} className="border-t border-white/[0.08] my-6" />
+        <hr key={`hr-${i}`} className="border-t border-slate-200 my-6" />
       );
       continue;
     }
@@ -553,7 +553,7 @@ function MarkdownRenderer({
       renderedElements.push(
         <h1
           key={`h1-${i}`}
-          className="text-xl md:text-2xl font-extrabold text-white font-display mt-6 mb-3 tracking-tight"
+          className="text-xl md:text-2xl font-extrabold text-slate-900 font-display mt-6 mb-3 tracking-tight"
         >
           {parseInlineFormatting(line.slice(2), projectId, onOpenIssue)}
         </h1>
@@ -566,7 +566,7 @@ function MarkdownRenderer({
       renderedElements.push(
         <h2
           key={`h2-${i}`}
-          className="text-lg md:text-xl font-bold text-white font-display mt-5 mb-2.5 tracking-tight border-b border-white/[0.04] pb-1.5"
+          className="text-lg md:text-xl font-bold text-slate-900 font-display mt-5 mb-2.5 tracking-tight border-b border-slate-200 pb-1.5"
         >
           {parseInlineFormatting(line.slice(3), projectId, onOpenIssue)}
         </h2>
@@ -579,7 +579,7 @@ function MarkdownRenderer({
       renderedElements.push(
         <h3
           key={`h3-${i}`}
-          className="text-base font-bold text-cyan-300 font-display mt-4 mb-2 tracking-tight"
+          className="text-base font-bold text-cyan-700 font-display mt-4 mb-2 tracking-tight"
         >
           {parseInlineFormatting(line.slice(4), projectId, onOpenIssue)}
         </h3>
@@ -598,16 +598,16 @@ function MarkdownRenderer({
         <div
           key={`task-${i}`}
           onClick={() => onToggleTask?.(lineIdx)}
-          className="flex items-start gap-2.5 py-1 text-xs md:text-sm text-slate-200 cursor-pointer group select-none hover:text-white transition"
+          className="flex items-start gap-2.5 py-1 text-xs md:text-sm text-slate-800 cursor-pointer group select-none hover:text-slate-950 transition"
         >
-          <div className="mt-0.5 shrink-0 text-cyan-400 group-hover:scale-110 transition">
+          <div className="mt-0.5 shrink-0 text-cyan-600 group-hover:scale-110 transition">
             {isChecked ? (
-              <CheckSquare size={16} className="text-cyan-400 fill-cyan-400/20" />
+              <CheckSquare size={16} className="text-cyan-600 fill-cyan-100" />
             ) : (
-              <Square size={16} className="text-slate-500" />
+              <Square size={16} className="text-slate-400" />
             )}
           </div>
-          <span className={isChecked ? "line-through text-slate-500" : ""}>
+          <span className={isChecked ? "line-through text-slate-400" : ""}>
             {parseInlineFormatting(taskText, projectId, onOpenIssue)}
           </span>
         </div>
@@ -619,8 +619,8 @@ function MarkdownRenderer({
     if (line.match(/^[-*]\s+(.*)$/)) {
       const bulletText = line.replace(/^[-*]\s+/, "");
       renderedElements.push(
-        <div key={`bullet-${i}`} className="flex items-start gap-2 py-0.5 text-xs md:text-sm text-slate-300 pl-2">
-          <span className="text-cyan-400 font-bold shrink-0">•</span>
+        <div key={`bullet-${i}`} className="flex items-start gap-2 py-0.5 text-xs md:text-sm text-slate-700 pl-2">
+          <span className="text-cyan-600 font-bold shrink-0">•</span>
           <span>{parseInlineFormatting(bulletText, projectId, onOpenIssue)}</span>
         </div>
       );
@@ -632,7 +632,7 @@ function MarkdownRenderer({
       renderedElements.push(
         <blockquote
           key={`quote-${i}`}
-          className="pl-4 py-1.5 my-3 border-l-2 border-cyan-400/80 bg-cyan-400/[0.04] rounded-r-lg text-slate-300 text-xs md:text-sm italic"
+          className="pl-4 py-1.5 my-3 border-l-2 border-cyan-500 bg-cyan-50/70 rounded-r-lg text-slate-700 text-xs md:text-sm italic"
         >
           {parseInlineFormatting(line.slice(2), projectId, onOpenIssue)}
         </blockquote>
@@ -645,7 +645,7 @@ function MarkdownRenderer({
       renderedElements.push(<div key={`empty-${i}`} className="h-3" />);
     } else {
       renderedElements.push(
-        <p key={`p-${i}`} className="text-xs md:text-sm text-slate-300 leading-relaxed my-1 font-sans">
+        <p key={`p-${i}`} className="text-xs md:text-sm text-slate-700 leading-relaxed my-1 font-sans">
           {parseInlineFormatting(line, projectId, onOpenIssue)}
         </p>
       );
@@ -669,18 +669,18 @@ function CodeBlockView({ code, language }: { code: string; language: string }) {
   }
 
   return (
-    <div className="relative my-4 rounded-xl bg-[#070b13] border border-white/[0.08] overflow-hidden group">
-      <div className="px-4 py-2 border-b border-white/[0.06] bg-[#0a0f1d] flex items-center justify-between text-[11px] font-mono text-slate-400">
-        <span className="uppercase text-cyan-400">{language || "text"}</span>
+    <div className="relative my-4 rounded-xl bg-slate-50 border border-slate-200 overflow-hidden group">
+      <div className="px-4 py-2 border-b border-slate-200 bg-slate-100 flex items-center justify-between text-[11px] font-mono text-slate-600">
+        <span className="uppercase text-cyan-700 font-semibold">{language || "text"}</span>
         <button
           type="button"
           onClick={handleCopy}
-          className="flex items-center gap-1 px-2 py-0.5 rounded hover:bg-white/5 text-slate-400 hover:text-white transition"
+          className="flex items-center gap-1 px-2 py-0.5 rounded hover:bg-slate-200 text-slate-600 hover:text-slate-900 transition"
         >
           {copied ? (
             <>
-              <Check size={12} className="text-emerald-400" />
-              <span className="text-emerald-400">Copied</span>
+              <Check size={12} className="text-emerald-600" />
+              <span className="text-emerald-700">Copied</span>
             </>
           ) : (
             <>
@@ -690,7 +690,7 @@ function CodeBlockView({ code, language }: { code: string; language: string }) {
           )}
         </button>
       </div>
-      <pre className="p-4 text-xs font-mono text-slate-200 overflow-x-auto leading-relaxed">
+      <pre className="p-4 text-xs font-mono text-slate-800 overflow-x-auto leading-relaxed">
         <code>{code}</code>
       </pre>
     </div>
@@ -741,7 +741,7 @@ function parseInlineFormatting(
       parts.push(
         <code
           key={match.index}
-          className="px-1.5 py-0.5 rounded bg-white/[0.08] text-cyan-300 font-mono text-xs border border-white/5"
+          className="px-1.5 py-0.5 rounded bg-slate-100 text-cyan-700 font-mono text-xs border border-slate-200"
         >
           {matchedStr.slice(1, -1)}
         </code>
@@ -750,7 +750,7 @@ function parseInlineFormatting(
     // Bold: **text**
     else if (matchedStr.startsWith("**") && matchedStr.endsWith("**")) {
       parts.push(
-        <strong key={match.index} className="font-bold text-white">
+        <strong key={match.index} className="font-bold text-slate-900">
           {matchedStr.slice(2, -2)}
         </strong>
       );
@@ -758,7 +758,7 @@ function parseInlineFormatting(
     // Italic: *text*
     else if (matchedStr.startsWith("*") && matchedStr.endsWith("*")) {
       parts.push(
-        <em key={match.index} className="italic text-slate-300">
+        <em key={match.index} className="italic text-slate-700">
           {matchedStr.slice(1, -1)}
         </em>
       );
@@ -773,7 +773,7 @@ function parseInlineFormatting(
             href={linkMatch[2]}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-cyan-400 hover:text-cyan-300 underline underline-offset-2 transition"
+            className="text-cyan-700 hover:text-cyan-800 underline underline-offset-2 transition"
           >
             {linkMatch[1]}
           </a>
