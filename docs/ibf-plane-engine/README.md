@@ -4,7 +4,7 @@
 > **Platform Target**: `app.innovators-global.com`  
 > **Open-Source Baseline**: [makeplane/plane](https://github.com/makeplane/plane) (`apps/web` & `packages/ui`)  
 > **Backend Architecture**: Next.js 15 App Router + Supabase PostgreSQL + Supabase Realtime WebSockets  
-> **Execution Strategy**: Full 1:1 Plane feature parity, rebranded to IBF, zero Django backend bloat, dark precision aesthetic.
+> **Execution Strategy**: Full 1:1 Plane feature parity, rebranded to IBF, zero Django backend bloat, unified Light SaaS Precision aesthetic (`#f8fafc` / `#ffffff` / `#0891b2` per commit `98a5a27`).
 
 ---
 
@@ -45,7 +45,7 @@ IBF Clean UI React ──> Lightweight Zustand/SWR ──> Next.js App Router �
 ### Key Refactoring Rules:
 1. **Name strictly IBF**: All branding, logos, headers, sequence tags (`IBF-1`), and documentation use **IBF**.
 2. **Zero Placeholders**: Every button, dropdown, search bar, and drawer binds to real Supabase tables and live state.
-3. **Dark Precision Canvas**: Universal theme palette (`#080c14`, `#0d121f`, `#111a2e`) with `#00f5d4` accent. No beige/cream paper styling.
+3. **Light SaaS Precision Canvas**: Workspace theme uses `--ibf-canvas: #f8fafc`, `--ibf-surface: #ffffff`, `--ibf-border-subtle: #e2e8f0`, and `--ibf-brand: #0891b2` (updated from the earlier `#080c14` dark palette in commit `98a5a27`).
 
 ---
 

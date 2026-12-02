@@ -5,15 +5,36 @@ import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { getSupabaseBrowser } from "@/lib/supabase/browser";
 
-import { sanitizeNext, DEFAULT_APP_HOME } from "@/lib/auth/domain";
+import {
+  extractExplicitNext,
+  buildAuthCallbackUrl,
+  getSharedCookieOptions,
+  DEFAULT_APP_HOME,
+  IS_PROD,
+  APP_ORIGIN,
+  getDefaultHomeForRole,
+} from "@/lib/auth/domain";
 
-function getNext(): string {
+function getExplicitNext(): string | null {
   try {
-    const raw = new URLSearchParams(window.location.search).get("next");
-    return sanitizeNext(raw);
+    return extractExplicitNext(new URLSearchParams(window.location.search).get("next"));
   } catch {
-    return DEFAULT_APP_HOME;
+    return null;
   }
+}
+
+function persistNextCookie(nextTarget: string | null) {
+  if (!nextTarget) return;
+  const opts = getSharedCookieOptions();
+  const parts = [
+    `ibf_auth_next=${encodeURIComponent(nextTarget)}`,
+    `path=${opts.path}`,
+    `max-age=600`,
+    `samesite=${opts.sameSite}`,
+  ];
+  if (opts.domain) parts.push(`domain=${opts.domain}`);
+  if (opts.secure) parts.push("secure");
+  document.cookie = parts.join("; ");
 }
 
 /**
@@ -30,16 +51,32 @@ export default function SignInPage() {
       const err = new URLSearchParams(window.location.search).get("error");
       if (err) setError(decodeURIComponent(err));
     } catch {}
+
+    let active = true;
+    getSupabaseBrowser()
+      .auth.getUser()
+      .then(async ({ data: { user } }) => {
+        if (!active || !user) return;
+        const destination =
+          getExplicitNext() || (await resolveSignedInDestination(user.id));
+        if (active) window.location.assign(destination);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
   }, []);
 
   async function oauth(provider: "google" | "linkedin_oidc") {
     setLoading(provider === "google" ? "google" : "linkedin");
     setError("");
     try {
+      const explicitNext = getExplicitNext();
+      persistNextCookie(explicitNext);
       const { data, error } = await getSupabaseBrowser().auth.signInWithOAuth({
         provider,
         options: {
-          redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(getNext())}`,
+          redirectTo: buildAuthCallbackUrl(window.location.origin, explicitNext),
         },
       });
       if (error) throw error;
@@ -52,6 +89,45 @@ export default function SignInPage() {
     }
   }
 
+  async function resolveSignedInDestination(userId?: string): Promise<string> {
+    const supabase = getSupabaseBrowser();
+    if (userId) {
+      try {
+        const { data: profile } = await supabase
+          .from("profiles")
+          .select("role, onboarding_completed")
+          .eq("id", userId)
+          .maybeSingle();
+        if (profile) {
+          if (!profile.onboarding_completed) {
+            return IS_PROD
+              ? `${APP_ORIGIN}/auth/choose-role`
+              : "/auth/choose-role";
+          }
+          return getDefaultHomeForRole(profile.role);
+        }
+      } catch {
+        // Fallback to /api/profile below
+      }
+    }
+
+    try {
+      const res = await fetch("/api/profile", { cache: "no-store" });
+      if (res.ok) {
+        const profile = await res.json();
+        if (!profile?.onboarding_completed) {
+          return IS_PROD
+            ? `${APP_ORIGIN}/auth/choose-role`
+            : "/auth/choose-role";
+        }
+        return getDefaultHomeForRole(profile?.role);
+      }
+    } catch {
+      // Fallback to default app home
+    }
+    return DEFAULT_APP_HOME;
+  }
+
   async function email(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading("email");
@@ -60,12 +136,15 @@ export default function SignInPage() {
     const emailVal = String(f.get("email") || "").trim();
     const passwordVal = String(f.get("password") || "");
     try {
-      const { error } = await getSupabaseBrowser().auth.signInWithPassword({
+      const { data, error } = await getSupabaseBrowser().auth.signInWithPassword({
         email: emailVal,
         password: passwordVal,
       });
       if (error) throw error;
-      window.location.assign(getNext());
+      const explicitNext = getExplicitNext();
+      const destination =
+        explicitNext || (await resolveSignedInDestination(data?.user?.id));
+      window.location.assign(destination);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Sign-in failed");
       setLoading(null);

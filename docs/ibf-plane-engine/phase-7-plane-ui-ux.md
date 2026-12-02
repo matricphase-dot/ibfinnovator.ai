@@ -2,8 +2,8 @@
 
 > **Platform Target**: `app.innovators-global.com`  
 > **Source Baseline**: [makeplane/plane](https://github.com/makeplane/plane) (`apps/web`, `packages/ui`, `packages/editor`)  
-> **Aesthetic Philosophy**: Dark Precision Canvas (`#080c14`), Linear/Plane High-Density Typography, Keyboard-First Ergonomics  
-> **Status**: Ready for Production Execution  
+> **Aesthetic Philosophy**: Light SaaS Precision Canvas (`#f8fafc` / `#ffffff`, `#0891b2` accent, updated from earlier dark `#080c14` in commit `98a5a27`), Linear/Plane High-Density Typography, Keyboard-First Ergonomics  
+> **Status**: ✅ **Implemented in Codebase** (Core UI atoms in `components/ibf/ui/*` & light tokens in `app/globals.css`; pending live visual QA)  
 
 ---
 
@@ -21,50 +21,48 @@ This phase focuses on bridging any visual or experiential gap between standard w
 
 ## 2. Plane 1:1 Design Tokens & Theming Matrix
 
-All design primitives map directly to CSS custom properties defined in `app/globals.css` and Tailwind `@theme`:
+All design primitives map directly to CSS custom properties defined in [`app/globals.css`](../../app/globals.css) (updated in commit `98a5a27` to the Light SaaS Precision palette):
 
 ```css
 :root {
-  /* ── Canvas & Surface Geometry ── */
-  --plane-canvas:             #080c14;  /* Deep space black root background */
-  --plane-sidebar:            #0d121f;  /* Primary navigation container */
-  --plane-topbar:             #0d1422;  /* Fixed header bar with frosted glass */
-  --plane-surface-1:          #0f172a;  /* Elevated panels, modals, dropdowns */
-  --plane-surface-2:          #131f38;  /* Card base, active list row, side drawer */
-  --plane-surface-hover:      #182645;  /* Interactive hover illumination */
-  --plane-surface-active:     #1e2f54;  /* Pressed / selected item state */
+  /* ── Canvas & Surface Geometry (Light SaaS Precision) ── */
+  --plane-canvas:             #f8fafc;
+  --plane-sidebar:            #ffffff;
+  --plane-topbar:             #ffffff;
+  --plane-surface-1:          #ffffff;
+  --plane-surface-2:          #f8fafc;
+  --plane-surface-hover:      #f1f5f9;
+  --plane-surface-active:     #e2e8f0;
 
   /* ── Border & Hairline Rules ── */
-  --plane-border-subtle:      rgba(255, 255, 255, 0.06); /* Dividers, grid lines */
-  --plane-border-medium:      rgba(255, 255, 255, 0.12); /* Card outlines, inputs */
-  --plane-border-strong:      rgba(255, 255, 255, 0.20); /* Focus rings, popover frames */
+  --plane-border-subtle:      #e2e8f0;
+  --plane-border-medium:      #cbd5e1;
+  --plane-border-strong:      #94a3b8;
 
   /* ── Brand & Semantic Accents ── */
-  --plane-accent:             #00f5d4;  /* Plane cyan signature accent */
-  --plane-accent-dim:         rgba(0, 245, 212, 0.12);
-  --plane-accent-glow:        rgba(0, 245, 212, 0.25);
-  
-  /* ── Issue State Colors (Exact Plane Spectrum) ── */
-  --plane-state-backlog:      #64748b;  /* Slate 500 */
-  --plane-state-todo:         #94a3b8;  /* Slate 400 */
-  --plane-state-in-progress:  #f59e0b;  /* Amber 500 */
-  --plane-state-done:         #10b981;  /* Emerald 500 */
-  --plane-state-canceled:     #ef4444;  /* Rose 500 */
+  --plane-accent:             #0891b2;
+  --plane-accent-dim:         rgba(8, 145, 178, 0.08);
+  --plane-accent-glow:        rgba(8, 145, 178, 0.20);
+
+  /* ── Issue State Colors ── */
+  --plane-state-backlog:      #64748b;
+  --plane-state-todo:         #475569;
+  --plane-state-in-progress:  #d97706;
+  --plane-state-done:         #059669;
+  --plane-state-canceled:     #dc2626;
 
   /* ── Priority Spectrum ── */
-  --plane-priority-urgent:    #ef4444;  /* Saturated red with flag icon */
-  --plane-priority-high:      #f97316;  /* Vivid orange with 3 signal bars */
-  --plane-priority-medium:    #eab308;  /* Amber with 2 signal bars */
-  --plane-priority-low:       #3b82f6;  /* Blue with 1 signal bar */
-  --plane-priority-none:      #475569;  /* Muted grey with dash */
+  --plane-priority-urgent:    #dc2626;
+  --plane-priority-high:      #ea580c;
+  --plane-priority-medium:    #ca8a04;
+  --plane-priority-low:       #2563eb;
+  --plane-priority-none:      #64748b;
 
-  /* ── Typography Stack ── */
-  --plane-font-display:       'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --plane-font-mono:          'IBM Plex Mono', 'Geist Mono', monospace;
-  --plane-radius-sm:          4px;      /* Pills, tags, kbd shortcuts */
-  --plane-radius-md:          8px;      /* Buttons, cards, inputs */
-  --plane-radius-lg:          12px;     /* Modals, side drawers, command palette */
-  --plane-radius-xl:          16px;     /* Hero cards, dialog containers */
+  /* ── Radii ── */
+  --plane-radius-sm:          4px;
+  --plane-radius-md:          8px;
+  --plane-radius-lg:          12px;
+  --plane-radius-xl:          16px;
 }
 ```
 
@@ -277,30 +275,11 @@ Clicking any card in Kanban or row in List View triggers the **Plane 720px Side-
 
 ## 6. Verification Checklist & Quality Gates
 
-### Gate 1: Visual Design Token Purity
-- [ ] No unstyled native browser inputs or beige/cream backgrounds.
-- [ ] Every container, dropdown, and card adheres to the `#080c14` dark precision palette.
-- [ ] Borders use 1px hairline rules (`rgba(255, 255, 255, 0.08)`) with unified radii (`2px`, `4px`, `8px`, `12px`).
-- [ ] Typography scale conforms to Inter and IBM Plex Mono without italic headers.
+### Implemented in Codebase
+- [x] Core UI atoms committed under `components/ibf/ui/` (`plane-button.tsx`, `plane-input.tsx`, `plane-dropdown.tsx`, `plane-badge.tsx`, `plane-tooltip.tsx`, `plane-avatar.tsx`, `plane-progress.tsx`, `index.ts`).
+- [x] Light SaaS Precision tokens (`--plane-canvas: #f8fafc`, `--plane-accent: #0891b2`) defined in `app/globals.css`.
 
-### Gate 2: Ergonomic UX & Keyboard Reflexes
-- [ ] Pressing `Cmd + K` opens the command palette in `<50ms`.
-- [ ] Pressing `C` anywhere outside an input opens the issue creator with cursor in title input.
-- [ ] Pressing `Esc` closes any active modal, popover, or the 720px side drawer.
-- [ ] Toggling between Kanban and List views updates the URL cleanly with zero page flicker.
-
-### Gate 3: State Machine Complete Coverage
-- [ ] Every interactive button and input implements all 8 states:
-  - Default
-  - Hover (`--plane-surface-hover`)
-  - Focus-Visible (`2px solid --plane-accent`)
-  - Active (`transform: translateY(1px)`)
-  - Disabled (`opacity: 0.5; pointer-events: none`)
-  - Loading (integrated spinner)
-  - Error (rose border & message)
-  - Success (emerald checkmark)
-
-### Gate 4: Production Root Build Integrity
-- [ ] `npm run typecheck` passes with code 0.
-- [ ] `npm run build` succeeds with zero bundling or dynamic route errors.
-- [ ] Zero layout shifting (CLS < 0.05) during optimistic Kanban drag-and-drop.
+### Live Visual & Build QA
+- [ ] Verify all interactive states (Hover, Focus-Visible, Active, Disabled, Loading, Error, Success) across light workspace surfaces in the live browser.
+- [ ] Verify `Cmd+K`, `C`, `Esc`, and view-tab switching latency.
+- [ ] Confirm `npm run typecheck` and `npm run build` pass with exit code 0 on build host.

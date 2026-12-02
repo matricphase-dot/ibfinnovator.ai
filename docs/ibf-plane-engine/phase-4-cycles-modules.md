@@ -2,7 +2,7 @@
 
 > **Platform Target**: `app.innovators-global.com`  
 > **Source Baseline**: `makeplane/plane` (`apps/web/core/components/cycles`, `apps/web/core/components/modules`)  
-> **Status**: Ready for Production Execution  
+> **Status**: ✅ **Implemented in Codebase** (Pending live E2E QA)  
 
 ---
 
@@ -112,7 +112,7 @@ Modules represent high-level business initiatives, feature epics, or architectur
 
 ---
 
-## 4. API Endpoints Specification
+## 4. API Endpoints Specification (Implemented)
 
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
@@ -125,13 +125,18 @@ Modules represent high-level business initiatives, feature epics, or architectur
 | `POST` | `/api/projects/[id]/modules` | Create new module / epic |
 | `PATCH` | `/api/projects/[id]/modules/[moduleId]` | Update module status, lead, or target date |
 | `DELETE`| `/api/projects/[id]/modules/[moduleId]` | Delete module |
+| `POST` | `/api/modules/[moduleId]/issues` | Assign issues to module |
 
 ---
 
 ## 5. Verification Checklist
 
-- [ ] Creating a sprint displays it under the Cycles tab with correct date range.
-- [ ] Active sprint displays real-time countdown clock and percentage progress bar.
-- [ ] Backlog drawer allows transferring issues into the active cycle in 1 click.
+### Implemented in Codebase
+- [x] `components/ibf/cycles/*` (`cycles-view.tsx`, `active-cycle-card.tsx`, `cycle-modal.tsx`, `cycle-backlog-tray.tsx`, `cycle-complete-modal.tsx`) and `components/ibf/modules/*` (`modules-view.tsx`, `module-card.tsx`, `module-modal.tsx`, `module-detail-drawer.tsx`).
+- [x] All cycle/module REST endpoints committed under `app/api/projects/[id]/cycles/`, `app/api/cycles/[cycleId]/issues/`, `app/api/projects/[id]/modules/`, and `app/api/modules/[moduleId]/issues/`.
+
+### Live Browser QA
+- [ ] Creating a sprint displays it under the Cycles tab with live countdown clock and progress bar.
+- [ ] Backlog drawer transfers issues into the active cycle in 1 click.
 - [ ] Completing a sprint moves incomplete tasks to the next sprint or backlog.
 - [ ] Modules calculate completion percentage based on linked issues.

@@ -7,7 +7,7 @@ import {
   X,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { useSupabaseBrowser } from "@/lib/supabase/browser";
+import { getSupabaseBrowser } from "@/lib/supabase/browser";
 import {
   allowedTypes,
   MAX_BY_BUCKET,
@@ -42,8 +42,7 @@ export default function FileUploader({
     maxMB ?? Number.MAX_SAFE_INTEGER,
     Math.round(MAX_BY_BUCKET[bucket] / 1024 / 1024),
   );
-  const supabase = useSupabaseBrowser(),
-    input = useRef<HTMLInputElement>(null),
+  const input = useRef<HTMLInputElement>(null),
     [busy, setBusy] = useState(false),
     [progress, setProgress] = useState(0),
     [error, setError] = useState(""),
@@ -84,6 +83,7 @@ export default function FileUploader({
     setBusy(true);
     try {
       const results: UploadedFile[] = [];
+      const supabase = getSupabaseBrowser();
       for (let i = 0; i < files.length; i++) {
         setProgress(Math.round((i / files.length) * 100));
         const result = await uploadFile(bucket, files[i], folderKey, supabase);

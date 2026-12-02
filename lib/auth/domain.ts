@@ -21,6 +21,19 @@ export const DEFAULT_APP_HOME = IS_PROD
   ? "https://app.innovators-global.com/dashboard"
   : "/dashboard";
 
+export function getRoleHomePath(role?: string | null): string {
+  const normalized = (role || "").toUpperCase();
+  if (normalized === "FOUNDER" || normalized === "SUPER_ADMIN") {
+    return "/founder";
+  }
+  return "/dashboard";
+}
+
+export function getDefaultHomeForRole(role?: string | null): string {
+  const path = getRoleHomePath(role);
+  return IS_PROD ? `${APP_ORIGIN}${path}` : path;
+}
+
 export const DEFAULT_SIGNIN_URL = `${MARKETING_ORIGIN}/auth/signin`;
 
 /**
@@ -35,10 +48,74 @@ export function getSigninUrl(nextPath?: string): string {
   return `${DEFAULT_SIGNIN_URL}?next=${encodeURIComponent(target)}`;
 }
 
+function isNonDestinationPath(pathname: string): boolean {
+  return (
+    pathname === "/" ||
+    pathname === "/auth/signin" ||
+    pathname === "/auth/signup" ||
+    pathname.startsWith("/auth/callback")
+  );
+}
+
+/**
+ * Returns a sanitized explicit post-auth redirect target, or null when the input
+ * is empty or points to the landing/auth entry pages (so callers fall back to role home).
+ */
+export function extractExplicitNext(raw: string | null | undefined): string | null {
+  if (!raw || typeof raw !== "string") return null;
+  const t = raw.trim();
+  if (!t) return null;
+
+  try {
+    if (t.startsWith("http://") || t.startsWith("https://")) {
+      const parsed = new URL(t);
+      if (isNonDestinationPath(parsed.pathname)) return null;
+    } else if (isNonDestinationPath(t.split("?")[0].split("#")[0])) {
+      return null;
+    }
+  } catch {
+    return null;
+  }
+
+  return sanitizeNext(t);
+}
+
+/**
+ * Builds the canonical OAuth / email verification callback URL.
+ * Uses MARKETING_ORIGIN on production domains (including www/app) so redirectTo
+ * always matches the Supabase allowlist.
+ */
+export function buildAuthCallbackUrl(
+  browserOrigin: string,
+  nextTarget?: string | null,
+): string {
+  let base = browserOrigin;
+  try {
+    const host = new URL(browserOrigin).hostname.toLowerCase();
+    if (
+      IS_PROD &&
+      (host === "innovators-global.com" ||
+        host === "www.innovators-global.com" ||
+        host === "app.innovators-global.com")
+    ) {
+      base = MARKETING_ORIGIN;
+    }
+  } catch {
+    base = MARKETING_ORIGIN;
+  }
+
+  const callbackUrl = new URL("/auth/callback", base);
+  const explicitNext = extractExplicitNext(nextTarget);
+  if (explicitNext) {
+    callbackUrl.searchParams.set("next", explicitNext);
+  }
+  return callbackUrl.toString();
+}
+
 /**
  * Validates and sanitizes a post-auth redirect target.
  * Only allows trusted origins (app.innovators-global.com, localhost in dev)
- * or local relative paths.
+ * or local relative paths. Never redirects post-auth back to "/" or auth entry pages.
  */
 export function sanitizeNext(raw: string | null | undefined): string {
   if (!raw || typeof raw !== "string") {
@@ -46,12 +123,24 @@ export function sanitizeNext(raw: string | null | undefined): string {
   }
   const t = raw.trim();
 
-  // 1. Explicit app subdomain destination
+  // 1. Explicit app subdomain destination (or localhost in dev)
   if (
     t.startsWith("https://app.innovators-global.com/") ||
     t === "https://app.innovators-global.com" ||
-    (!IS_PROD && (t.startsWith("http://localhost:3000/") || t.startsWith("http://127.0.0.1:3000/")))
+    (!IS_PROD &&
+      (t.startsWith("http://localhost:3000/") ||
+        t === "http://localhost:3000" ||
+        t.startsWith("http://127.0.0.1:3000/") ||
+        t === "http://127.0.0.1:3000"))
   ) {
+    try {
+      const parsed = new URL(t);
+      if (isNonDestinationPath(parsed.pathname)) {
+        return DEFAULT_APP_HOME;
+      }
+    } catch {
+      return DEFAULT_APP_HOME;
+    }
     return t;
   }
 
@@ -65,6 +154,11 @@ export function sanitizeNext(raw: string | null | undefined): string {
     !/[\x00-\x1F\x7F]/.test(t) &&
     !/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(t)
   ) {
+    const cleanPath = t.split("?")[0].split("#")[0];
+    if (isNonDestinationPath(cleanPath)) {
+      return DEFAULT_APP_HOME;
+    }
+
     // In production, app routes belong on the app subdomain
     if (IS_PROD) {
       const isPublicProject =
@@ -73,16 +167,12 @@ export function sanitizeNext(raw: string | null | undefined): string {
         !/\/(?:board|list|cycles|modules|pages|analytics|settings)(?:\/|$)/.test(t);
 
       if (
-        t === "/" ||
         t === "/help" ||
         t === "/privacy" ||
         t.startsWith("/portfolio/") ||
         isPublicProject ||
-        t === "/auth/signin" ||
-        t === "/auth/signup" ||
         t === "/auth/forgot-password" ||
-        t === "/auth/reset-password" ||
-        t.startsWith("/auth/callback")
+        t === "/auth/reset-password"
       ) {
         return `${MARKETING_ORIGIN}${t}`;
       }

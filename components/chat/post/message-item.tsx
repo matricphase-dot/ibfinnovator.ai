@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { format, isToday, isYesterday } from "date-fns";
 import { MessageSquare, Paperclip, FileText, ExternalLink, Check, X } from "lucide-react";
 import { Reactions, type Reaction } from "@/components/chat/reactions";
@@ -40,6 +41,7 @@ interface MessageItemProps {
   onToggleReaction: (messageId: string, emoji: string) => void;
   onEditMessage?: (messageId: string, newContent: string) => Promise<void>;
   onDeleteMessage?: (messageId: string) => Promise<void>;
+  onCreateIssueFromMessage?: (message: MessageData) => void;
   isThreadView?: boolean;
 }
 
@@ -58,11 +60,23 @@ function formatMessageTime(dateStr: string) {
   }
 }
 
-// Simple, safe inline markdown parser for chat posts
+// Simple, safe inline markdown + Plane issue (#INN-42) unfurling parser
 function renderFormattedContent(text: string) {
-  const parts = text.split(/(\*\*.*?\*\*|\*.*?\*|`.*?`|https?:\/\/[^\s]+)/g);
+  const parts = text.split(/(\*\*.*?\*\*|\*.*?\*|`.*?`|https?:\/\/[^\s]+|#[A-Z]{2,8}-\d+\b)/g);
 
   return parts.map((part, index) => {
+    if (/^#[A-Z]{2,8}-\d+$/.test(part)) {
+      return (
+        <Link
+          key={index}
+          href="/your-issues"
+          className="inline-flex items-center px-1.5 py-0.5 mx-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-mono text-[12px] font-semibold hover:bg-cyan-500/25 transition-colors"
+          title="View in Issue Triage"
+        >
+          {part}
+        </Link>
+      );
+    }
     if (part.startsWith("**") && part.endsWith("**") && part.length >= 4) {
       return <strong key={index} className="font-semibold text-white">{part.slice(2, -2)}</strong>;
     }
@@ -103,6 +117,7 @@ export function MessageItem({
   onToggleReaction,
   onEditMessage,
   onDeleteMessage,
+  onCreateIssueFromMessage,
   isThreadView = false,
 }: MessageItemProps) {
   const [isEditing, setIsEditing] = useState(false);
@@ -150,6 +165,7 @@ export function MessageItem({
           onReact={(emoji) => onToggleReaction(message.id, emoji)}
           onEdit={isAuthor && onEditMessage ? () => setIsEditing(true) : undefined}
           onDelete={isAuthor && onDeleteMessage ? handleDelete : undefined}
+          onCreateIssue={onCreateIssueFromMessage ? () => onCreateIssueFromMessage(message) : undefined}
           onCopyText={handleCopy}
           isAuthor={isAuthor}
         />

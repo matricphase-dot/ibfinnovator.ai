@@ -1,5 +1,16 @@
 import assert from "node:assert";
-import { getSigninUrl, DEFAULT_SIGNIN_URL, MARKETING_ORIGIN, APP_ORIGIN } from "../lib/auth/domain.ts";
+import {
+  getSigninUrl,
+  getRoleHomePath,
+  getDefaultHomeForRole,
+  sanitizeNext,
+  extractExplicitNext,
+  buildAuthCallbackUrl,
+  DEFAULT_SIGNIN_URL,
+  DEFAULT_APP_HOME,
+  MARKETING_ORIGIN,
+  APP_ORIGIN,
+} from "../lib/auth/domain.ts";
 import { readFileSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -14,10 +25,23 @@ const signinUrl = getSigninUrl("/dashboard");
 assert.ok(signinUrl.startsWith(DEFAULT_SIGNIN_URL), "Must start with default signin URL on marketing apex");
 assert.ok(signinUrl.includes("next="), "Must contain encoded next destination parameter");
 console.log("  ✓ Canonical Signin URL generated:", signinUrl);
+assert.strictEqual(getRoleHomePath("FOUNDER"), "/founder", "Founder home path must be /founder");
+assert.strictEqual(getRoleHomePath("STUDENT"), "/dashboard", "Student home path must be /dashboard");
+assert.ok(getDefaultHomeForRole("FOUNDER").endsWith("/founder"), "Founder default URL must target /founder");
+assert.ok(getDefaultHomeForRole("STUDENT").endsWith("/dashboard"), "Student default URL must target /dashboard");
+assert.strictEqual(sanitizeNext("/"), DEFAULT_APP_HOME, "Landing page '/' must never be a post-auth target");
+assert.strictEqual(sanitizeNext("/auth/signin"), DEFAULT_APP_HOME, "'/auth/signin' must never be a post-auth target");
+assert.strictEqual(extractExplicitNext("/"), null, "extractExplicitNext('/') must return null");
+assert.strictEqual(extractExplicitNext("/auth/signin"), null, "extractExplicitNext('/auth/signin') must return null");
+assert.strictEqual(extractExplicitNext("https://app.innovators-global.com/"), null, "extractExplicitNext app root must return null");
+assert.ok(extractExplicitNext("/projects/123/board")?.endsWith("/projects/123/board"), "extractExplicitNext preserves valid workspace paths");
+assert.strictEqual(buildAuthCallbackUrl("http://localhost:3000", "/"), "http://localhost:3000/auth/callback", "buildAuthCallbackUrl strips '/' next target");
 
 // 2. Verify middleware code contract for /projects scoping
 console.log("[2/4] Verifying middleware /projects public scoping contract...");
 const middlewareSrc = readFileSync(join(root, "middleware.ts"), "utf-8");
+
+assert.ok(middlewareSrc.includes('"/founder"'), "Middleware must protect /founder");
 
 assert.ok(
   !/PROTECTED_PREFIXES\s*=\s*\[[^\]]*"\/projects"[^\]]*\]/.test(middlewareSrc),
@@ -48,19 +72,18 @@ assert.ok(
 );
 console.log("  ✓ No foreign workspace hijack possible: isolated personal workspace created instead");
 
-// 4. Verify Nginx Cloudflare proto preservation
-console.log("[4/4] Verifying Nginx Cloudflare protocol forwarding...");
-const nginxSrc = readFileSync(join(root, "scripts", "nginx-innovators.conf"), "utf-8");
-const deploySrc = readFileSync(join(root, "scripts", "deploy-ec2.sh"), "utf-8");
+// 4. Verify Vercel / Next.js HTTPS proxy header support
+console.log("[4/4] Verifying HTTPS callback origin forwarding...");
+const callbackSrc = readFileSync(join(root, "app", "auth", "callback", "route.ts"), "utf-8");
 
 assert.ok(
-  nginxSrc.includes("http_x_forwarded_proto"),
-  "nginx-innovators.conf must preserve $http_x_forwarded_proto",
+  callbackSrc.includes("x-forwarded-proto"),
+  "app/auth/callback/route.ts must preserve x-forwarded-proto",
 );
 assert.ok(
-  deploySrc.includes("http_x_forwarded_proto"),
-  "deploy-ec2.sh must preserve $http_x_forwarded_proto",
+  callbackSrc.includes("x-forwarded-host"),
+  "app/auth/callback/route.ts must preserve x-forwarded-host",
 );
-console.log("  ✓ Nginx preserves Cloudflare HTTPS scheme properly");
+console.log("  ✓ Callback preserves HTTPS forwarded headers properly");
 
 console.log("\n🎉 ALL PHASE 2 ROUTING & MULTI-TENANT CHECKS PASSED CLEANLY!");

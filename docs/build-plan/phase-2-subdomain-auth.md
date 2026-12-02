@@ -1,46 +1,39 @@
 # Phase 2: Subdomain Routing & Role-Based Auth
 > **Status:** ✅ **COMPLETED & VERIFIED** · Ponytail Strict: Single clean Next.js middleware  
-> **Results:** Subdomain routing (`app.*` vs root), `/@username` rewrite to `/portfolio/[username]`, role selection with Founder/Student/Employee options, passed production build.
+> **Results:** Subdomain routing (`app.innovators-global.com` vs `innovators-global.com`), `/@username` rewrite to `/portfolio/[username]`, role onboarding (`FOUNDER` / `STUDENT`), and CSRF origin protection implemented in `middleware.ts` and `lib/auth/domain.ts`.
 
 ---
 
-## 1. Middleware Architecture (`middleware.ts`)
+## 1. Middleware & Domain Architecture (`middleware.ts` & `lib/auth/domain.ts`)
 
-Extract the hostname on incoming requests and rewrite internal Next.js routes:
+Incoming requests are routed by host header (`x-forwarded-host` / `host`):
 
-```typescript
-// Pseudocode for middleware.ts
-const host = req.headers.get('host') || '';
-const isAppSubdomain = host.startsWith('app.') || host.includes('localhost:3000');
-
-// 1. Root Domain (innovator-global.com):
-// - /@username -> rewrites to /public-portfolio/[username]
-// - / -> public landing page
-if (!isAppSubdomain) {
-  if (pathname.startsWith('/@')) {
-    const username = pathname.replace('/@', '');
-    return NextResponse.rewrite(new URL(`/portfolio/${username}`, req.url));
-  }
-  return NextResponse.next();
-}
-
-// 2. App Subdomain (app.innovator-global.com):
-// - Authenticated workspace, chat, project management
-// - Redirects unauthenticated users to /login
-```
+1. **`/@username` Rewrite (runs before static check so dotted usernames work):**
+   - `/@username` -> `NextResponse.rewrite` to `/portfolio/${username}`.
+2. **Marketing Apex (`innovators-global.com`, `www.innovators-global.com`):**
+   - Serves public landing `/`, `/projects`, `/projects/[id]`, `/portfolio/[username]`, `/help`, `/privacy`, and `/auth/*`.
+   - Protected workspace routes (e.g., `/dashboard`, `/your-issues`, `/chat`, `/settings`, `/projects/new`, `/projects/[id]/{board,list,cycles,modules,pages,analytics,settings}`) redirect authenticated users to `https://app.innovators-global.com...` and unauthenticated users to `https://innovators-global.com/auth/signin?next=...`.
+3. **App Subdomain (`app.innovators-global.com`):**
+   - Unauthenticated requests redirect cleanly to `https://innovators-global.com/auth/signin?next=...`.
+   - Authenticated `/` or `/auth/signin` / `/auth/signup` redirect to `/dashboard`.
+   - Public marketing pages (`/privacy`, `/help`, public `/projects`) redirect to `https://innovators-global.com`.
+4. **Shared Session Cookie & Open-Redirect Guard (`lib/auth/domain.ts`):**
+   - `COOKIE_DOMAIN = IS_PROD ? ".innovators-global.com" : undefined`
+   - `sanitizeNext(raw)` blocks `//`, `/\`, and untrusted origins.
 
 ---
 
-## 2. Role-Based Navigation & Access Control
+## 2. Role-Based Onboarding & Access Control
 
-Users select their role upon signup:
-1. **Founder:** Access to Workspace creation, Project roadmaps, Cycles, Chat, Team invites, and Founder Portfolio (`startup_name`, `startup_stage`, funding).
-2. **Student:** Access to Assigned projects/issues, Team chat, and Student Portfolio (`education`, `skills`, project highlights).
-3. **Employee / Team Member:** Access to Assigned projects, Cycles, and Workspace chat channels.
+Users authenticate via Supabase Auth (Email/Password, Google OAuth, or LinkedIn OIDC) and complete role selection at `/auth/choose-role` and `/auth/complete-onboarding`:
+1. **Founder (`FOUNDER`):** Workspace creation, project roadmaps, cycles, modules, chat, team invites, and founder portfolio.
+2. **Student (`STUDENT`):** Assigned projects/issues, workspace chat, applications, and student portfolio.
 
 ---
 
-## 3. Verification & Gate Checks
-- Test hostname rewrite logic with mock `x-forwarded-host` headers.
-- Test unauthenticated attempts to hit `/dashboard` on `app.*` receive clean redirect to `/login`.
-- Verify `npm run typecheck` passes.
+## 3. Automated Verification Scripts
+Committed under `scripts/`:
+- `node scripts/test-phase2-routing.mjs`
+- `node scripts/test-phase2-middleware-scoping.mjs`
+- `node scripts/test-phase2-relative-redirects.mjs`
+- `node scripts/test-phase2-workspace-isolation.mjs`

@@ -2,7 +2,7 @@
 
 > **Platform Target**: `app.innovators-global.com`  
 > **Source Baseline**: `makeplane/plane` (`packages/ui/src/sidebar`, `packages/ui/src/breadcrumbs`, `apps/web/core/components/workspace`)  
-> **Status**: Ready for Production Execution  
+> **Status**: ✅ **Implemented in Codebase** (Light SaaS Theme applied in `app/globals.css`; pending live E2E QA)  
 
 ---
 
@@ -150,27 +150,27 @@ interface IbfTopbarProps {
 
 ## 5. CSS Design System & Token Integration
 
-Defined in `app/globals.css`:
+Defined in [`app/globals.css`](../../app/globals.css) (updated to the Light SaaS Precision palette in commit `98a5a27`):
 
 ```css
-/* IBF Plane Workspace Theme Tokens */
+/* IBF Plane Workspace Theme Tokens (Light & Bright Modern SaaS) */
 :root {
-  --ibf-canvas: #080c14;            /* Main content area */
-  --ibf-sidebar: #0d121f;           /* Sidebar navigation */
-  --ibf-topbar: #0d1422;            /* Top navigation bar */
-  --ibf-surface: #111a2e;           /* Cards, dropdowns, panels */
-  --ibf-surface-hover: #16223b;     /* Interactive hover state */
-  --ibf-surface-active: #1b2947;    /* Selected row or active tab */
-  
-  --ibf-border-subtle: rgba(255, 255, 255, 0.06);
-  --ibf-border-medium: rgba(255, 255, 255, 0.12);
-  
-  --ibf-brand: #00f5d4;             /* IBF Cyan Accent */
-  --ibf-brand-dim: rgba(0, 245, 212, 0.1);
-  
-  --ibf-text-primary: #f8fafc;
-  --ibf-text-secondary: #94a3b8;
-  --ibf-text-muted: #64748b;
+  --ibf-canvas: #f8fafc;
+  --ibf-sidebar: #ffffff;
+  --ibf-topbar: #ffffff;
+  --ibf-surface: #ffffff;
+  --ibf-surface-hover: #f1f5f9;
+  --ibf-surface-active: #e2e8f0;
+
+  --ibf-border-subtle: #e2e8f0;
+  --ibf-border-medium: #cbd5e1;
+
+  --ibf-brand: #0891b2;
+  --ibf-brand-dim: rgba(8, 145, 178, 0.08);
+
+  --ibf-text-primary: #0f172a;
+  --ibf-text-secondary: #475569;
+  --ibf-text-muted: #94a3b8;
 }
 ```
 
@@ -178,17 +178,17 @@ Defined in `app/globals.css`:
 
 ## 6. Migration from Legacy `Sidebar.tsx` to `IbfSidebar`
 
-1. Deprecate `components/Sidebar.tsx` which contained outdated prototype links (`/team`, `/meetings`, `/explore-projects`).
-2. Update `components/AppShell.tsx` and `app/dashboard/layout.tsx` to import and render `components/ibf/layout/ibf-sidebar.tsx` and `components/ibf/layout/ibf-topbar.tsx`.
-3. Wrap main content area with `<main className="flex-1 bg-[#080c14] overflow-y-auto">`.
+1. `components/AppShell.tsx` and `app/dashboard/layout.tsx` wrap workspace routes with `IbfWorkspaceShell` (`components/ibf/layout/ibf-workspace-shell.tsx`), `IbfSidebar`, `IbfTopbar`, and `WorkspaceProvider`.
 
 ---
 
 ## 7. Verification Checklist
 
-- [ ] Workspace sidebar renders correctly on desktop (260px fixed width).
-- [ ] Clicking on any project expands its child links (`Issues`, `Cycles`, `Modules`, `Pages`).
-- [ ] View tabs switch smoothly without full-page reloads.
-- [ ] Pressing `Cmd+K` (or `Ctrl+K`) opens the command palette.
-- [ ] Pressing `C` on the keyboard opens the issue creation modal.
-- [ ] Zero presence of legacy cyber-neon or cream paper styling.
+### Implemented in Codebase
+- [x] `components/ibf/layout/` implemented (`ibf-sidebar.tsx`, `ibf-topbar.tsx`, `ibf-workspace-shell.tsx`, `ibf-project-tree.tsx`, `ibf-workspace-switcher.tsx`, `ibf-user-menu.tsx`, `ibf-mobile-drawer.tsx`, `ibf-command-palette.tsx`, `ibf-create-project-modal.tsx`, `ibf-create-workspace-modal.tsx`, `workspace-context.tsx`).
+- [x] Light SaaS theme tokens committed in `app/globals.css`.
+
+### Live Browser QA
+- [ ] Workspace sidebar renders cleanly on desktop (260px) and mobile drawer (`<1024px`).
+- [ ] Clicking any project expands child links (`Issues`, `Cycles`, `Modules`, `Pages`) and switches views without full-page reloads.
+- [ ] Pressing `Cmd+K` / `Ctrl+K` opens the command palette and `C` opens the issue creation modal.

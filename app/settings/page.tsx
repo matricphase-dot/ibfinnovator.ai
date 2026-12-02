@@ -164,6 +164,7 @@ export default function Settings() {
   async function logout() {
     // ROOT (Supabase-only): single Supabase session.
     await getSupabaseBrowser().auth.signOut();
+    await fetch("/api/auth/signout", { method: "POST" }).catch(() => {});
     window.location.assign("/");
   }
 
@@ -177,6 +178,7 @@ export default function Settings() {
     const r = await fetch("/api/account", { method: "DELETE" });
     if (r.ok) {
       await getSupabaseBrowser().auth.signOut();
+      await fetch("/api/auth/signout", { method: "POST" }).catch(() => {});
       window.location.assign("/");
     } else toast.error("Account deletion failed");
   }

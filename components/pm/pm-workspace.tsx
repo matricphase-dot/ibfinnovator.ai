@@ -12,7 +12,7 @@ import { Priority } from "@/components/pm/priority-select";
 import { IssueDrawer } from "@/components/ibf/issues/issue-drawer";
 import { ModulesView } from "@/components/ibf/modules/modules-view";
 import { PagesView } from "@/components/ibf/pages/pages-view";
-import { useSupabaseBrowser } from "@/lib/supabase/browser";
+import { MercuryAssistantDrawer } from "@/components/ibf/ai/mercury-assistant-drawer";
 import { useProjectRealtime } from "@/lib/realtime/use-project-realtime";
 import {
   Kanban,
@@ -26,6 +26,7 @@ import {
   FolderKanban,
   Filter,
   MessageSquare,
+  Sparkles,
 } from "lucide-react";
 
 export type PMTab = "board" | "list" | "cycles" | "modules" | "pages";
@@ -69,8 +70,18 @@ export function ProjectManagementWorkspace({
   // 720px Side-Peek drawer state
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerIssue, setDrawerIssue] = useState<Issue | null>(null);
+  const [aiOpen, setAiOpen] = useState(false);
 
-  const supabase = useSupabaseBrowser();
+  async function reloadProjectIssues() {
+    try {
+      const [issuesRes, cyclesRes] = await Promise.all([
+        fetch(`/api/projects/${projectId}/issues`),
+        fetch(`/api/projects/${projectId}/cycles`),
+      ]);
+      if (issuesRes.ok) setIssues((await issuesRes.json()) || []);
+      if (cyclesRes.ok) setCycles((await cyclesRes.json()) || []);
+    } catch {}
+  }
 
   // Load Initial Data
   useEffect(() => {
@@ -348,6 +359,14 @@ export function ProjectManagementWorkspace({
                   Live Sync
                 </span>
               )}
+              <button
+                type="button"
+                onClick={() => setAiOpen(true)}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-cyan-50 hover:bg-cyan-100 text-cyan-800 border border-cyan-200 text-[11px] font-semibold transition"
+              >
+                <Sparkles size={12} />
+                Mercury AI
+              </button>
               <div className="text-[11px] font-mono text-slate-500 font-medium">
                 {filteredIssues.length} issues
               </div>
@@ -473,6 +492,15 @@ export function ProjectManagementWorkspace({
 
         {/* Primary Action Buttons */}
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setAiOpen(true)}
+            className="flex items-center gap-1.5 px-3 py-2 bg-cyan-50 hover:bg-cyan-100 text-cyan-800 text-xs font-semibold rounded-xl border border-cyan-200 transition shadow-xs"
+            title="Open Mercury AI PM Assistant"
+          >
+            <Sparkles size={14} />
+            Mercury AI
+          </button>
           <Link
             href="/chat"
             className="flex items-center gap-1.5 px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold rounded-xl border border-slate-200 transition shadow-xs"
@@ -581,6 +609,15 @@ export function ProjectManagementWorkspace({
         onIssueCreated={handleIssueCreated}
         onIssueUpdated={handleIssueUpdated}
         onIssueDeleted={handleIssueDeleted}
+      />
+
+      <MercuryAssistantDrawer
+        isOpen={aiOpen}
+        onClose={() => setAiOpen(false)}
+        projectId={projectId}
+        projectName={projectName}
+        activeCycleId={selectedCycleId !== "all" && selectedCycleId !== "unassigned" ? selectedCycleId : cycles.find((c) => c.status === "active")?.id}
+        onIssuesMutated={() => void reloadProjectIssues()}
       />
     </div>
   );

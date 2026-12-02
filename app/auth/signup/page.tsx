@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { CheckCircle2, Loader2, Mail } from "lucide-react";
 import { getSupabaseBrowser } from "@/lib/supabase/browser";
-import { IS_PROD, APP_ORIGIN } from "@/lib/auth/domain";
+import { IS_PROD, APP_ORIGIN, buildAuthCallbackUrl } from "@/lib/auth/domain";
 
 /**
  * ROOT (Supabase-only): email signup (verification link) + Google + LinkedIn (OIDC).
@@ -26,7 +26,7 @@ export default function SignUpPage() {
       const { data, error } = await getSupabaseBrowser().auth.signInWithOAuth({
         provider,
         options: {
-          redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(roleTarget)}`,
+          redirectTo: buildAuthCallbackUrl(window.location.origin, roleTarget),
         },
       });
       if (error) throw error;
@@ -55,7 +55,7 @@ export default function SignUpPage() {
         password: passwordVal,
         options: {
           data: { name: nameVal },
-          emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(roleTarget)}`,
+          emailRedirectTo: buildAuthCallbackUrl(window.location.origin, roleTarget),
         },
       });
       if (error) throw error;

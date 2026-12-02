@@ -1,12 +1,40 @@
 "use client";
 import AppShell from "@/components/AppShell";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { Loader2, Plus, X } from "lucide-react";
 export default function NewProject() {
-  const [skills, setSkills] = useState<string[]>([]),
+  const [title, setTitle] = useState(""),
+    [description, setDescription] = useState(""),
+    [domain, setDomain] = useState(""),
+    [stage, setStage] = useState("IDEA"),
+    [skills, setSkills] = useState<string[]>([]),
     [skill, setSkill] = useState(""),
     [loading, setLoading] = useState(false),
     [error, setError] = useState("");
+
+  useEffect(() => {
+    try {
+      const p = new URLSearchParams(window.location.search);
+      const t = p.get("title");
+      const d = p.get("description");
+      const dom = p.get("domain");
+      const st = p.get("stage");
+      const sk = p.get("skills");
+      if (t) setTitle(t);
+      if (d) setDescription(d);
+      if (dom) setDomain(dom);
+      if (st && ["IDEA", "MVP", "BETA", "REVENUE", "FUNDED"].includes(st)) {
+        setStage(st);
+      }
+      if (sk) {
+        const parsedSkills = sk
+          .split(",")
+          .map((x) => x.trim())
+          .filter(Boolean);
+        if (parsedSkills.length) setSkills(parsedSkills);
+      }
+    } catch {}
+  }, []);
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (loading) return;
@@ -106,6 +134,8 @@ export default function NewProject() {
               required
               name="title"
               minLength={3}
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
               className="field mt-2"
               placeholder="e.g. EcoTrack AI"
             />
@@ -116,6 +146,8 @@ export default function NewProject() {
               required
               name="description"
               minLength={20}
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
               className="field mt-2 min-h-32"
               placeholder="What are you building and why does it matter?"
             />
@@ -125,13 +157,20 @@ export default function NewProject() {
               Domain
               <input
                 name="domain"
+                value={domain}
+                onChange={(e) => setDomain(e.target.value)}
                 className="field mt-2"
                 placeholder="Climate Tech"
               />
             </label>
             <label className="text-sm font-bold">
               Stage
-              <select name="stage" className="field mt-2">
+              <select
+                name="stage"
+                value={stage}
+                onChange={(e) => setStage(e.target.value)}
+                className="field mt-2"
+              >
                 <option>IDEA</option>
                 <option>MVP</option>
                 <option>BETA</option>

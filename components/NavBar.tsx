@@ -42,9 +42,9 @@ export default function NavBar({ dashboard = false }: { dashboard?: boolean }) {
             <Link className="hover:text-cyan-300 transition" href="/projects">
               Explore Projects
             </Link>
-            <Link className="hover:text-cyan-300 transition" href="/dashboard">
+            <a className="hover:text-cyan-300 transition" href="/dashboard">
               Workspace
-            </Link>
+            </a>
             <a className="hover:text-cyan-300 transition" href="/#how">
               How It Works
             </a>
@@ -84,7 +84,7 @@ export default function NavBar({ dashboard = false }: { dashboard?: boolean }) {
             <>
               {profile ? (
                 <>
-                  <Link
+                  <a
                     href="/settings"
                     className="hidden sm:flex items-center gap-2 text-xs font-bold text-slate-300 hover:text-cyan-300"
                   >
@@ -92,13 +92,13 @@ export default function NavBar({ dashboard = false }: { dashboard?: boolean }) {
                       {initials}
                     </span>
                     {name}
-                  </Link>
-                  <Link
+                  </a>
+                  <a
                     href="/dashboard"
                     className="cyber-btn cyber-btn-primary !min-w-0 !py-2.5 !px-4"
                   >
                     Dashboard
-                  </Link>
+                  </a>
                 </>
               ) : (
                 <>
@@ -136,13 +136,13 @@ export default function NavBar({ dashboard = false }: { dashboard?: boolean }) {
           >
             Explore Projects
           </Link>
-          <Link
+          <a
             onClick={() => setOpen(false)}
             className="p-3 rounded-lg hover:bg-white/5"
             href="/dashboard"
           >
             Workspace
-          </Link>
+          </a>
           <a
             onClick={() => setOpen(false)}
             className="p-3 rounded-lg hover:bg-white/5"

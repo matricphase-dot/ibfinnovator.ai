@@ -93,9 +93,14 @@ export default function ProfileView({
             </span>
             <div className="ml-auto flex gap-2">
               {isOwn ? (
-                <Link href="/settings" className="btn btn-primary">
-                  Edit Profile
-                </Link>
+                <>
+                  <Link href="/profile/edit" className="btn btn-primary">
+                    Customize Portfolio
+                  </Link>
+                  <Link href="/settings" className="btn btn-secondary">
+                    Settings
+                  </Link>
+                </>
               ) : null}
             </div>
           </div>

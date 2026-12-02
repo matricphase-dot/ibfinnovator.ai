@@ -6,10 +6,9 @@ import { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import FileUploader, { type UploadedFile } from "@/components/FileUploader";
 import AttachmentPreview from "@/components/AttachmentPreview";
-import { useSupabaseBrowser } from "@/lib/supabase/browser";
+import { getSupabaseBrowser } from "@/lib/supabase/browser";
 import { getSigninUrl } from "@/lib/auth/domain";
 export default function Team() {
-  const supabase = useSupabaseBrowser();
   const { projectId } = useParams<{ projectId: string }>(),
     [d, setD] = useState<any>(null),
     [loading, setLoading] = useState(true),
@@ -62,7 +61,9 @@ export default function Team() {
   useEffect(() => {
     if (!d?.room?.id) return;
     let c: any;
+    let supabase: ReturnType<typeof getSupabaseBrowser> | null = null;
     try {
+      supabase = getSupabaseBrowser();
       c = supabase
         .channel(`team-presence-${d.room.id}`)
         .on(
@@ -92,9 +93,9 @@ export default function Team() {
     } catch {}
     return () => {
       clearTimeout(typingTimer.current);
-      if (c) void supabase.removeChannel(c);
+      if (supabase && c) void supabase.removeChannel(c);
     };
-  }, [d?.room?.id, supabase, me?.id]);
+  }, [d?.room?.id, me?.id]);
   async function message() {
     if (!text.trim()) return;
     const r = await fetch("/api/team/messages", {

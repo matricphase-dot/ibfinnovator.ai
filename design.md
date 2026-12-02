@@ -4,48 +4,79 @@ A locked design system for the IBF Platform. Every page redesign reads this file
 
 /* Hallmark · genre: editorial · macrostructure: long-document · design-system: design.md · designed-as-app */
 
-## Genre
-**Editorial** (Warm Literary / Foundry / Craft Aesthetic)
+---
 
-## Macrostructure Family
-- **Marketing pages:** Long Document (`macrostructures/02-long-document.md`) with Narrative Specimen (`macrostructures/10-specimen.md`).
-- **Auth pages:** Focused Editorial Card (`components/ft6-letter-close.md` + minimal single-column frame).
-- **App pages:** Workbench (`macrostructures/05-workbench.md`) with sidebar rail.
+## Dual-Surface Architecture
 
-## Theme Tokens
-- `--base`:          `#F5F1EA` (warm paper cream, `oklch(95.8% 0.012 85)`)
-- `--surface`:       `#EBE5DA` (tinted warm paper surface, `oklch(91.8% 0.015 85)`)
-- `--hairline`:      `#E0D8C8` (warm rule hairline, `oklch(87.2% 0.018 85)`)
-- `--ink`:           `#1A1816` (deep carbon black ink, `oklch(20.5% 0.008 60)`)
-- `--muted`:         `#6B655B` (warm secondary slate ink, `oklch(51.2% 0.014 75)`)
-- `--accent`:        `#C4553B` (terracotta ember, `oklch(54.6% 0.165 38)`)
-- `--accent-hover`:  `#A8442E` (deep terracotta, `oklch(47.8% 0.165 38)`)
+IBF maintains two intentional design surfaces defined together in [`app/globals.css`](./app/globals.css):
+
+1. **Editorial Paper Surface** — Public marketing pages (`/`, `/projects`, `/privacy`), auth flows (`/auth/*`), and long-form reading surfaces.
+2. **IBF Plane Workspace Light Surface** — Authenticated application shell (`/dashboard`, `/projects/[id]/{board,list,cycles,modules,pages,settings}`, `/your-issues`, `/chat`, `/settings`). Updated in commit `98a5a27` from the earlier dark canvas (`#080c14`) to a bright, high-contrast light SaaS palette.
+
+---
+
+## 1. Editorial Paper Tokens (Marketing & Auth)
+
+### Genre & Macrostructures
+- **Genre:** Editorial (Warm Literary / Foundry / Craft Aesthetic)
+- **Marketing pages:** Long Document with Narrative Specimen.
+- **Auth pages:** Focused Editorial Card + minimal single-column frame.
+
+### Theme Tokens (`app/globals.css`)
+- `--base`:          `#F5F1EA` (warm paper cream)
+- `--surface`:       `#EBE5DA` (tinted warm paper surface)
+- `--hairline`:      `#E0D8C8` (warm rule hairline)
+- `--ink`:           `#1A1816` (deep carbon black ink)
+- `--muted`:         `#6B655B` (warm secondary slate ink)
+- `--accent`:        `#C4553B` (terracotta ember)
+- `--accent-hover`:  `#A8442E` (deep terracotta)
 - `--deep`:          `#3D5A4C` (forest evergreen)
 - `--color-focus`:   `#C4553B` (terracotta 2px focus ring)
 
-## Typography
-- **Display font:** `Fraunces`, Georgia, serif (optical size 9..144, weight 500, letter-spacing: -0.02em)
-- **Body font:** `Inter`, -apple-system, sans-serif (weights 400, 500, 600, line-height: 1.6)
-- **Monospace Eyebrow:** `IBM Plex Mono`, monospace (weight 500, tracking: 0.16em, uppercase, font-size: 11px)
-- **Type scale anchor:** Headline `clamp(40px, 6vw, 68px)`, Section title `clamp(28px, 4vw, 40px)`, Body `16px`.
+### Typography
+- **Display font:** `Fraunces`, Georgia, serif (`opsz` 9..144, weight 500, `letter-spacing: -0.02em`, `font-feature-settings: 'ss01'`)
+- **Body font:** `Inter`, `-apple-system`, `BlinkMacSystemFont`, sans-serif (weights 400, 500, 600, `line-height: 1.6`)
+- **Monospace Eyebrow:** `IBM Plex Mono`, monospace (weight 500, `letter-spacing: 0.16em`, uppercase, `11px`)
 
-## Spacing & Geometry
-- **Radius:** Unified `2px` crisp architectural border-radius throughout (`--radius: 2px`).
+### Spacing, Geometry & States
+- **Radius:** Unified `--radius: 2px` crisp architectural border-radius throughout editorial surfaces.
 - **Rule width:** Exactly `1px` (`var(--hairline)`).
-- **Focus ring:** `outline: 2px solid var(--accent); outline-offset: 1px;` (instant appearance, no transition).
+- **Focus ring:** `outline: 2px solid var(--accent); outline-offset: 1px;` (fields) / `2px` (buttons).
 - **Viewport clipping:** `overflow-x: clip;` on `html` and `body`.
+- **Primary CTA (`.btn-editorial`):** Solid terracotta fill (`var(--accent)`), cream text (`var(--base)`), `padding: 12px 22px`, `min-height: 44px`, `2px` radius, `:hover` deep terracotta, `:focus-visible` ring, `:active` `translateY(1px)`.
+- **Secondary CTA (`.btn-ghost`):** Hairline border (`1px solid var(--ink)`), transparent fill, ink text, `:hover` inverts to ink fill and base text.
 
-## CTA Voice
-- **Primary CTA:** Solid terracotta fill (`var(--accent)`), cream text (`var(--base)`), `padding: 13px 22px`, 2px radius, `:hover` deep terracotta, `:focus-visible` ring.
-- **Secondary CTA:** Hairline border (`1px solid var(--ink)`), transparent fill, ink text, `:hover` inverts to ink fill and base text.
-- **Clickable affordances:** Single-line text only (`white-space: nowrap`), minimum 44px tap target height.
+---
 
-## Navigation & Footer Archetypes
-- **Nav:** Hallmark N1b (Editorial masthead) with wordmark-left, asymmetric route links, and action cluster right.
-- **Footer:** Hallmark Ft1 (Mast-headed colophon) with brand mission statement, categorical index, and copyright rule.
+## 2. IBF Plane Workspace Tokens (Light Precision SaaS)
+
+Defined in [`app/globals.css`](./app/globals.css) for `components/ibf/` and `components/chat/`:
+
+- `--ibf-canvas` / `--plane-canvas`: `#f8fafc` (clean light slate background)
+- `--ibf-sidebar` / `--plane-sidebar`: `#ffffff` (crisp white sidebar)
+- `--ibf-topbar` / `--plane-topbar`: `#ffffff` (crisp white topbar)
+- `--ibf-surface` / `--plane-surface-1`: `#ffffff` (cards, dropdowns, panels)
+- `--plane-surface-2`: `#f8fafc` (card base, active list row, side drawer)
+- `--ibf-surface-hover` / `--plane-surface-hover`: `#f1f5f9`
+- `--ibf-surface-active` / `--plane-surface-active`: `#e2e8f0`
+- `--ibf-border-subtle` / `--plane-border-subtle`: `#e2e8f0`
+- `--ibf-border-medium` / `--plane-border-medium`: `#cbd5e1`
+- `--plane-border-strong`: `#94a3b8`
+- `--ibf-brand` / `--plane-accent`: `#0891b2` (accessible cyan-600 accent on light surfaces)
+- `--ibf-brand-dim` / `--plane-accent-dim`: `rgba(8, 145, 178, 0.08)`
+- `--ibf-text-primary`: `#0f172a` (`slate-900`)
+- `--ibf-text-secondary`: `#475569` (`slate-600`)
+- `--ibf-text-muted`: `#94a3b8` (`slate-400`)
+
+### Workspace Semantic & Radius Tokens
+- **States:** Backlog `#64748b`, To Do `#475569`, In Progress `#d97706`, Done `#059669`, Canceled `#dc2626`.
+- **Priorities:** Urgent `#dc2626`, High `#ea580c`, Medium `#ca8a04`, Low `#2563eb`, None `#64748b`.
+- **Workspace Radii:** `--plane-radius-sm: 4px`, `--plane-radius-md: 8px`, `--plane-radius-lg: 12px`, `--plane-radius-xl: 16px`.
+
+---
 
 ## What All Pages Must Share
-1. No disconnected dark sci-fi or neon cyan themes; every page belongs to the warm editorial paper system.
-2. High-contrast typography adhering strictly to WCAG AA 4.5:1 for body and 3:1 for display.
-3. No fake placeholder boxes in production. Real content or handcrafted UI specimens only.
-4. Consistent 2px border radius, never mixed with 16px pill cards.
+1. No disconnected neon-on-black theme mismatches inside editorial or workspace light flows.
+2. High-contrast typography adhering strictly to WCAG AA (`4.5:1` for body, `3:1` for display).
+3. No placeholder "coming soon" boxes in production paths; real data or explicit empty states only.
+4. Consistent token usage from `app/globals.css` rather than ad-hoc hardcoded colors.

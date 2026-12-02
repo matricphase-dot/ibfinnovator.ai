@@ -1,72 +1,66 @@
-# IBF production readiness checklist
+# IBF Production Readiness Checklist
 
-A passing build is necessary but does not by itself make the platform production-ready.
+> **Deployment Architecture:** AWS EC2 (`c7i-flex.large`) + Nginx + PM2 Cluster + Cloudflare DNS/SSL + Supabase (Pure Auth, PostgreSQL, Realtime, Storage).  
+> **Note:** A passing local build is necessary but does not by itself make the production environment live and verified.
 
-## Identity and access (Pure Supabase Auth)
+---
 
-- [ ] `supabase/PRODUCTION_SETUP_ROOT.sql` applied to Supabase project
-- [ ] Email, Google, and LinkedIn OAuth providers configured in Supabase Dashboard
-- [ ] User sign-up (email verification or autoconfirm), role selection, and 5-step onboarding pass
-- [ ] User sign-in (email/password, Google OAuth, LinkedIn OIDC) pass
-- [ ] Password reset flow (`/auth/forgot-password` -> email link -> `/auth/reset-password`) passes
-- [ ] Authenticated password update in `/settings` passes
-- [ ] Single sign-out paths (`/settings` and user menu) clear cookies and terminate session
-- [ ] Two-user RLS tests cover profiles, projects, applications, messages, rooms, credentials, and Storage isolation
+## 1. Repository & Build Verification (Checked Locally)
 
-## Core workflows
+- [x] `npm run db:check` passes (`Schema contract check passed: SQL columns, RPCs, privileges, FKs, types, and TAP suites are synchronized.`)
+- [x] Sentry client/server/edge instrumentation wired (`instrumentation.ts`, `instrumentation-client.ts`, `sentry.*.config.ts`, `next.config.ts`)
+- [x] Source maps configured to upload only when `SENTRY_AUTH_TOKEN` is set (`disable: !process.env.SENTRY_AUTH_TOKEN`)
+- [x] CSP, HSTS, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `COOP`, `CORP`, and API `no-store` headers configured in `next.config.ts`
+- [x] Pure Supabase Auth enforced in `lib/env.ts` and `lib/supabase/*` (Clerk/Prisma removed)
+- [x] Cross-subdomain auth routing (`innovators-global.com` vs `app.innovators-global.com`) and CSRF origin checks configured in `middleware.ts` and `lib/auth/domain.ts`
+- [x] Automated routing & isolation test scripts committed under `scripts/test-phase*.mjs`
+- [ ] Run `npm ci && npm run typecheck && npm run build` on target build host (`node_modules` installed)
+- [ ] Run `npm run db:test` against a local Docker Supabase stack
+- [ ] Run `npm audit --omit=dev --audit-level=high` and patch any vulnerable runtime dependencies
 
-- [ ] Founder and student five-step onboarding pass
-- [ ] Project publish, application, acceptance, connection, and direct chat pass
-- [ ] Team messages, files, tasks, reactions, replies, and typing pass
-- [ ] Meeting create, invite, RSVP, and calendar export pass
-- [ ] Badge, certificate, review, and endorsement workflows pass
-- [ ] Marketplace inquiry, event RSVP, and university API-key workflows pass
+---
 
-## Security
+## 2. Database & Supabase (Live Environment)
 
-- [ ] Secrets exist only in Vercel encrypted environment variables (`SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, etc.)
-- [ ] CSP verified with Supabase, Sentry, and Storage domains
-- [ ] Rate-limit 429 and Retry-After tests pass
-- [ ] File MIME/size and cross-user access tests pass
-- [ ] Dependency audit reviewed
-- [ ] Account export and deletion (`delete_own_account`) tested
+- [ ] `supabase/PRODUCTION_SETUP_ROOT.sql` (or all migrations in `supabase/migrations/` through `20261022030000`) applied to production Supabase project
+- [ ] `node scripts/verify-supabase.mjs` passes against production Supabase
+- [ ] If default-privilege exposure is reported, `supabase/hotfix_default_privileges.sql` applied and re-verified
+- [ ] Email, Google OAuth, and LinkedIn OIDC providers + redirect URLs (`https://innovators-global.com/auth/callback`, `https://app.innovators-global.com/auth/callback`) configured in Supabase Dashboard
+- [ ] Supabase Realtime enabled for `issues`, `issue_comments`, `issue_activities`, `cycles`, `modules`, `messages`, and `channels`
+- [ ] Two-user RLS isolation tests verified across workspaces, projects, issues, pages, channels, messages, and Storage buckets
 
-## Email and monitoring
+---
 
-- [ ] Resend sender domain, SPF, and DKIM verified
-- [ ] Every transactional template delivered and links correctly
-- [ ] Email opt-out prevents delivery
-- [x] Sentry client/server/edge test exceptions received
-- [x] Source maps available only to Sentry
+## 3. Core Product Workflows (Live E2E Verification)
 
-## Quality
+- [ ] User sign-up, role selection (`FOUNDER` / `STUDENT`), 5-step onboarding, sign-in, password reset, and sign-out across apex & `app.` subdomains
+- [ ] Workspace auto-provisioning (`lib/workspace.ts`) creates isolated personal workspace with `#general` channel and never enrolls into another tenant
+- [ ] Project management flows pass: Kanban drag-and-drop, List view, Issue drawer/subtasks/comments/activities, Cycles, Modules, Pages, and `Cmd+K` palette
+- [ ] Real-time chat flows pass: public/private channels, threads, emoji reactions, direct messages, and WebSocket delivery
+- [ ] Public `/@username` portfolio rewrite (`/portfolio/[username]`), `/projects` directory, `/sitemap.xml`, and `/robots.txt` return HTTP 200 on apex domain
+- [ ] Meeting create, invite, RSVP, iCal export, and account deletion (`delete_own_account`) tested
 
-- [ ] Keyboard-only navigation and modal focus traps pass
-- [ ] WCAG AA contrast audit passes
-- [ ] Mobile tests pass on current iOS Safari and Android Chrome
-- [ ] Lighthouse performance, accessibility, and SEO targets reviewed
-- [ ] Sitemap and robots responses verified
-- [ ] PWA install, update, and offline fallback pass
-- [ ] Load tests cover public reads, matching, chat, and API routes
+---
 
-## Cutover
+## 4. Infrastructure, Domain & Operations (Vercel)
 
-1. Record the last stable Git/Vercel deployment.
-2. Validate all checks in Vercel Preview with separate founder and student test accounts.
-3. Run `npm run db:check`, `npm run typecheck`, and the local/Supabase preview database smoke tests.
-4. Apply `supabase/migrations/20260924000000_reconcile_production_contract.sql` to a preview branch, run the upgrade smoke assertions, and promote the verified migration to production.
-5. For a fresh project only, paste `supabase/PRODUCTION_SETUP_ROOT.sql` into Supabase SQL Editor, then run `node scripts/verify-supabase.mjs`.
-6. If verification reports project-controllable default-privilege exposure, paste `supabase/hotfix_default_privileges.sql`, re-run verification, and retain the output. Entries owned by the platform role are informational.
-7. If the root artifact was pasted rather than migrated, record the applied versions with `supabase migration repair` so a later `db push` does not re-apply them.
-8. Verify environment variables in Vercel production settings.
-9. Deploy to production.
-10. Monitor Sentry errors, auth callbacks, email delivery, and API latency.
+- [ ] **Domain & Origin Reachability:** Verify `innovators-global.com`, `www.innovators-global.com`, and `app.innovators-global.com` are attached to the Vercel project and respond with HTTP 200
+- [ ] **Secrets & Env:** Vercel Production Environment Variables contain `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `RESEND_API_KEY`, `UPSTASH_REDIS_REST_*`, and `NEXT_PUBLIC_APP_URL=https://innovators-global.com`
+- [ ] **Email Deliverability:** Resend sender domain (`innovators-global.com`), SPF, and DKIM verified; replace any remaining `ibfinnovator.ai` contact addresses (`app/help/page.tsx`, `app/api/meetings/[id]/ical/route.ts`) if `ibfinnovator.ai` is not registered
+- [ ] **Rate Limiting:** Upstash Redis credentials verified (`node scripts/verify-upstash.mjs`) (`checkRateLimitAsync`)
+- [ ] **Monitoring:** Verify `/api/health` returns `200` and Sentry receives test events
 
-## Rollback by subsystem
+---
 
-- **Application:** promote the last stable Vercel deployment.
-- **Database / RLS:** restore from Supabase automated point-in-time backup.
-- **Email:** unset `RESEND_API_KEY`; dispatch safely becomes a no-op.
-- **Sentry:** unset DSN/auth token; instrumentation becomes a no-op.
-- **PWA:** increment cache version and deploy a service worker that deletes IBF caches.
-- **Storage:** disable uploads first; do not delete buckets or objects during incident response.
+## 5. Cutover & Rollback by Subsystem
+
+1. Verify `npm run db:check`, `npm run typecheck`, and `npm run build` pass before deploying.
+2. Push to `main` (or run `vercel --prod`) and verify the Vercel deployment completes cleanly.
+3. Verify `https://innovators-global.com/api/health`, `/projects`, and `https://app.innovators-global.com/dashboard` redirect behavior.
+4. **Rollback:**
+   - **Application:** Instant rollback to previous deployment in Vercel Dashboard (`Deployments -> Promote to Production`)
+   - **Database / RLS:** Restore from Supabase automated point-in-time recovery backup
+   - **Email:** Unset `RESEND_API_KEY` (dispatch safely becomes a no-op)
+   - **Sentry:** Unset DSN/auth token (instrumentation becomes a no-op)
+   - **PWA:** Increment service worker cache version so clients purge old caches
+   - **Storage:** Disable uploads first; never delete buckets or objects during incident response

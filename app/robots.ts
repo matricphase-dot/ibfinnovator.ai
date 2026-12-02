@@ -9,6 +9,7 @@ export default function robots(): MetadataRoute.Robots {
       disallow: [
         "/api/",
         "/dashboard",
+        "/founder",
         "/settings",
         "/admin",
         "/chat/",

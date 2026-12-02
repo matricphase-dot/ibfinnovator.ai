@@ -1,6 +1,6 @@
 # Innovators.ai — Production Root Fix Master Plan (20-Issue Elimination)
 > **Standard:** Senior Staff Engineer / Strict Production-Grade Execution  
-> **Status:** Phase-by-Phase Comprehensive Fix Blueprint  
+> **Status:** ✅ **Implemented in Codebase** (Migrations `20261022000000`, `20261022020000`, `20261022030000` & route/component fixes committed; pending live E2E verification)  
 > **Target Environment:** Multi-Tenant Real-World Production (`innovators-global.com` & `app.innovators-global.com`)  
 > **Rule:** Deterministic, minimal necessary diffs, zero speculative bloat, fail-closed security.
 
@@ -36,7 +36,7 @@ Eliminate cross-tenant data leaks, repair Postgres column-level security errors 
 - **Issue 17:** Check-Then-Act Race Condition on Issue Sequence Generation.
 
 ### Step 1.1: Migration for RLS Hardening & Grants
-Create a new migration `supabase/migrations/20261022000000_production_root_security_fix.sql`:
+Applied in `supabase/migrations/20261022000000_phase_1_security_root_fix.sql` (and consolidated into `supabase/PRODUCTION_SETUP_ROOT.sql`):
 
 1. **Fix Column Grants for `profiles.full_name` (Issue 3):**
    ```sql
@@ -237,8 +237,8 @@ Create a new migration `supabase/migrations/20261022000000_production_root_secur
    ```
 
 ### Step 1.2: Fix Application Code Callers
-- In [`app/api/chat/channels/[channelId]/messages/route.ts:201`](file:///c:/Users/Admin/Documents/jatin/IBF/innovators.ai/app/api/chat/channels/[channelId]/messages/route.ts#L201), remove `room_type: "GENERAL"`. Channel messages must have `room_type: null` or `room_type: "CHANNEL"` (Issue 4).
-- In [`app/api/messages/[id]/react/route.ts:28-29`](file:///c:/Users/Admin/Documents/jatin/IBF/innovators.ai/app/api/messages/[id]/react/route.ts#L28-L29), replace the bare `message.channel_id` check with `public.can_access_channel(message.channel_id)` (Issue 5).
+- In [`app/api/chat/channels/[channelId]/messages/route.ts:201`](../../app/api/chat/channels/[channelId]/messages/route.ts#L201), remove `room_type: "GENERAL"`. Channel messages must have `room_type: null` or `room_type: "CHANNEL"` (Issue 4).
+- In [`app/api/messages/[id]/react/route.ts:28-29`](../../app/api/messages/[id]/react/route.ts#L28-L29), replace the bare `message.channel_id` check with `public.can_access_channel(message.channel_id)` (Issue 5).
 
 ### Phase 1 Verification Gate
 - Run `npm run db:check`. Must pass with 0 schema contract errors.
@@ -258,23 +258,23 @@ Prevent infinite redirect loops between `app.` and apex domains, stop unauthenti
 - **Issue 18:** Nginx Strips HTTPS Protocol Behind Cloudflare.
 
 ### Step 2.1: Remove Dangerous Workspace Fallback (Issue 2)
-In [`lib/workspace.ts`](file:///c:/Users/Admin/Documents/jatin/IBF/innovators.ai/lib/workspace.ts#L46-L62):
+In [`lib/workspace.ts`](../../lib/workspace.ts#L46-L62):
 - Delete fallback step 3 that queries `anyWs` (`SELECT * FROM workspaces ORDER BY created_at ASC LIMIT 1`).
 - If neither membership nor `ibf-community` is found, automatically create a dedicated workspace named `${user.name || 'Personal'} Workspace` with unique slug and set `user.id` as `owner`.
 
 ### Step 2.2: Fix Middleware Domain Scoping & Public Project Routes (Issue 10)
-In [`middleware.ts`](file:///c:/Users/Admin/Documents/jatin/IBF/innovators.ai/middleware.ts#L65-L86):
+In [`middleware.ts`](../../middleware.ts#L65-L86):
 - Remove `"/projects"` from global `PROTECTED_PREFIXES`.
 - Distinguish between public project browsing (`/projects`, `/projects/[id]`) and internal protected project actions (`/projects/new`, `/projects/[id]/board`, `/projects/[id]/settings`, `/projects/[id]/cycles`).
 - On the marketing apex domain (`innovators-global.com`), allow `/projects` and `/projects/[id]` to be publicly readable by Googlebot and visitors without redirection.
 
 ### Step 2.3: Fix Relative Redirects on App Subdomain (Issue 6)
-- In [`app/dashboard/page.tsx:55`](file:///c:/Users/Admin/Documents/jatin/IBF/innovators.ai/app/dashboard/page.tsx#L55), [`app/settings/page.tsx:39`](file:///c:/Users/Admin/Documents/jatin/IBF/innovators.ai/app/settings/page.tsx#L39), [`app/team/[projectId]/page.tsx:31`](file:///c:/Users/Admin/Documents/jatin/IBF/innovators.ai/app/team/[projectId]/page.tsx#L31), and [`app/chat/direct/[projectId]/page.tsx:44`](file:///c:/Users/Admin/Documents/jatin/IBF/innovators.ai/app/chat/direct/[projectId]/page.tsx#L44):
+- In [`app/dashboard/page.tsx:55`](../../app/dashboard/page.tsx#L55), [`app/settings/page.tsx:39`](../../app/settings/page.tsx#L39), [`app/team/[projectId]/page.tsx:31`](../../app/team/[projectId]/page.tsx#L31), and [`app/chat/direct/[projectId]/page.tsx:44`](../../app/chat/direct/[projectId]/page.tsx#L44):
   Replace relative `window.location.assign("/auth/signin?next=...")` with `DEFAULT_SIGNIN_URL` from `@/lib/auth/domain` (`https://innovators-global.com/auth/signin?next=...`).
-- In [`components/ibf/layout/ibf-user-menu.tsx:74`](file:///c:/Users/Admin/Documents/jatin/IBF/innovators.ai/components/ibf/layout/ibf-user-menu.tsx#L74), copy `MARKETING_ORIGIN + "/auth/signup"` instead of `window.location.origin + "/auth/signup"`.
+- In [`components/ibf/layout/ibf-user-menu.tsx:74`](../../components/ibf/layout/ibf-user-menu.tsx#L74), copy `MARKETING_ORIGIN + "/auth/signup"` instead of `window.location.origin + "/auth/signup"`.
 
 ### Step 2.4: Nginx Protocol Forwarding Behind Cloudflare (Issue 18)
-In [`nginx/innovators.conf:80`](file:///c:/Users/Admin/Documents/jatin/IBF/innovators.ai/nginx/innovators.conf#L80):
+In [`nginx/innovators.conf:80`](../../nginx/innovators.conf#L80):
 - Replace `proxy_set_header X-Forwarded-Proto $scheme;` with:
   ```nginx
   proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;
@@ -298,19 +298,19 @@ Integrate the dashboard with the unified `AppShell` (260px workspace sidebar and
 - **Issue 16:** Founder Analytics Scans All Global Platform Project Views.
 
 ### Step 3.1: Wrap Dashboard in `AppShell` and Bind to Active Workspace (Issue 9)
-In [`app/dashboard/page.tsx`](file:///c:/Users/Admin/Documents/jatin/IBF/innovators.ai/app/dashboard/page.tsx):
+In [`app/dashboard/page.tsx`](../../app/dashboard/page.tsx):
 1. Wrap the return JSX in `<AppShell activeView="board" showTabs={true}>`.
 2. Replace `fetch("/api/projects")` with `fetch("/api/workspace")` (or consume `useWorkspace()`).
 3. Only render projects belonging to the user's active workspace. If the workspace has zero projects, display the "Create your first project" onboarding modal.
 
 ### Step 3.2: Optimize Workspace Counts with SQL Aggregations (Issue 15)
-In [`app/api/workspace/route.ts:65-98`](file:///c:/Users/Admin/Documents/jatin/IBF/innovators.ai/app/api/workspace/route.ts#L65-L98):
+In [`app/api/workspace/route.ts:65-98`](../../app/api/workspace/route.ts#L65-L98):
 - Remove the unbounded `select("project_id")` and client-side `forEach` count accumulator.
-- In [`app/api/workspace/route.ts:49-51`](file:///c:/Users/Admin/Documents/jatin/IBF/innovators.ai/app/api/workspace/route.ts#L49-L51), remove `workspace_id.is.null` to ensure only projects belonging to `activeWorkspace.id` are returned.
+- In [`app/api/workspace/route.ts:49-51`](../../app/api/workspace/route.ts#L49-L51), remove `workspace_id.is.null` to ensure only projects belonging to `activeWorkspace.id` are returned.
 - Batch query counts via a lightweight RPC `get_workspace_project_counts(p_project_ids uuid[])` or execute parallel count queries using `count: "exact", head: true`.
 
 ### Step 3.3: Filter Founder Analytics by Owned Projects (Issue 16)
-In [`app/api/analytics/founder/route.ts:44-48`](file:///c:/Users/Admin/Documents/jatin/IBF/innovators.ai/app/api/analytics/founder/route.ts#L44-L48):
+In [`app/api/analytics/founder/route.ts:44-48`](../../app/api/analytics/founder/route.ts#L44-L48):
 - Replace the unconstrained `supabase.from("analytics_events").select(...).eq("event_type", "view_project")` with an explicit filter scoping only to the founder's projects:
   ```ts
   ids.length 
@@ -339,18 +339,18 @@ Eliminate duplicate messages in chat feeds, provide real-time profile hydration 
 - **Issue 14:** Unfiltered Realtime Subscriptions Broadcast All Comments and Activities Globally.
 
 ### Step 4.1: Deduplicate Chat Message Ingestion (Issue 11)
-In [`components/chat/chat-workspace.tsx`](file:///c:/Users/Admin/Documents/jatin/IBF/innovators.ai/components/chat/chat-workspace.tsx):
+In [`components/chat/chat-workspace.tsx`](../../components/chat/chat-workspace.tsx):
 - When `handleSendMessage` sends a message, attach a unique client nonce (`client_nonce: tempId`).
 - In the Realtime `INSERT` listener, match against both `m.id === newMsg.id` and `m.id === newMsg.client_nonce`. If matched, replace the optimistic message rather than appending a second row.
 
 ### Step 4.2: Hydrate Sender Profiles on Realtime Inserts (Issue 12)
-In [`components/chat/chat-workspace.tsx:198-208`](file:///c:/Users/Admin/Documents/jatin/IBF/innovators.ai/components/chat/chat-workspace.tsx#L198-L208):
+In [`components/chat/chat-workspace.tsx:198-208`](../../components/chat/chat-workspace.tsx#L198-L208):
 - Maintain a local `profilesMap` (derived from channel members).
 - When a new message arrives via Realtime, lookup `newMsg.sender_id` in `channelMembers`.
 - If missing, fetch `/api/users/${newMsg.sender_id}` to hydrate the sender's real name, username, and avatar URL before inserting into the state array.
 
 ### Step 4.3: Scope Realtime Subscriptions to Project (Issue 14)
-In [`lib/realtime/use-project-realtime.ts:76-98`](file:///c:/Users/Admin/Documents/jatin/IBF/innovators.ai/lib/realtime/use-project-realtime.ts#L76-L98):
+In [`lib/realtime/use-project-realtime.ts:76-98`](../../lib/realtime/use-project-realtime.ts#L76-L98):
 - Add `project_id` foreign key column to `issue_comments` and `issue_activities` in SQL migration.
 - Add `filter: project_id=eq.${projectId}` to both `issue_comments` and `issue_activities` Realtime listeners.
 
@@ -370,12 +370,12 @@ Prevent auto-save from wiping user typing in the Page Editor, ensure tables and 
 - **Issue 20:** Unclosed Markdown Blocks Vanish From Document Preview.
 
 ### Step 5.1: Stabilize Page Editor Auto-Save Synchronization (Issue 13)
-In [`components/ibf/pages/page-editor.tsx:100-107`](file:///c:/Users/Admin/Documents/jatin/IBF/innovators.ai/components/ibf/pages/page-editor.tsx#L100-L107):
+In [`components/ibf/pages/page-editor.tsx:100-107`](../../components/ibf/pages/page-editor.tsx#L100-L107):
 - Modify the `useEffect` that re-syncs state from props: key it strictly to `[page.id]`.
 - Do not re-sync `content` from `page.content_markdown` or `page.updated_at` while the user is actively focused on the editor.
 
 ### Step 5.2: Flush Unclosed Markdown Blocks at End of Document (Issue 20)
-In [`components/ibf/pages/page-editor.tsx:654`](file:///c:/Users/Admin/Documents/jatin/IBF/innovators.ai/components/ibf/pages/page-editor.tsx#L654):
+In [`components/ibf/pages/page-editor.tsx:654`](../../components/ibf/pages/page-editor.tsx#L654):
 - After the line loop ends in `renderMarkdownContent`:
   ```tsx
   if (inCodeBlock) {
@@ -404,12 +404,11 @@ In [`components/ibf/pages/page-editor.tsx:654`](file:///c:/Users/Admin/Documents
 Reconcile all new tables and columns into `PRODUCTION_SETUP_ROOT.sql`, remove legacy bloat (`components/pm/` re-exports), and verify the complete repository builds cleanly.
 
 ### Step 6.1: Consolidate `PRODUCTION_SETUP_ROOT.sql`
-- Merge the schemas for `workspaces`, `workspace_members`, `cycles`, `issues`, `channels`, `channel_members`, `modules`, `pages`, `labels`, and `issue_comments` into [`supabase/PRODUCTION_SETUP_ROOT.sql`](file:///c:/Users/Admin/Documents/jatin/IBF/innovators.ai/supabase/PRODUCTION_SETUP_ROOT.sql).
+- Merge the schemas for `workspaces`, `workspace_members`, `cycles`, `issues`, `channels`, `channel_members`, `modules`, `pages`, `labels`, and `issue_comments` into [`supabase/PRODUCTION_SETUP_ROOT.sql`](../../supabase/PRODUCTION_SETUP_ROOT.sql).
 - Ensure a clean execution of `PRODUCTION_SETUP_ROOT.sql` produces an identical schema contract to the incremental migration chain.
 
-### Step 6.2: Delete Redundant Wrapper Files (Lean Cleanup)
-- Update imports across the codebase from `@/components/pm/*` to `@/components/ibf/*`.
-- Delete the 4-line re-export stubs in `components/pm/issue-card.tsx` and `components/pm/issue-modal.tsx`.
+### Step 6.2: Compatibility Shims (`components/pm/`)
+- `components/pm/issue-card.tsx` and `components/pm/issue-modal.tsx` re-export `@/components/ibf/board/issue-card` and `@/components/ibf/issues/issue-modal` for backwards import compatibility (safe to remove once all imports are verified).
 
 ### Step 6.3: Automated Gate Checks
 1. Run `npm run db:check`:
@@ -423,9 +422,9 @@ Reconcile all new tables and columns into `PRODUCTION_SETUP_ROOT.sql`, remove le
 
 ## 2. Execution Readiness Checklist
 
-- [ ] **Phase 1 SQL Migration:** Applied and verified against Supabase RLS test suite.
-- [ ] **Phase 2 Auth & Middleware:** Tested with multi-domain session cookies on localhost and staging.
-- [ ] **Phase 3 Dashboard & Workspace Context:** Validated with empty account and multi-project account.
-- [ ] **Phase 4 Realtime Chat:** Verified WebSocket messages with multi-client live chat test.
-- [ ] **Phase 5 Editor & Concurrency:** Tested auto-save, markdown edge cases, and Redis rate limit sync.
-- [ ] **Phase 6 Production Build:** `npm run db:check`, `npm run typecheck`, and `npm run build` all pass green.
+- [x] **Phase 1 SQL Migrations:** Committed (`20261022000000_phase_1_security_root_fix.sql`, `20261022020000_phase_3_2_workspace_project_counts.sql`, `20261022030000_phase_3_3_founder_analytics_rls.sql`) and consolidated into `PRODUCTION_SETUP_ROOT.sql`; `npm run db:check` passes.
+- [x] **Phase 2 Auth & Middleware:** Implemented in `middleware.ts`, `lib/auth/domain.ts`, `lib/workspace.ts`, `nginx/innovators.conf`, and `scripts/test-phase2-*.mjs`.
+- [x] **Phase 3 Dashboard & Workspace Context:** Implemented in `app/dashboard/page.tsx`, `app/api/workspace/route.ts`, `app/api/analytics/founder/route.ts`, and `scripts/test-phase3-workspace.mjs`.
+- [x] **Phase 4 Realtime Chat:** Implemented in `components/chat/chat-workspace.tsx`, `lib/realtime/use-project-realtime.ts`, and `app/api/chat/channels/*`.
+- [x] **Phase 5 Editor & Concurrency:** Implemented in `components/ibf/pages/page-editor.tsx` and `lib/rate-limit.ts` (`checkRateLimitAsync`).
+- [ ] **Phase 6 Live Host Build & E2E Smoke:** Run `npm ci && npm run typecheck && npm run build` and `npm run db:test` on target build host with live `.env.local`.

@@ -3,7 +3,9 @@
 > **Platform Target**: `app.innovators-global.com`  
 > **Source Baseline**: [makeplane/plane](https://github.com/makeplane/plane) database models  
 > **Execution Tooling**: Supabase PostgreSQL Connection Pooler (`aws-0-ap-south-1.pooler.supabase.com:6543/postgres`)  
-> **Status**: ✅ **COMPLETED & VERIFIED IN PRODUCTION** (Migration `20261021000000_ibf_plane_engine_phase1.sql` applied & tested)  
+> **Status**: ✅ **COMPLETED & VERIFIED** (Migrations `20261021000000_ibf_plane_engine_phase1.sql` and RLS hardening `20261022000000_phase_1_security_root_fix.sql` committed & passing `npm run db:check`)
+
+> **Security Hardening Note:** The initial `USING (true)` policies shown in Section 2 below were subsequently replaced in `supabase/migrations/20261022000000_phase_1_security_root_fix.sql` with strict `is_workspace_member()` and project-founder RLS policies.  
 
 ---
 

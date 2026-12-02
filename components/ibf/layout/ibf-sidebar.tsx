@@ -7,6 +7,7 @@ import {
   Home,
   Flag,
   Bell,
+  Lightbulb,
   PanelLeftClose,
   PanelLeft,
   Sparkles,
@@ -69,14 +70,34 @@ export function IbfSidebar({
   userProfile,
 }: IbfSidebarProps) {
   const pathname = usePathname();
+  const isFounder =
+    userProfile?.role === "FOUNDER" || userProfile?.role === "SUPER_ADMIN";
 
   const globalViews = [
+    ...(isFounder
+      ? [
+          {
+            id: "founder",
+            label: "Founder Hub",
+            href: "/founder",
+            icon: Sparkles,
+            isActive: pathname === "/founder",
+          },
+        ]
+      : []),
     {
       id: "home",
-      label: "Home / Overview",
+      label: isFounder ? "Workspace" : "Home / Overview",
       href: "/dashboard",
       icon: Home,
       isActive: pathname === "/dashboard",
+    },
+    {
+      id: "problem-statements",
+      label: "Problem Bank",
+      href: "/problem-statements",
+      icon: Lightbulb,
+      isActive: pathname === "/problem-statements",
     },
     {
       id: "your-issues",

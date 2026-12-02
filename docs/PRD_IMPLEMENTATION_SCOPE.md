@@ -2,6 +2,8 @@
 
 Source: Founders & Students Collaboration Platform PRD v1.0, 23 May 2026.
 
+> **Infrastructure & Scope Update:** Production hosting was subsequently migrated from Vercel to **AWS EC2 + Nginx + PM2 + Cloudflare** ([`docs/VERCEL_TO_AWS_CLOUDFLARE_MIGRATION.md`](./VERCEL_TO_AWS_CLOUDFLARE_MIGRATION.md)), and Phase 3 legacy marketplace/university/mentorship surfaces were pruned in [`docs/build-plan/phase-0-cleanup.md`](./build-plan/phase-0-cleanup.md) in favor of the IBF Startup OS (`docs/build-plan/master-plan.md`).
+
 ## Product decisions
 
 - Pricing: free during launch and validation. No paywall or payment processor.

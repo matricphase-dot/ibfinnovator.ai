@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { ArrowLeft, CheckCircle2, Loader2, Mail } from "lucide-react";
 import { getSupabaseBrowser } from "@/lib/supabase/browser";
+import { buildAuthCallbackUrl } from "@/lib/auth/domain";
 
 export default function ForgotPasswordPage() {
   const [loading, setLoading] = useState(false);
@@ -18,7 +19,7 @@ export default function ForgotPasswordPage() {
 
     try {
       const { error: resetError } = await getSupabaseBrowser().auth.resetPasswordForEmail(email.trim(), {
-        redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent("/auth/reset-password")}`,
+        redirectTo: buildAuthCallbackUrl(window.location.origin, "/auth/reset-password"),
       });
       if (resetError) throw resetError;
       setSent(true);

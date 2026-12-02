@@ -1,44 +1,43 @@
 # Innovators.ai — Production Build Plan: Master Plan
-> **Standard:** Production-Ready · Ponytail Strict (Zero AI-Slop, Zero Bloat, Minimum Necessary Diffs) · October 2026  
-> **Strict Execution Rule:** "NO CODE CHANGES IN THIS PLANNING TURN" — All phases below are detailed roadmaps with exact targets, commands, schema, and verification gates.
+> **Standard:** Production-Ready · Ponytail Strict (Zero AI-Slop, Zero Bloat, Minimum Necessary Diffs)  
+> **Target Infrastructure:** AWS EC2 (`c7i-flex.large`) + Local/Upstash Redis + Nginx + PM2 + Supabase PostgreSQL & Auth + Cloudflare Edge CDN
 
 ---
 
 ## 1. Executive Summary & Architecture Blueprint
 
-We are refactoring the legacy multi-market platform into a lean, high-velocity Startup Operating System:
-1. **Founder & Student Project Management** (Linear/Plane open-source pattern: Workspaces, Projects, Issues, Sprints/Cycles, Kanban/List).
-2. **Real-time Team Chat** (Mattermost/Slack pattern: Workspaces, Channels, Direct Messages, Threads, Reactions, Supabase Realtime).
-3. **Public Bio/Portfolio Site** (`/@username` public link-in-bio with Cloudflare Edge CDN 1-hour cache and instant purge on update).
-4. **AI Assistant Integration** (Inception Labs Mercury 2.5: 1,107 tokens/sec, OpenAI-compatible function calling for PM commands).
-5. **Production Infrastructure:** AWS EC2 `c7i-flex.large` (2 vCPU, 4 GiB RAM, 4th Gen Xeon) + Local Redis (`localhost:6379`) + Supabase PostgreSQL & Auth + Cloudflare Edge CDN.
+The legacy multi-market platform has been refactored into a lean Startup Operating System:
+1. **Founder & Student Project Management (`components/ibf/`):** Workspaces, Projects, Issues, Sprints/Cycles, Modules, Kanban/List views, Side-Peek Drawer, Pages (Docs), and `Cmd+K` Command Palette.
+2. **Real-time Team Chat (`components/chat/`):** Workspaces, Public/Private Channels, Direct Messages, Threads, Emoji Reactions, and Supabase Realtime WebSockets.
+3. **Public Bio/Portfolio Site (`app/portfolio/[username]/`):** `/@username` public link-in-bio rewritten by `middleware.ts` (ready for Cloudflare Edge CDN 1-hour cache).
+4. **AI Assistant Integration (Planned — Phase 6):** Inception Labs Mercury 2.5 OpenAI-compatible function calling for natural-language PM commands.
+5. **Production Infrastructure:** AWS EC2 `c7i-flex.large` + Nginx (`nginx/innovators.conf`) + PM2 Cluster (`ecosystem.config.cjs`) + Cloudflare DNS/SSL.
 
 ### Key Domain Routing Architecture
-- `app.innovator-global.com` -> Authenticated workspace app (`/dashboard`, `/workspace/[id]`, `/chat`, `/projects`).
-- `innovator-global.com` -> Public landing page & `/@username` public portfolios (served from Cloudflare Edge cache).
+- `app.innovators-global.com` -> Authenticated workspace app (`/dashboard`, `/your-issues`, `/projects/[id]/*`, `/chat/*`, `/settings`).
+- `innovators-global.com` -> Public landing page, `/projects`, `/projects/[id]`, `/@username` public portfolios, `/help`, `/privacy`, and `/auth/*`.
 
 ---
 
 ## 2. Phase Breakdown Directory
 
-Each phase has a dedicated, self-contained specification file with exact database migrations, API routes, UI components, terminal commands, edge cases, and automated test checks:
-
-| Phase | Phase Plan Document | Core Objective | Primary Tech / Tables |
+| Phase | Phase Plan Document | Status | Primary Tech / Tables |
 |---|---|---|---|
-| **Phase 0** | [`docs/build-plan/phase-0-cleanup.md`](file:///c:/Users/Admin/Documents/jatin/IBF/innovators.ai/docs/build-plan/phase-0-cleanup.md) | ✅ **Complete** (Passes build & typecheck) | Removed marketplace, mentorship, legacy APIs, dead UI, 54 dead pkgs |
-| **Phase 1** | [`docs/build-plan/phase-1-database-schema.md`](file:///c:/Users/Admin/Documents/jatin/IBF/innovators.ai/docs/build-plan/phase-1-database-schema.md) | ✅ **Complete** (Migrated & Verified) | Migrated workspaces, projects, cycles, issues, channels, messages + RLS & types |
-| **Phase 2** | [`docs/build-plan/phase-2-subdomain-auth.md`](file:///c:/Users/Admin/Documents/jatin/IBF/innovators.ai/docs/build-plan/phase-2-subdomain-auth.md) | ✅ **Complete** (Passes build & typecheck) | Middleware routing, /@username rewrite to /portfolio/[username], Role RBAC |
-| **Phase 3** | [`docs/build-plan/phase-3-project-management.md`](file:///c:/Users/Admin/Documents/jatin/IBF/innovators.ai/docs/build-plan/phase-3-project-management.md) | ✅ **Complete** (Passes build & typecheck) | Kanban Board, List View, Cycles View, Issue Modal, REST APIs |
-| **Phase 4** | [`docs/build-plan/phase-4-realtime-chat.md`](file:///c:/Users/Admin/Documents/jatin/IBF/innovators.ai/docs/build-plan/phase-4-realtime-chat.md) | Mattermost Codebase Extraction & Refactor | Channels, DMs, Thread RHS, Hover Toolbar, Supabase Realtime WS |
-| **Phase 5** | [`docs/build-plan/phase-5-portfolio-builder.md`](file:///c:/Users/Admin/Documents/jatin/IBF/innovators.ai/docs/build-plan/phase-5-portfolio-builder.md) | Public `/@username` Link-in-Bio & Portfolio | SSR + ISR, Cloudflare Edge Cache Purge API, Founder vs Student theme |
-| **Phase 6** | [`docs/build-plan/phase-6-mercury-ai-pm.md`](file:///c:/Users/Admin/Documents/jatin/IBF/innovators.ai/docs/build-plan/phase-6-mercury-ai-pm.md) | Mercury 2.5 AI Assistant | Function calling, automated issue creation, sprint summaries |
-| **Phase 7** | [`docs/build-plan/phase-7-production-deploy.md`](file:///c:/Users/Admin/Documents/jatin/IBF/innovators.ai/docs/build-plan/phase-7-production-deploy.md) | Production setup on `c7i-flex.large` + Redis | Nginx, PM2 Cluster, Local Redis, Cloudflare DNS & SSL Strict, CI/CD |
+| **Phase 0** | [`phase-0-cleanup.md`](./phase-0-cleanup.md) | ✅ **Complete** | Removed marketplace, mentorship, legacy APIs, dead UI, and dead packages |
+| **Phase 1** | [`phase-1-database-schema.md`](./phase-1-database-schema.md) | ✅ **Complete** (Migrated & Verified) | Workspaces, projects, cycles, issues, channels, messages + RLS & `npm run db:check` |
+| **Phase 2** | [`phase-2-subdomain-auth.md`](./phase-2-subdomain-auth.md) | ✅ **Complete** | Subdomain routing (`middleware.ts`, `lib/auth/domain.ts`), `/@username` rewrite, role onboarding |
+| **Phase 3** | [`phase-3-project-management.md`](./phase-3-project-management.md) | ✅ **Complete** (Light SaaS Theme) | Kanban Board, List View, Cycles, Modules, Pages, Issue Drawer, REST APIs |
+| **Phase 4** | [`phase-4-realtime-chat.md`](./phase-4-realtime-chat.md) | ✅ **Complete** (Pending Live E2E) | Channels, DMs, Thread Drawer, `#ISSUE-ID` unfurling, message-to-issue, `/api/chat/search`, Realtime WS |
+| **Phase 5** | [`phase-5-portfolio-builder.md`](./phase-5-portfolio-builder.md) | ✅ **Complete** (Pending Live CF Purge QA) | `/@username` SSR/ISR (`revalidate = 3600`), `/profile/edit` live builder, `PATCH /api/profile`, Cloudflare Purge API |
+| **Phase 6** | [`phase-6-mercury-ai-pm.md`](./phase-6-mercury-ai-pm.md) | ✅ **Complete** | `lib/ai/mercury.ts`, `/api/ai/pm`, `MercuryAssistantDrawer` in project workspace (`MERCURY_API_KEY` + local fallback) |
+| **Phase 7** | [`phase-7-production-deploy.md`](./phase-7-production-deploy.md) | 🟡 **Configured** (Pending EC2/Origin Bring-Up) | `scripts/deploy-ec2.sh`, `nginx/innovators.conf`, `ecosystem.config.cjs` committed; EC2 origin currently unreachable |
+| **Root Fix** | [`production-root-fix-plan.md`](./production-root-fix-plan.md) | ✅ **Implemented** (`20261022*` migrations) | Security RLS hardening, tenant isolation, middleware scoping, chat deduplication, editor stability |
 
 ---
 
 ## 3. Strict Execution Principles (Ponytail Rules)
-1. **Deletion beats addition:** Before writing a new module, delete obsolete legacy files and imports so the TypeScript compiler surface is clean.
-2. **Re-use existing stack:** Use existing `@supabase/ssr`, Tailwind/CSS variables, `lucide-react`, `zod`, and Radix UI primitives. Zero new utility libraries for simple tasks.
-3. **No placeholders or mock data in production paths:** Every component must bind to real Supabase tables or explicit empty states.
+1. **Deletion beats addition:** Remove obsolete legacy files and imports so the TypeScript compiler surface stays clean.
+2. **Re-use existing stack:** Use `@supabase/ssr`, Tailwind/CSS variables, `lucide-react`, and `zod`. Zero unnecessary utility libraries.
+3. **No placeholders or mock data in production paths:** Bind every component to real Supabase tables or explicit empty states.
 4. **Validation at boundaries:** Zod schemas for all API payloads; strict Supabase Row Level Security (RLS) on every table.
-5. **Self-check before finishing each phase:** Every phase must pass `npm run typecheck` and `npm run build` with zero regressions.
+5. **Self-check before finishing each phase:** Run `npm run db:check`, `npm run typecheck`, and `npm run build`.

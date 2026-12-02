@@ -1,15 +1,13 @@
 # Sentry Error Tracking & Observability Guide
 
-This document outlines the production-grade Sentry configuration for the IBF Platform Next.js application.
+This document outlines the Sentry configuration for the IBF Platform Next.js application.
 
 ---
 
 ## 1. Project Overview & Architecture
 
-- **Sentry Organization:** `ibf-i2`
-- **Sentry Project:** `javascript-nextjs`
-- **SDK Package:** `@sentry/nextjs` (v10.74.0+)
-- **Framework Support:** Next.js 15 (App Router + Turbopack/Webpack compatibility)
+- **SDK Package:** `@sentry/nextjs` (`^10.74.0`)
+- **Framework Support:** Next.js 15 (App Router)
 
 ```
                        ┌────────────────────────────┐
@@ -20,7 +18,7 @@ This document outlines the production-grade Sentry configuration for the IBF Pla
          ▼                           ▼                           ▼
 ┌──────────────────┐       ┌──────────────────┐       ┌──────────────────┐
 │  Client Runtime  │       │  Server Runtime  │       │   Edge Runtime   │
-│ (Browser/Replay) │       │ (Node.js API/SSR)│       │  (Middleware)    │
+│  (Browser/DOM)   │       │ (Node.js API/SSR)│       │  (Middleware)    │
 └────────┬─────────┘       └────────┬─────────┘       └────────┬─────────┘
          │                          │                          │
          ▼                          ▼                          ▼
@@ -39,79 +37,62 @@ sentry.client.config.ts     instrumentation.ts
 
 | File | Purpose | Description |
 |---|---|---|
-| [`instrumentation.ts`](../instrumentation.ts) | Server/Edge hook | Imports `sentry.server.config` and `sentry.edge.config` dynamically per runtime. Exports `onRequestError = Sentry.captureRequestError` for Next.js 15 server error capture. |
-| [`instrumentation-client.ts`](../instrumentation-client.ts) | Client hook | Turbopack & Webpack compatible client initialization hook. Captures router transition events and browser crashes. |
-| [`sentry.client.config.ts`](../sentry.client.config.ts) | Browser config | Configures client tracing and Session Replay with 100% capture on errors. |
-| [`sentry.server.config.ts`](../sentry.server.config.ts) | Server config | Captures unhandled server exceptions, route crashes, and database/API performance traces. |
-| [`sentry.edge.config.ts`](../sentry.edge.config.ts) | Edge config | Monitors edge middleware and edge API routes. |
-| [`next.config.ts`](../next.config.ts) | Build integration | Wraps Next config with `withSentryConfig`, uploads sourcemaps on release, and configures CSP `connect-src` whitelist for Sentry ingestion. |
-| [`app/global-error.tsx`](../app/global-error.tsx) | App error boundary | Fallback UI that catches unhandled React root render errors and sends digests to Sentry. |
+| [`instrumentation.ts`](../instrumentation.ts) | Server/Edge hook | Dynamically imports `sentry.server.config` (`nodejs`) and `sentry.edge.config` (`edge`). Exports `onRequestError = Sentry.captureRequestError`. |
+| [`instrumentation-client.ts`](../instrumentation-client.ts) | Client hook | Imports `./sentry.client.config` and exports `onRouterTransitionStart = Sentry.captureRouterTransitionStart`. |
+| [`sentry.client.config.ts`](../sentry.client.config.ts) | Browser config | Initializes client Sentry with `tracesSampleRate` (`0.2` prod, `1.0` dev) guarded by `!Sentry.getClient()`. |
+| [`sentry.server.config.ts`](../sentry.server.config.ts) | Server config | Initializes server Sentry with `tracesSampleRate` (`0.2` prod, `1.0` dev). |
+| [`sentry.edge.config.ts`](../sentry.edge.config.ts) | Edge config | Initializes edge Sentry with `tracesSampleRate` (`0.05` prod, `1.0` dev). |
+| [`next.config.ts`](../next.config.ts) | Build integration | Conditionally wraps config with `withSentryConfig` when `NEXT_PUBLIC_SENTRY_DSN` or `SENTRY_AUTH_TOKEN` is set, and configures CSP `connect-src` for Sentry ingestion. |
+| [`app/global-error.tsx`](../app/global-error.tsx) | App error boundary | Fallback UI that catches unhandled React root render errors. |
 
 ---
 
 ## 3. Environment Variables
 
-Configure the following environment variables across local development and production platforms (e.g., Vercel, GitHub Actions):
+Configure these variables in `.env.local` on the EC2 host (and in CI/CD if building remotely):
 
 | Variable | Environment | Required | Description |
 |---|---|---|---|
-| `NEXT_PUBLIC_SENTRY_DSN` | All | Yes | Public DSN used by both browser client and server runtimes. |
-| `SENTRY_AUTH_TOKEN` | CI/CD, Build | Yes | Secret auth token used by Sentry Build Plugin to upload source maps during `next build`. |
-| `SENTRY_ORG` | CI/CD, Build | Yes | Sentry organization slug (`ibf-i2`). |
-| `SENTRY_PROJECT` | CI/CD, Build | Yes | Sentry project slug (`javascript-nextjs`). |
+| `NEXT_PUBLIC_SENTRY_DSN` | All | Recommended | Public DSN used by browser, server, and edge runtimes. |
+| `SENTRY_AUTH_TOKEN` | Build | Optional | Enables source map uploads during `npm run build`. |
+| `SENTRY_ORG` | Build | Optional | Sentry organization slug. |
+| `SENTRY_PROJECT` | Build | Optional | Sentry project slug. |
 
-> **Note on `.env.sentry-build-plugin`:**
-> This file is generated locally for development build tests and is tracked in `.gitignore`. **Do not commit auth tokens to source control.**
+> **Security Note:** `.env.sentry-build-plugin` is listed in `.gitignore`. Never commit `SENTRY_AUTH_TOKEN` to git. Also note that `sentry.*.config.ts` currently contains a fallback DSN string; in production, override via `NEXT_PUBLIC_SENTRY_DSN` / `SENTRY_DSN` or remove the hardcoded fallback if you wish to disable Sentry by unsetting env vars.
 
 ---
 
 ## 4. Production Sampling Strategy
 
-To balance observability depth with performance and quota management, sampling rates are configured dynamically:
+Configured in `sentry.client.config.ts`, `sentry.server.config.ts`, and `sentry.edge.config.ts`:
 
 ```typescript
-// Production vs Development sampling rates
-const tracesSampleRate = process.env.NODE_ENV === "production" ? 0.2 : 1.0;
-const edgeSampleRate = process.env.NODE_ENV === "production" ? 0.05 : 1.0;
+// Client & Server
+tracesSampleRate: process.env.NODE_ENV === "production" ? 0.2 : 1.0
 
-// Session Replay
-const replaysSessionSampleRate = 0.1; // 10% of normal user sessions recorded
-const replaysOnErrorSampleRate = 1.0;  // 100% of sessions with unhandled errors recorded
+// Edge Middleware
+tracesSampleRate: process.env.NODE_ENV === "production" ? 0.05 : 1.0
 ```
 
-- **Server & Client Tracing:** 20% sampled in production to prevent performance degradation while maintaining statistical significance.
-- **Edge Tracing:** 5% sampled in edge middleware to prevent latency overhead on fast-path redirects.
-- **Session Replay on Error:** 100% replay capture on error gives exact visual reproduction of what led to client-side crashes.
+- **Server & Client Tracing:** 20% sampled in production to balance observability with overhead.
+- **Edge Tracing:** 5% sampled in edge middleware to minimize fast-path redirect latency.
 
 ---
 
 ## 5. Security & Content Security Policy (CSP)
 
-In [`next.config.ts`](../next.config.ts), CSP headers include the Sentry US ingest endpoints to ensure browser events are not blocked by ad-blockers or restrictive policies:
+In [`next.config.ts`](../next.config.ts), CSP `connect-src` includes Sentry ingestion domains:
 
 ```
-connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.ingest.sentry.io https://*.ingest.us.sentry.io https://*.sentry.io
+connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.ingest.sentry.io https://*.ingest.us.sentry.io https://*.sentry.io https://cloudflareinsights.com
 ```
 
-- **Source Map Security:** `sourcemaps: { disable: !process.env.SENTRY_AUTH_TOKEN }` ensures that source maps are only generated and uploaded when authenticated, preventing exposure of unbundled source code to the public web.
+- **Source Map Security:** `sourcemaps: { disable: !process.env.SENTRY_AUTH_TOKEN }` ensures source maps are only uploaded when authenticated.
 
 ---
 
-## 6. How to Verify
+## 6. Verification
 
-1. **Type Check:**
-   ```bash
-   npm run typecheck
-   ```
-2. **Production Build:**
-   ```bash
-   npm run build
-   ```
-3. **Trigger Test Exception:**
-   In development or a test route:
-   ```typescript
-   import * as Sentry from "@sentry/nextjs";
-   Sentry.captureMessage("Test Sentry verification message", "info");
-   ```
-4. Verify event in Sentry Dashboard:
-   - Navigate to **Sentry → Issues → ibf-i2 / javascript-nextjs**.
+1. `npm run typecheck`
+2. `npm run build`
+3. Trigger a controlled test event (`Sentry.captureMessage("Test Sentry verification", "info")`) and confirm receipt in your Sentry project Issues view.

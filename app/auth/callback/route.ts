@@ -1,15 +1,45 @@
 import { NextResponse } from "next/server";
 import { createServerClient } from "@supabase/ssr";
+import type { EmailOtpType } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
-import { getSharedCookieOptions, sanitizeNext, IS_PROD, APP_ORIGIN } from "@/lib/auth/domain";
+import {
+  getSharedCookieOptions,
+  extractExplicitNext,
+  getDefaultHomeForRole,
+  DEFAULT_APP_HOME,
+  IS_PROD,
+  APP_ORIGIN,
+  MARKETING_ORIGIN,
+} from "@/lib/auth/domain";
+
+function getRequestOrigin(request: Request, url: URL): string {
+  const rawHost =
+    request.headers.get("x-forwarded-host")?.split(",")[0]?.trim() ||
+    request.headers.get("host") ||
+    url.host;
+  const host = rawHost.toLowerCase().split(":")[0];
+  if (
+    IS_PROD &&
+    (host === "innovators-global.com" ||
+      host === "www.innovators-global.com" ||
+      host === "app.innovators-global.com")
+  ) {
+    return MARKETING_ORIGIN;
+  }
+  const proto =
+    request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim() ||
+    url.protocol.replace(":", "");
+  return `${proto}://${rawHost}`;
+}
 
 /**
- * ROOT (Supabase-only): PKCE/OAuth code exchange.
- * Supabase redirects here with ?code=… after email verification, password reset, Google, or LinkedIn.
+ * ROOT (Supabase-only): PKCE/OAuth code exchange & OTP token verification.
+ * Supabase redirects here with ?code=… (or ?token_hash=…&type=…) after email verification, password reset, Google, or LinkedIn.
  * Hardened with provider error handling, cookie propagation, and smart onboarding routing.
  */
 export async function GET(request: Request) {
   const url = new URL(request.url);
+  const requestOrigin = getRequestOrigin(request, url);
 
   // 1. Handle OAuth provider errors (e.g. user cancelled login)
   const oauthError = url.searchParams.get("error");
@@ -17,84 +47,104 @@ export async function GET(request: Request) {
   if (oauthError) {
     const message = oauthErrorDesc || oauthError || "Authentication cancelled";
     return NextResponse.redirect(
-      new URL(`/auth/signin?error=${encodeURIComponent(message)}`, url.origin),
+      new URL(`/auth/signin?error=${encodeURIComponent(message)}`, requestOrigin),
     );
   }
 
   const code = url.searchParams.get("code");
-  let next = sanitizeNext(url.searchParams.get("next"));
+  const tokenHash = url.searchParams.get("token_hash");
+  const otpType = url.searchParams.get("type") as EmailOtpType | null;
+  const store = await cookies();
+  const rawNext = url.searchParams.get("next") ?? store.get("ibf_auth_next")?.value;
+  const explicitNext = extractExplicitNext(rawNext);
+  let next = explicitNext ?? DEFAULT_APP_HOME;
 
-  if (code) {
-    const store = await cookies();
-    const sharedCookieOpts = getSharedCookieOptions();
-    const response = NextResponse.redirect(new URL(next, url.origin));
+  const sharedCookieOpts = getSharedCookieOptions();
+  const response = NextResponse.redirect(new URL(next, requestOrigin));
+  if (store.has("ibf_auth_next")) {
+    response.cookies.set("ibf_auth_next", "", { ...sharedCookieOpts, maxAge: 0 });
+  }
 
-    const supabase = createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-      {
-        cookieOptions: sharedCookieOpts,
-        cookies: {
-          getAll: () => store.getAll(),
-          setAll(values) {
+  const supabase = createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      cookieOptions: sharedCookieOpts,
+      cookies: {
+        getAll: () => store.getAll(),
+        setAll(values) {
+          values.forEach(({ name, value, options }) => {
+            const merged = { ...options, ...sharedCookieOpts };
+            response.cookies.set(name, value, merged);
             try {
-              values.forEach(({ name, value, options }) => {
-                const merged = { ...sharedCookieOpts, ...options };
-                store.set(name, value, merged);
-                response.cookies.set(name, value, merged);
-              });
+              store.set(name, value, merged);
             } catch {
               // Server component read-only fallback
             }
-          },
+          });
         },
       },
-    );
+    },
+  );
 
+  if (code) {
     const { error: exchangeError } = await supabase.auth.exchangeCodeForSession(code);
     if (exchangeError) {
       return NextResponse.redirect(
         new URL(
           `/auth/signin?error=${encodeURIComponent(exchangeError.message || "Failed to authenticate")}`,
-          url.origin,
+          requestOrigin,
         ),
       );
     }
-
-    // 2. Smart Routing: inspect onboarding state for newly authenticated sessions
-    try {
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
-
-      if (user) {
-        // If user is performing password recovery, direct them to reset-password
-        if (next === "/auth/reset-password") {
-          response.headers.set("Location", new URL("/auth/reset-password", url.origin).toString());
-          return response;
-        }
-
-        const { data: profile } = await supabase
-          .from("profiles")
-          .select("role, onboarding_completed")
-          .eq("id", user.id)
-          .maybeSingle();
-
-        // If newly created user landed on /dashboard without completing onboarding,
-        // route them to role selection or onboarding wizard.
-        if (profile && !profile.onboarding_completed) {
-          if (next.includes("/dashboard")) {
-            next = IS_PROD ? `${APP_ORIGIN}/auth/choose-role` : "/auth/choose-role";
-          }
-        }
-      }
-    } catch {
-      // Best-effort smart routing; fallback to sanitized next
+  } else if (tokenHash && otpType) {
+    const { error: verifyError } = await supabase.auth.verifyOtp({
+      token_hash: tokenHash,
+      type: otpType,
+    });
+    if (verifyError) {
+      return NextResponse.redirect(
+        new URL(
+          `/auth/signin?error=${encodeURIComponent(verifyError.message || "Failed to verify link")}`,
+          requestOrigin,
+        ),
+      );
     }
-
-    response.headers.set("Location", new URL(next, url.origin).toString());
-    return response;
   }
 
-  return NextResponse.redirect(new URL(next, url.origin));
+  // 2. Smart Routing: inspect onboarding state for authenticated sessions
+  try {
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (user) {
+      // If user is performing password recovery, direct them to reset-password
+      if (next.includes("/auth/reset-password")) {
+        response.headers.set("Location", new URL(next, requestOrigin).toString());
+        return response;
+      }
+
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("role, onboarding_completed")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      // If newly created user has not completed onboarding, route them to role selection.
+      // Otherwise route Founder -> /founder and Student -> /dashboard when no explicit ?next= was requested.
+      if (!profile || !profile.onboarding_completed) {
+        if (!explicitNext || next.includes("/dashboard") || next.includes("/founder")) {
+          next = IS_PROD ? `${APP_ORIGIN}/auth/choose-role` : "/auth/choose-role";
+        }
+      } else if (!explicitNext) {
+        next = getDefaultHomeForRole(profile.role);
+      }
+    }
+  } catch {
+    // Best-effort smart routing; fallback to sanitized next
+  }
+
+  response.headers.set("Location", new URL(next, requestOrigin).toString());
+  return response;
 }

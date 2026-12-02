@@ -57,3 +57,5 @@ supabase/migrations/000_combined_post_core.sql
 
 # Sentry Config File
 .env.sentry-build-plugin
+.vercel
+.env*

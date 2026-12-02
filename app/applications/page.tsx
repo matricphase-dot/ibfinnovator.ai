@@ -133,7 +133,7 @@ export default function Applications() {
                 : "Explore matched projects and submit a thoughtful application."}
             </p>
             <Link
-              href={founder ? "/projects" : "/matches"}
+              href="/projects"
               className="btn btn-primary mt-5"
             >
               {founder ? "View projects" : "Find opportunities"}

@@ -34,7 +34,7 @@ export async function GET(
     "VERSION:2.0",
     "PRODID:-//IBF//Meetings//EN",
     "BEGIN:VEVENT",
-    `UID:${m.id}@ibfinnovator.ai`,
+    `UID:${m.id}@innovators-global.com`,
     `DTSTAMP:${stamp(new Date().toISOString())}`,
     `DTSTART:${stamp(m.starts_at)}`,
     `DTEND:${stamp(m.ends_at)}`,

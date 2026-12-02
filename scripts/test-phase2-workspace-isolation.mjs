@@ -57,6 +57,11 @@ function createMockSupabase(scenario) {
         }
         return { data: record, error: null };
       },
+      update: () => ({
+        eq: () => ({
+          is: async () => ({ data: null, error: null }),
+        }),
+      }),
     }),
   };
 }

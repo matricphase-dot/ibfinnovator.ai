@@ -1,6 +1,8 @@
 # IBF PRD Gap Analysis
 
-Assessment basis: Founders & Students Collaboration Platform PRD v1.0 (23 May 2026) compared with local commit `a931f6d`.
+Assessment basis: Founders & Students Collaboration Platform PRD v1.0 (23 May 2026) compared with historical local commit `a931f6d`.
+
+> **Post-Cleanup Architecture Note:** Following Phase 0 (`docs/build-plan/phase-0-cleanup.md`), the codebase pivoted from the legacy multi-market/university/marketplace scope toward the **IBF Startup OS** (Plane-style Workspaces/Projects/Issues/Cycles/Modules/Pages, Mattermost-style Real-Time Team Chat, Public `/@username` Portfolios, and AWS EC2 + Cloudflare hosting). See [`docs/build-plan/master-plan.md`](./build-plan/master-plan.md) and [`docs/ibf-plane-engine/README.md`](./ibf-plane-engine/README.md) for current completion status.
 
 ## Summary
 

@@ -2,7 +2,7 @@
 
 > **Platform Target**: `app.innovators-global.com`  
 > **Source Baseline**: `makeplane/plane` (`apps/web/core/components/pages`, `apps/web/core/components/command-palette`)  
-> **Status**: Ready for Production Execution  
+> **Status**: ✅ **Implemented in Codebase** (Pending live E2E QA)  
 
 ---
 
@@ -121,23 +121,25 @@ Activated globally from anywhere in the application via **`Cmd + K`** (macOS) or
 
 ---
 
-## 4. API Endpoints Specification
+## 4. API Endpoints Specification (Implemented)
 
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
 | `GET` | `/api/projects/[id]/pages` | List all documentation pages for a project |
 | `POST` | `/api/projects/[id]/pages` | Create new documentation page |
-| `GET` | `/api/pages/[pageId]` | Fetch document markdown content and metadata |
-| `PATCH` | `/api/pages/[pageId]` | Auto-save document title, markdown, and favorite status |
-| `DELETE`| `/api/pages/[pageId]` | Delete document |
-| `GET` | `/api/workspace/search?q={query}` | Global fuzzy search endpoint for `Cmd+K` palette |
+| `GET` / `PATCH` / `DELETE` | `/api/projects/[id]/pages/[pageId]` & `/api/pages/[pageId]` | Fetch, auto-save, or delete document |
+| `POST` | `/api/projects/[id]/pages/[pageId]/duplicate` & `/api/pages/[pageId]/duplicate` | Duplicate document |
+| `GET` | `/api/workspace/search?q={query}` | Global search endpoint for `Cmd+K` palette |
 
 ---
 
 ## 5. Verification Checklist
 
-- [ ] Pressing `Cmd+K` (or `Ctrl+K`) anywhere in the workspace opens the command palette in under 50ms.
-- [ ] Typing an issue ID (e.g. `INN-1`) or keyword searches across all projects and displays results.
-- [ ] Creating a page creates a new row in `public.pages` and opens the editor.
-- [ ] Document auto-saves edits to Supabase without manual save buttons.
+### Implemented in Codebase
+- [x] `components/ibf/pages/*` (`pages-view.tsx`, `page-row.tsx`, `page-editor.tsx`, `page-toolbar.tsx`, `page-issue-embed.tsx`) and `components/ibf/layout/ibf-command-palette.tsx` + `components/ibf/command-palette.tsx`.
+- [x] Page editor buffer rubberbanding and unclosed markdown block tail-flushing fixed in commit `4f28e0c`.
+
+### Live Browser QA
+- [ ] Pressing `Cmd+K` / `Ctrl+K` opens the command palette and searches across projects/issues/pages.
+- [ ] Creating a page persists to `public.pages` and auto-saves edits without overwriting active typing.
 - [ ] Embedded issue references render as interactive cards inside the document.

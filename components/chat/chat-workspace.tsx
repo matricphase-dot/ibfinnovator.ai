@@ -22,7 +22,8 @@ import { ChannelSidebar, type Channel, type DirectMessagePeer } from "@/componen
 import { MessageItem, type MessageData } from "@/components/chat/post/message-item";
 import { ChatInput } from "@/components/chat/chat-input";
 import { ThreadDrawer } from "@/components/chat/thread-drawer";
-import { useSupabaseBrowser } from "@/lib/supabase/browser";
+import { getSupabaseBrowser } from "@/lib/supabase/browser";
+import toast from "react-hot-toast";
 
 interface ChatWorkspaceProps {
   initialChannelId?: string;
@@ -66,7 +67,7 @@ export function ChatWorkspace({
   projectName,
 }: ChatWorkspaceProps) {
   const router = useRouter();
-  const supabase = useSupabaseBrowser();
+  const channelMembersRef = useRef<any[]>([]);
 
   // State
   const [workspaceName, setWorkspaceName] = useState("IBF Community");
@@ -140,7 +141,9 @@ export function ChatWorkspace({
       if (chRes.ok) {
         const chData = await chRes.json();
         setActiveChannel(chData.channel);
-        setChannelMembers(chData.members || []);
+        const members = chData.members || [];
+        setChannelMembers(members);
+        channelMembersRef.current = members;
       }
 
       if (msgRes.ok) {
@@ -155,11 +158,19 @@ export function ChatWorkspace({
   useEffect(() => {
     if (!activeChannelId) return;
     void loadMessages(activeChannelId);
+    void fetch(`/api/chat/channels/${activeChannelId}/read`, { method: "POST" }).catch(() => {});
   }, [activeChannelId]);
 
   // 4. Realtime Supabase Subscription for Channel Messages & Reactions
   useEffect(() => {
     if (!activeChannelId) return;
+
+    let supabase: ReturnType<typeof getSupabaseBrowser> | null = null;
+    try {
+      supabase = getSupabaseBrowser();
+    } catch {
+      return;
+    }
 
     if (realtimeChannelRef.current) {
       void supabase.removeChannel(realtimeChannelRef.current);
@@ -193,17 +204,56 @@ export function ChatWorkspace({
             return;
           }
 
-          // Otherwise, it's a root message in this channel feed
-          // If we already have it optimistically, don't duplicate
+          // Hydrate sender profile from channel members or user API if missing
+          let hydratedSender = newMsg.sender;
+          if (!hydratedSender && newMsg.sender_id) {
+            const memberMatch = channelMembersRef.current.find(
+              (m: any) => m.id === newMsg.sender_id || m.user_id === newMsg.sender_id,
+            );
+            if (memberMatch) {
+              hydratedSender = {
+                id: newMsg.sender_id,
+                name: memberMatch.name || memberMatch.full_name || "Member",
+                username: memberMatch.username,
+                avatar_url: memberMatch.avatar_url,
+              };
+            } else {
+              try {
+                const uRes = await fetch(`/api/users/${newMsg.sender_id}`);
+                if (uRes.ok) {
+                  const u = await uRes.json();
+                  hydratedSender = {
+                    id: u.id,
+                    name: u.name || u.full_name || "Member",
+                    username: u.username,
+                    avatar_url: u.avatar_url,
+                  };
+                }
+              } catch {}
+            }
+          }
+
+          const enrichedMsg: MessageData = {
+            ...(newMsg as MessageData),
+            sender: hydratedSender || { id: newMsg.sender_id, name: "Member" },
+            status: "sent",
+          };
+
+          // Deduplicate against existing or in-flight optimistic messages
           setMessages((prev) => {
-            if (prev.some((m) => m.id === newMsg.id)) return prev;
-
-            // Fetch sender profile if not populated
-            fetch(`/api/profile`)
-              .then((r) => r.json())
-              .catch(() => null);
-
-            return [...prev, newMsg as MessageData];
+            if (prev.some((m) => m.id === enrichedMsg.id)) return prev;
+            const tempIdx = prev.findIndex(
+              (m) =>
+                m.status === "sending" &&
+                m.content === enrichedMsg.content &&
+                (m.sender_id === enrichedMsg.sender_id || m.sender_id === "me"),
+            );
+            if (tempIdx !== -1) {
+              const copy = [...prev];
+              copy[tempIdx] = enrichedMsg;
+              return copy;
+            }
+            return [...prev, enrichedMsg];
           });
         },
       )
@@ -255,11 +305,11 @@ export function ChatWorkspace({
     realtimeChannelRef.current = realtime;
 
     return () => {
-      if (realtimeChannelRef.current) {
+      if (supabase && realtimeChannelRef.current) {
         void supabase.removeChannel(realtimeChannelRef.current);
       }
     };
-  }, [activeChannelId, me?.id, supabase]);
+  }, [activeChannelId, me?.id]);
 
   // Auto-scroll to bottom of feed
   useEffect(() => {
@@ -411,6 +461,55 @@ export function ChatWorkspace({
     return created;
   };
 
+  const handleCreateIssueFromMessage = async (msg: MessageData) => {
+    try {
+      let targetProjectId = projectId;
+      let targetIdentifier = "IBF";
+
+      if (!targetProjectId) {
+        const wsRes = await fetch("/api/workspace");
+        if (wsRes.ok) {
+          const wsData = await wsRes.json();
+          const firstProj = wsData.projects?.[0];
+          if (firstProj?.id) {
+            targetProjectId = firstProj.id;
+            targetIdentifier = firstProj.identifier || "IBF";
+          }
+        }
+      }
+
+      if (!targetProjectId) {
+        toast.error("Create a project first before converting messages to issues.");
+        return;
+      }
+
+      const rawTitle = msg.content.replace(/\s+/g, " ").trim();
+      const title = rawTitle.slice(0, 120) || "Follow-up from chat";
+      const description = `${msg.content}\n\n_Created from #${activeChannel?.name || "chat"} by ${msg.sender?.name || "member"}_`;
+
+      const res = await fetch(`/api/projects/${targetProjectId}/issues`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title,
+          description,
+          priority: "medium",
+          state: "todo",
+        }),
+      });
+
+      if (!res.ok) {
+        toast.error("Could not create issue from message.");
+        return;
+      }
+
+      const created = await res.json();
+      toast.success(`Created ${targetIdentifier}-${created.sequence_id || ""} from message`);
+    } catch {
+      toast.error("Failed to convert message to issue.");
+    }
+  };
+
   const dateGroups = groupMessagesByDate(messages);
 
   return (
@@ -558,6 +657,7 @@ export function ChatWorkspace({
                     onToggleReaction={handleToggleReaction}
                     onEditMessage={handleEditMessage}
                     onDeleteMessage={handleDeleteMessage}
+                    onCreateIssueFromMessage={handleCreateIssueFromMessage}
                   />
                 ))}
               </div>

@@ -5,7 +5,9 @@ import {
   COOKIE_DOMAIN,
   MARKETING_ORIGIN,
   APP_ORIGIN,
-  sanitizeNext,
+  DEFAULT_APP_HOME,
+  getDefaultHomeForRole,
+  extractExplicitNext,
   getSharedCookieOptions,
 } from "@/lib/auth/domain";
 
@@ -64,6 +66,7 @@ function rejectCrossSiteMutation(req: NextRequest): NextResponse | null {
 
 const PROTECTED_PREFIXES = [
   "/dashboard",
+  "/founder",
   "/profile",
   "/settings",
   "/chat",
@@ -75,6 +78,7 @@ const PROTECTED_PREFIXES = [
   "/bookmarks",
   "/auth/complete-onboarding",
   "/auth/choose-role",
+  "/problem-statements",
   "/your-issues",
 ];
 
@@ -170,15 +174,32 @@ export default async function middleware(req: NextRequest) {
     host === "innovators-global.com" ||
     host === "www.innovators-global.com";
 
+  // Forward OAuth/email verification codes that fall back to Site URL "/" into /auth/callback
+  if (
+    pathname === "/" &&
+    (req.nextUrl.searchParams.has("code") ||
+      req.nextUrl.searchParams.has("token_hash") ||
+      req.nextUrl.searchParams.has("error"))
+  ) {
+    const callbackOrigin =
+      isAppDomain || isMarketingDomain
+        ? MARKETING_ORIGIN
+        : IS_PROD && host
+          ? `https://${host}`
+          : req.nextUrl.origin;
+    return NextResponse.redirect(new URL(`/auth/callback${search}`, callbackOrigin));
+  }
+
   // Initialize Supabase client to check session
   let response = NextResponse.next({ request: req });
   let userId: string | null = null;
+  let supabase: ReturnType<typeof createServerClient> | null = null;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   const sharedCookieOpts = getSharedCookieOptions();
 
   if (url && key) {
-    const supabase = createServerClient(url, key, {
+    supabase = createServerClient(url, key, {
       cookies: {
         getAll: () => req.cookies.getAll(),
         setAll(items) {
@@ -219,6 +240,23 @@ export default async function middleware(req: NextRequest) {
     return redirectResponse;
   }
 
+  async function getRoleDestination(): Promise<string> {
+    if (!supabase || !userId) return DEFAULT_APP_HOME;
+    try {
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("role, onboarding_completed")
+        .eq("id", userId)
+        .maybeSingle();
+      if (profile && !profile.onboarding_completed) {
+        return IS_PROD ? `${APP_ORIGIN}/auth/choose-role` : "/auth/choose-role";
+      }
+      return getDefaultHomeForRole(profile?.role);
+    } catch {
+      return DEFAULT_APP_HOME;
+    }
+  }
+
   // ---------------------------------------------------------------------------
   // SCENARIO A: Request is on APP subdomain (app.innovators-global.com)
   // ---------------------------------------------------------------------------
@@ -243,14 +281,9 @@ export default async function middleware(req: NextRequest) {
     }
 
     // Authenticated on app domain:
-    // If hitting root "/" on app -> go to /dashboard
-    if (pathname === "/") {
-      return createRedirect(new URL("/dashboard", req.url));
-    }
-
-    // If hitting auth pages on app -> go to /dashboard
-    if (pathname === "/auth/signin" || pathname === "/auth/signup") {
-      return createRedirect(new URL("/dashboard", req.url));
+    // If hitting root "/" or auth pages on app -> route by role (/founder vs /dashboard)
+    if (pathname === "/" || pathname === "/auth/signin" || pathname === "/auth/signup") {
+      return createRedirect(await getRoleDestination());
     }
 
     // Allow authenticated access to app routes and touch presence
@@ -264,9 +297,10 @@ export default async function middleware(req: NextRequest) {
     // 1. Auth pages (/auth/signin, /auth/signup)
     if (pathname === "/auth/signin" || pathname === "/auth/signup") {
       if (userId) {
-        // Already logged in! Redirect to target or /dashboard on app subdomain
-        const nextParam = req.nextUrl.searchParams.get("next");
-        const destination = sanitizeNext(nextParam);
+        // Already logged in! Redirect to target or role home (/founder vs /dashboard)
+        const destination =
+          extractExplicitNext(req.nextUrl.searchParams.get("next")) ||
+          (await getRoleDestination());
         return createRedirect(destination);
       }
       return response;
@@ -283,9 +317,10 @@ export default async function middleware(req: NextRequest) {
         // Authenticated -> move to app subdomain
         return createRedirect(`${APP_ORIGIN}${pathname}${search}`);
       } else {
-        // Unauthenticated -> redirect to signin on marketing domain with next param
+        // Unauthenticated -> redirect to signin on current marketing host with next param
         const intendedDestination = `${APP_ORIGIN}${pathname}${search}`;
-        const signinUrl = new URL(`${MARKETING_ORIGIN}/auth/signin`);
+        const marketingBase = IS_PROD ? `https://${host}` : MARKETING_ORIGIN;
+        const signinUrl = new URL(`${marketingBase}/auth/signin`);
         signinUrl.searchParams.set("next", intendedDestination);
         return createRedirect(signinUrl);
       }
@@ -309,8 +344,10 @@ export default async function middleware(req: NextRequest) {
   }
 
   if (userId && (pathname === "/auth/signin" || pathname === "/auth/signup")) {
-    const nextParam = req.nextUrl.searchParams.get("next");
-    return createRedirect(sanitizeNext(nextParam));
+    const destination =
+      extractExplicitNext(req.nextUrl.searchParams.get("next")) ||
+      (await getRoleDestination());
+    return createRedirect(destination);
   }
 
   return response;

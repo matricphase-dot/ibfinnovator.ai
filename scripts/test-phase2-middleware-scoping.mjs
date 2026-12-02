@@ -47,6 +47,7 @@ console.log("[2/6] Verifying path protection isolation matrix...");
 
 const PROTECTED_PREFIXES = [
   "/dashboard",
+  "/founder",
   "/profile",
   "/settings",
   "/chat",
@@ -58,6 +59,7 @@ const PROTECTED_PREFIXES = [
   "/bookmarks",
   "/auth/complete-onboarding",
   "/auth/choose-role",
+  "/problem-statements",
   "/your-issues",
 ];
 
@@ -100,6 +102,7 @@ assert.strictEqual(isProtectedPath("/privacy"), false, "Privacy page must be pub
 
 // Protected paths MUST return true
 assert.strictEqual(isProtectedPath("/dashboard"), true, "Dashboard must be protected");
+assert.strictEqual(isProtectedPath("/founder"), true, "Founder hub must be protected");
 assert.strictEqual(isProtectedPath("/projects/new"), true, "Project creation must be protected");
 assert.strictEqual(isProtectedPath("/projects/proj-123-uuid/board"), true, "Project Kanban board must be protected");
 assert.strictEqual(isProtectedPath("/projects/proj-123-uuid/cycles"), true, "Project Cycles must be protected");

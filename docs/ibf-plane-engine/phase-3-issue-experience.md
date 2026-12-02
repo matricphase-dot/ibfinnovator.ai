@@ -2,7 +2,7 @@
 
 > **Platform Target**: `app.innovators-global.com`  
 > **Source Baseline**: `makeplane/plane` (`packages/ui/src/board`, `packages/ui/src/list`, `apps/web/core/components/issues`)  
-> **Status**: Ready for Production Execution  
+> **Status**: ✅ **Implemented in Codebase** (Routes use `/api/issues/[issueId]/*` & `/api/projects/[id]/issues`; pending live E2E QA)  
 
 ---
 
@@ -131,26 +131,30 @@ Opens as a 720px sliding drawer from the right side of the screen upon clicking 
 
 ---
 
-## 4. API Endpoints Specification
+## 4. API Endpoints Specification (Implemented)
 
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
-| `GET` | `/api/projects/[id]/issues` | Fetch project issues with filter by state, priority, cycle |
-| `POST` | `/api/projects/[id]/issues` | Create new issue with auto-incremented sequence identifier |
-| `GET` | `/api/issues/[id]` | Fetch complete issue detail including subtasks |
-| `PATCH` | `/api/issues/[id]` | Update issue fields; triggers audit activity log |
-| `DELETE`| `/api/issues/[id]` | Delete issue and cascade sub-issues |
-| `GET` | `/api/issues/[id]/comments` | Fetch discussion comments thread |
-| `POST` | `/api/issues/[id]/comments` | Post new comment to discussion |
-| `GET` | `/api/issues/[id]/activities` | Fetch chronological audit history |
+| `GET` | `/api/projects/[id]/issues` | Fetch project issues with filters |
+| `POST` | `/api/projects/[id]/issues` | Create new issue with atomic `sequence_id` |
+| `GET` | `/api/issues` | Cross-project issue query (`/your-issues`) |
+| `GET` | `/api/issues/[issueId]` | Fetch complete issue detail including subtasks |
+| `PATCH` | `/api/issues/[issueId]` | Update issue fields; triggers audit activity log |
+| `DELETE`| `/api/issues/[issueId]` | Delete issue and cascade sub-issues |
+| `GET` | `/api/issues/[issueId]/comments` | Fetch discussion comments thread |
+| `POST` | `/api/issues/[issueId]/comments` | Post new comment to discussion |
+| `GET` | `/api/issues/[issueId]/activities` | Fetch chronological audit history |
 
 ---
 
 ## 5. Verification Checklist
 
-- [ ] Dragging an issue card between Kanban columns immediately updates local state and saves to Supabase.
+### Implemented in Codebase
+- [x] `components/ibf/board/` (`kanban-board.tsx`, `kanban-column.tsx`, `issue-card.tsx`), `components/ibf/list/` (`list-view.tsx`, `list-group.tsx`, `list-row.tsx`), and `components/ibf/issues/` (`issue-drawer.tsx`, `issue-modal.tsx`, `issue-subtasks.tsx`, `issue-activities.tsx`, `issue-comments.tsx`).
+- [x] All `/api/projects/[id]/issues` and `/api/issues/[issueId]/*` routes committed.
+
+### Live Browser QA
+- [ ] Dragging an issue card between Kanban columns immediately updates local state and persists to Supabase.
 - [ ] Switching to List View displays issues in high-density table grouped by state.
-- [ ] Clicking any issue opens the 720px Side-Peek drawer smoothly.
-- [ ] Updating description in the drawer persists changes to PostgreSQL.
-- [ ] Adding a subtask renders in the checklist and recalculates completion ratio.
+- [ ] Clicking any issue opens the Side-Peek drawer and persists description, subtask, and comment mutations.
 - [ ] Pressing `C` opens the quick issue creator modal with auto-focused title.

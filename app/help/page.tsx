@@ -282,7 +282,7 @@ export default function Help() {
               Get help with account, safety or partnership questions.
             </p>
             <a
-              href="mailto:support@ibfinnovator.ai?subject=IBF%20Support%20Request"
+              href="mailto:support@innovators-global.com?subject=IBF%20Support%20Request"
               className="audience-link"
             >
               Contact support <ArrowRight size={14} />
@@ -295,7 +295,7 @@ export default function Help() {
               Report suspicious profiles, projects or messages.
             </p>
             <a
-              href="mailto:safety@ibfinnovator.ai?subject=IBF%20Safety%20Report"
+              href="mailto:safety@innovators-global.com?subject=IBF%20Safety%20Report"
               className="audience-link"
             >
               Report a concern <ArrowRight size={14} />
@@ -327,7 +327,7 @@ export default function Help() {
               <p className="text-slate-400 leading-7 mt-4">{selected.desc}</p>
               <div className="mt-8 space-y-4">
                 {selected.steps.map((s, i) => (
-                  <div className="flex gap-3 p-4 rounded-xl border border-white/[.07] bg-white/[.02]">
+                  <div key={i} className="flex gap-3 p-4 rounded-xl border border-white/[.07] bg-white/[.02]">
                     <span className="h-7 w-7 shrink-0 rounded-full bg-cyan-300 text-slate-950 grid place-items-center text-xs font-black">
                       {i + 1}
                     </span>
@@ -343,7 +343,7 @@ export default function Help() {
                   the problem.
                 </p>
                 <a
-                  href="mailto:support@ibfinnovator.ai"
+                  href="mailto:support@innovators-global.com"
                   className="btn btn-primary mt-4"
                 >
                   Email support

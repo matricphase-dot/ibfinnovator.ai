@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { supabasePublic } from "@/lib/supabase/public";
+import { isSafeHttpsUrl } from "@/lib/security/url";
 import Link from "next/link";
-import { ExternalLink, Sparkles, Building2, GraduationCap, MapPin } from "lucide-react";
+import { ExternalLink, Sparkles, Building2, GraduationCap } from "lucide-react";
+
+export const revalidate = 3600;
 
 interface PortfolioProps {
   params: Promise<{ username: string }>;
@@ -49,13 +52,16 @@ export default async function PortfolioPage({ params }: PortfolioProps) {
   const { username } = await params;
   const profile = await getPortfolioData(username);
 
-  if (!profile) {
+  if (!profile || profile.is_published === false) {
     notFound();
   }
 
   const displayName = profile.full_name || profile.name || profile.username;
   const isFounder = String(profile.role).toLowerCase() === "founder";
-  const links = Array.isArray(profile.links) ? profile.links : [];
+  const rawLinks = Array.isArray(profile.links) ? profile.links : [];
+  const links = rawLinks.filter(
+    (l: any) => l && typeof l.url === "string" && isSafeHttpsUrl(l.url),
+  );
 
   return (
     <div className="min-h-screen bg-[#070b14] text-slate-100 flex flex-col justify-between selection:bg-cyan-300 selection:text-slate-950">

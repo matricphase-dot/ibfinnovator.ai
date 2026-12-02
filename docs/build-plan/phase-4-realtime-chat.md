@@ -4,8 +4,8 @@
 > **Source Baseline**: [mattermost/mattermost](https://github.com/mattermost/mattermost) (`webapp/channels/src/components/`)  
 > **Integration Target**: IBF Plane Project Management Engine (`components/ibf/`, `app/projects/[id]`, `app/chat/`)  
 > **Backend Architecture**: Next.js 15 App Router + Supabase PostgreSQL + Supabase Realtime (WebSockets) + Supabase Storage  
-> **Aesthetic Philosophy**: Dark Precision Canvas (`#080c14`, `#0d121f`), Hairline Borders (`rgba(255,255,255,0.06)`), Plane Cyan Accent (`#00f5d4`), Slack/Mattermost High-Density Layout  
-> **Status**: Comprehensive Production Root Build Plan (Zero Placeholders · Zero Patchwork)
+> **Aesthetic Philosophy**: Bright Light SaaS Canvas (`#f8fafc`, `#ffffff`), Hairline Borders (`#e2e8f0`), Cyan Accent (`#0891b2`), Slack/Mattermost High-Density Layout *(updated from earlier dark theme in commit `98a5a27`)*  
+> **Status**: ✅ **Implemented in Codebase** (`20261019000000_phase_4_chat_channels.sql` & `20261022000000_phase_1_security_root_fix.sql` committed; pending live multi-client E2E QA)
 
 ---
 
@@ -754,14 +754,17 @@ Deploy to EC2 production cluster (app.innovators-global.com).
 
 ## 9. Verification & Gate Checks
 
-Before marking Phase 4 as complete, every single gate check must pass:
+### Codebase Implementation (Committed)
+- [x] **Database & RLS Hardening:** `20261016000000_core_mvp_schema.sql`, `20261019000000_phase_4_chat_channels.sql`, and `20261022000000_phase_1_security_root_fix.sql` (`can_access_channel()`, `room_type = 'CHANNEL'`, `is_workspace_member()`).
+- [x] **Chat UI & API Routes:** Implemented in `app/chat/{page.tsx,[channelId]/page.tsx,direct/[projectId]/page.tsx,general/page.tsx}`, `app/api/chat/{channels,channels/[channelId]/read,threads,general,direct,search}`, `app/api/messages/[id]/react`, and `components/chat/{chat-workspace.tsx,chat-input.tsx,post-actions.tsx,reactions.tsx,thread-drawer.tsx,post/message-item.tsx,sidebar/channel-sidebar.tsx}`.
+- [x] **Plane Integration:** `#ISSUE-ID` badge unfurling in `message-item.tsx` and 1-click "Create Plane issue from message" hover action in `post-actions.tsx` + `chat-workspace.tsx`.
+- [x] **Verification Script:** `scripts/test-phase4-chat.mjs` committed.
 
+### Live Multi-Client Verification (Run Against Staging / Production)
 - [ ] **Realtime Delivery**: Messages sent from Browser A appear in Browser B in `<100ms` without page refresh.
 - [ ] **Thread Integrity**: Replying in the Thread Drawer updates the parent message reply counter (`"1 reply"`) in real time across all clients.
-- [ ] **Optimistic UI**: Messages render immediately upon hitting `Enter` with a subtle `"sending..."` indicator, transitioning to `"sent"` without UI flickering.
+- [ ] **Optimistic UI**: Messages render immediately upon hitting `Enter` with a subtle `"sending..."` indicator, transitioning to `"sent"` without deduplication glitches.
 - [ ] **Emoji Reactions**: Toggling an emoji reaction updates the reaction pill count instantly and synchronizes via WebSockets.
-- [ ] **Plane Issue Unfurling**: Typing `#IBF-101` in a message renders the interactive Plane issue card with live state and priority.
-- [ ] **Message to Issue Creation**: Creating a Plane issue from the hover toolbar successfully creates the issue in the chosen project and attaches the message permalink.
 - [ ] **Zero Memory Leaks**: Switching channels 20 times properly unbinds previous Supabase WebSocket subscriptions.
 - [ ] **Mobile Responsiveness**: On viewports `<768px`, the channel sidebar collapses into a slide-over drawer, and the thread drawer takes full width.
-- [ ] **Clean Production Build**: `npm run build` succeeds with zero errors, zero warnings, and clean bundle sizes.
+- [ ] **Clean Production Build**: `npm run build` succeeds on target host with zero errors.

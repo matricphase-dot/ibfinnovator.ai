@@ -4,6 +4,7 @@ import { requireUser } from "@/lib/supabase/server";
 import { isSafeHttpsUrl } from "@/lib/security/url";
 import { projectMatch } from "@/lib/matching";
 import { checkRateLimit, rateLimitResponse } from "@/lib/rate-limit";
+import { getRoleHomePath } from "@/lib/auth/domain";
 const emptyUrl = z.preprocess(
   (v) => (v === "" || v == null ? undefined : v),
   z
@@ -207,7 +208,7 @@ export async function POST(req: Request) {
     return NextResponse.json({
       ok: true,
       result: data,
-      redirect: "/dashboard",
+      redirect: getRoleHomePath(envelope.role),
     });
   } catch (e: any) {
     if (e instanceof z.ZodError) {

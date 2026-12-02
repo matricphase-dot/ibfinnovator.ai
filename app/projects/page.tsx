@@ -35,10 +35,10 @@ export default function Projects() {
                 Explore real projects published by the IBF founder community.
               </p>
             </div>
-            <Link href="/projects/new" className="btn btn-primary md:ml-auto">
+            <a href="/projects/new" className="btn btn-primary md:ml-auto">
               <Plus size={17} />
               Submit your project
-            </Link>
+            </a>
           </div>
           <label className="relative block max-w-2xl mt-7">
             <Search
@@ -59,13 +59,13 @@ export default function Projects() {
           <p className="text-sm text-slate-500">
             <b className="text-white">{items.length}</b> open projects
           </p>
-          <Link
+          <a
             href="/projects/new"
             className="ml-auto text-xs text-cyan-300 font-bold flex gap-1"
           >
             <Plus size={14} />
             Founder? Publish a project
-          </Link>
+          </a>
         </div>
         {loading ? (
           <div className="py-32 grid place-items-center">
@@ -104,10 +104,10 @@ export default function Projects() {
             <p className="text-sm text-slate-500 mt-2">
               Describe what you are building and the skills you need.
             </p>
-            <Link href="/projects/new" className="btn btn-primary mt-6">
+            <a href="/projects/new" className="btn btn-primary mt-6">
               <Plus size={16} />
               Submit project
-            </Link>
+            </a>
           </div>
         )}
       </main>

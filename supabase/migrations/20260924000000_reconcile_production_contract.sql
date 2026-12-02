@@ -1306,7 +1306,7 @@ grant insert, update, delete on public.community_events, public.event_attendees 
 grant insert, update on public.university_members to authenticated;
 grant insert on public.reports, public.user_blocks, public.analytics_events to authenticated;
 revoke update on public.profiles from anon, authenticated;
-grant update (name, username, avatar_url, bio, skills, interests, portfolio_urls, availability, engagement_preferences, company, goals, is_cofounder, investor_visible, investor_pitch, email_opt_in, updated_at) on public.profiles to authenticated;
+grant update (name, full_name, username, avatar_url, headline, bio, links, skills, interests, portfolio_urls, availability, engagement_preferences, company, startup_name, startup_stage, education, goals, is_cofounder, is_published, investor_visible, investor_pitch, email_opt_in, updated_at) on public.profiles to authenticated;
 grant usage, select on all sequences in schema public to authenticated;
 grant all on all tables in schema public to service_role;
 grant all on all sequences in schema public to service_role;

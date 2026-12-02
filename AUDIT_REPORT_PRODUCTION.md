@@ -1,5 +1,9 @@
 # PRODUCTION-GRADE CODEBASE AUDIT — innovators.ai (IBF Platform)
 **Date:** 2026-09-23 | **Stack:** Next.js 15.1.3 / React 19 / TypeScript 5.7 / Clerk 7.9.2 + Supabase SSR + Prisma 5.22 + Sentry 10.74 / Tailwind 4
+
+> **Historical Snapshot & Current Resolution Note:** This report documents the pre-refactor codebase as of `2026-09-23` (when Clerk + Prisma + Marketplace/University modules were still present). Since then:
+> - **Resolved:** Clerk and Prisma were completely removed in favor of **100% Pure Supabase Auth** (`lib/env.ts`, `lib/supabase/*`), `SERVICE_ROLE` was removed from `middleware.ts`, `lib/api.ts` + `lib/env.ts` + `lib/security/*` were introduced, Upstash Redis distributed rate limiting (`checkRateLimitAsync`) was added, `typecheck` script and `next/image` / `optimizePackageImports` / segment `error.tsx` & `loading.tsx` boundaries were added, legacy marketplace/university/mentorship routes were pruned in Phase 0, and RLS/tenant isolation was hardened through `supabase/migrations/20261022030000_phase_3_3_founder_analytics_rls.sql`.
+> - **Current Guides:** See [`docs/PRODUCTION_READINESS.md`](./docs/PRODUCTION_READINESS.md), [`docs/SECURITY_CONFIG_GUIDE.md`](./docs/SECURITY_CONFIG_GUIDE.md), and [`docs/build-plan/production-root-fix-plan.md`](./docs/build-plan/production-root-fix-plan.md).
 **Method:** 5 parallel specialist subagents (Security, Bugs/Reliability, Architecture/Quality, Dependencies/Config, Performance/Data) — full static audit of `app/`, `lib/`, `components/`, `middleware.ts`, `next.config.ts`, `prisma/`, `supabase/migrations/`, configs. No code changed. Transparent — no sugar-coating.
 
 **Verdict: NOT production-ready. Ship-blockers exist in security (data leaks), reliability (IDOR/injection), and scalability (unbounded queries). Fix P0/Critical before any public launch, rotate SUPABASE_SERVICE_ROLE_KEY after fix.**

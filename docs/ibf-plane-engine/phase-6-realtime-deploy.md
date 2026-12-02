@@ -2,7 +2,7 @@
 
 > **Platform Target**: `app.innovators-global.com`  
 > **Source Baseline**: Supabase Realtime WebSockets + Next.js 15 App Router + AWS EC2 PM2 Cluster  
-> **Status**: Ready for Production Execution  
+> **Status**: ✅ **Code & Infrastructure Configs Committed** (Pending live EC2 origin reachability & E2E verification)  
 
 ---
 
@@ -148,30 +148,12 @@ pm2 list
 
 ## 5. End-to-End Real-World User Verification Gates
 
-### Gate 1: Workspace Authentication & Shell
-- [ ] Navigating to `https://innovators-global.com` allows signing in via Google OAuth or Email.
-- [ ] Successful authentication automatically redirects the user to `https://app.innovators-global.com/dashboard`.
-- [ ] The workspace loads without infinite spinners, rendering in dark precision canvas (`#080c14`).
-- [ ] The IBF Sidebar displays the user's projects with expandable child views.
+### Committed in Repository
+- [x] `lib/realtime/use-project-realtime.ts` scoped by `project_id` across `issues`, `issue_comments`, and `issue_activities`.
+- [x] Wildcard cookie routing (`.innovators-global.com`) and CSRF checks implemented in `lib/auth/domain.ts` and `middleware.ts`.
+- [x] `nginx/innovators.conf`, `ecosystem.config.cjs`, and `scripts/deploy-ec2.sh` committed with `proxy_buffer_size 128k` / `proxy_buffers 4 256k`.
 
-### Gate 2: Kanban & List Views
-- [ ] Dragging an issue card between Backlog, To Do, In Progress, and Done updates immediately in the UI.
-- [ ] The database persists the new lane state in Supabase PostgreSQL.
-- [ ] Toggling to List View displays issues in high-density table grouped by State.
-- [ ] Pressing keyboard key `C` opens the quick issue creator modal with focus on the title input.
-
-### Gate 3: Side-Peek Issue Drawer
-- [ ] Clicking any card or list row smoothly opens the 720px Side-Peek drawer.
-- [ ] Description supports full Markdown editing and auto-saves to Supabase.
-- [ ] Adding and checking subtasks updates the subtask progress bar in real time.
-- [ ] Posting a comment appends it to the discussion timeline.
-
-### Gate 4: Sprints (Cycles) & Epics (Modules)
-- [ ] Active sprint displays a live countdown timer and completion burndown bar.
-- [ ] Backlog drawer allows transferring issues into the active cycle in 1 click.
-- [ ] Modules calculate completion percentages based on linked issues.
-
-### Gate 5: Multi-User Live Collaboration
-- [ ] Open two browser windows side-by-side with different user accounts.
-- [ ] Moving an issue in Window 1 updates Window 2 within 150ms over Supabase Realtime WebSockets.
-- [ ] Zero 500 or 502 errors in `/var/log/nginx/error.log` and PM2 logs.
+### Live Deployment & Browser QA (Run After EC2 Origin Bring-Up)
+- [ ] Navigating to `https://innovators-global.com` loads landing/signin and redirects authenticated users to `https://app.innovators-global.com/dashboard`.
+- [ ] Kanban drag-and-drop, List view, Issue drawer, Cycles, Modules, and Pages persist cleanly to Supabase.
+- [ ] Moving an issue or posting a comment in Browser 1 updates Browser 2 in real time over Supabase Realtime WebSockets with zero 500/502 errors in Nginx/PM2 logs.

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { requireUser } from "@/lib/supabase/server";
+import { MARKETING_ORIGIN } from "@/lib/auth/domain";
 import {
   safeHttpsUrlNullableSchema,
   safeHttpsUrlSchema,
@@ -16,26 +17,66 @@ const usernameSchema = z
     /^[a-z0-9_]+$/,
     "Username may contain only lowercase letters, numbers, and underscores",
   );
+
+const portfolioLinkSchema = z.object({
+  title: z.string().trim().min(1).max(80),
+  url: safeHttpsUrlSchema(),
+  icon: z.string().trim().max(40).optional(),
+});
+
 const update = z.object({
   name: z.string().min(2).optional(),
+  full_name: z.string().trim().min(2).max(120).nullable().optional(),
   username: usernameSchema.optional(),
   // ROOT FIX M5: https-only — bare z.string().url() accepts javascript:/data:.
   avatar_url: safeHttpsUrlNullableSchema(),
+  headline: z.string().trim().max(240).nullable().optional(),
   bio: z.string().max(2000).nullable().optional(),
   skills: z.array(z.string()).max(30).optional(),
   interests: z.array(z.string()).max(30).optional(),
   portfolio_urls: z.array(safeHttpsUrlSchema()).max(20).optional(),
+  links: z.array(portfolioLinkSchema).max(20).optional(),
   availability: z.string().nullable().optional(),
   engagement_preferences: z.array(z.string()).optional(),
   company: z.string().nullable().optional(),
+  startup_name: z.string().trim().max(120).nullable().optional(),
+  startup_stage: z.string().trim().max(80).nullable().optional(),
+  education: z.string().trim().max(160).nullable().optional(),
   goals: z.string().nullable().optional(),
   is_cofounder: z.boolean().optional(),
+  is_published: z.boolean().optional(),
   investor_visible: z.boolean().optional(),
   investor_pitch: z.string().max(3000).nullable().optional(),
   email_opt_in: z.boolean().optional(),
 });
+
 const profileSelect =
-  "id,name,username,avatar_url,bio,college,education_year,linkedin_url,github_url,timezone,location,skills,proficiency,interests,portfolio_urls,resume_url,availability,engagement_preferences,role_preferences,preferred_role,company,goals,past_ventures,industry,is_cofounder,working_style,values_profile,average_rating,endorsement_count,verification_status,investor_visible,investor_pitch,email_opt_in,onboarding_completed,last_seen_at,created_at,updated_at";
+  "id,name,full_name,username,role,avatar_url,headline,bio,links,college,education,education_year,linkedin_url,github_url,timezone,location,skills,proficiency,interests,portfolio_urls,resume_url,availability,engagement_preferences,role_preferences,preferred_role,company,startup_name,startup_stage,goals,past_ventures,industry,is_cofounder,is_published,working_style,values_profile,average_rating,endorsement_count,verification_status,investor_visible,investor_pitch,email_opt_in,onboarding_completed,last_seen_at,created_at,updated_at";
+
+async function purgePortfolioEdgeCache(username: string | null | undefined) {
+  const zoneId = process.env.CLOUDFLARE_ZONE_ID?.trim();
+  const apiToken = process.env.CLOUDFLARE_API_TOKEN?.trim();
+  if (!zoneId || !apiToken || !username) return;
+
+  try {
+    await fetch(
+      `https://api.cloudflare.com/client/v4/zones/${zoneId}/purge_cache`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiToken}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          files: [`${MARKETING_ORIGIN}/@${username}`],
+        }),
+      },
+    );
+  } catch {
+    // Non-blocking edge cache purge
+  }
+}
+
 export async function GET() {
   try {
     const { supabase, user } = await requireUser();
@@ -61,6 +102,7 @@ export async function GET() {
     );
   }
 }
+
 export async function PATCH(r: Request) {
   try {
     const { supabase, user } = await requireUser();
@@ -105,6 +147,10 @@ export async function PATCH(r: Request) {
         );
       throw error;
     }
+
+    const updatedProfile = data as { username?: string | null };
+    void purgePortfolioEdgeCache(updatedProfile.username);
+
     return NextResponse.json({ ...(data as object), email: user.email });
   } catch (e: any) {
     return NextResponse.json(

@@ -7,11 +7,10 @@ import { useEffect, useRef, useState } from "react";
 import FileUploader, { type UploadedFile } from "@/components/FileUploader";
 import AttachmentPreview from "@/components/AttachmentPreview";
 import MessageActions from "@/components/MessageActions";
-import { useSupabaseBrowser } from "@/lib/supabase/browser";
+import { getSupabaseBrowser } from "@/lib/supabase/browser";
 import { getSigninUrl } from "@/lib/auth/domain";
 export default function DirectChat() {
-  const supabase = useSupabaseBrowser(),
-    { projectId } = useParams<{ projectId: string }>(),
+  const { projectId } = useParams<{ projectId: string }>(),
     [msgs, setMsgs] = useState<any[]>([]),
     [text, setText] = useState(""),
     [error, setError] = useState(""),
@@ -67,7 +66,9 @@ export default function DirectChat() {
       clearTimeout(debounced);
       debounced = setTimeout(load, 300);
     };
+    let supabase: ReturnType<typeof getSupabaseBrowser> | null = null;
     try {
+      supabase = getSupabaseBrowser();
       channel = supabase
         .channel(`direct-${projectId}`)
         .on(
@@ -102,9 +103,9 @@ export default function DirectChat() {
       clearTimeout(debounced);
       clearTimeout(typingTimer.current);
       loadAbort.current?.abort();
-      if (channel) void supabase.removeChannel(channel).catch(() => {});
+      if (supabase && channel) void supabase.removeChannel(channel).catch(() => {});
     };
-  }, [projectId, supabase, me?.id, me?.name]);
+  }, [projectId, me?.id, me?.name]);
   useEffect(() => {
     const node = bottom.current;
     if (node && typeof node.scrollIntoView === "function")

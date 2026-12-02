@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { getSupabaseBrowser } from '@/lib/supabase/browser';
 import {
   ArrowRight,
   CheckCircle2,
@@ -105,6 +106,52 @@ export default function Home() {
   useEffect(() => {
     let active = true;
 
+    const searchParams = new URLSearchParams(window.location.search);
+    if (
+      searchParams.has('code') ||
+      searchParams.has('token_hash') ||
+      searchParams.has('error')
+    ) {
+      window.location.replace(`/auth/callback${window.location.search}`);
+      return () => {
+        active = false;
+      };
+    }
+
+    if (window.location.hash) {
+      const hashParams = new URLSearchParams(window.location.hash.slice(1));
+      const hashError = hashParams.get('error_description') || hashParams.get('error');
+      if (hashError) {
+        window.location.replace(`/auth/signin?error=${encodeURIComponent(hashError)}`);
+        return () => {
+          active = false;
+        };
+      }
+      const accessToken = hashParams.get('access_token');
+      const refreshToken = hashParams.get('refresh_token');
+      if (accessToken && refreshToken) {
+        getSupabaseBrowser()
+          .auth.setSession({ access_token: accessToken, refresh_token: refreshToken })
+          .then(({ error }) => {
+            if (!active) return;
+            if (error) {
+              window.location.replace(`/auth/signin?error=${encodeURIComponent(error.message)}`);
+            } else {
+              const nextParam = searchParams.get('next');
+              window.location.replace(
+                nextParam ? `/auth/callback?next=${encodeURIComponent(nextParam)}` : '/auth/callback',
+              );
+            }
+          })
+          .catch(() => {
+            if (active) window.location.replace('/auth/signin');
+          });
+        return () => {
+          active = false;
+        };
+      }
+    }
+
     fetch('/api/projects')
       .then(async (response) => {
         if (!response.ok) return { projects: [] };
@@ -165,9 +212,9 @@ export default function Home() {
               <Link className="font-mono-eyebrow hover:text-[var(--ink)] transition" href="#workspace">
                 Workspace
               </Link>
-              <Link className="font-mono-eyebrow hover:text-[var(--ink)] transition" href="/investors">
-                Investors
-              </Link>
+              <a className="font-mono-eyebrow hover:text-[var(--ink)] transition" href="/dashboard">
+                Dashboard
+              </a>
               <Link className="font-mono-eyebrow hover:text-[var(--ink)] transition" href="/help">
                 Help
               </Link>
@@ -202,9 +249,9 @@ export default function Home() {
             </p>
 
             <div className="mt-10 flex flex-col gap-3.5 sm:flex-row sm:items-center">
-              <Link href="/projects/new" className="btn-editorial">
+              <a href="/projects/new" className="btn-editorial">
                 Post a project brief
-              </Link>
+              </a>
               <Link href="/projects" className="btn-ghost flex items-center gap-2">
                 Browse open projects <ArrowRight size={15} aria-hidden="true" />
               </Link>
@@ -528,9 +575,9 @@ export default function Home() {
                 ))}
               </ul>
               <div className="mt-8 pt-4">
-                <Link href="/projects/new" className="btn-editorial text-sm">
+                <a href="/projects/new" className="btn-editorial text-sm">
                   Post a founder brief
-                </Link>
+                </a>
               </div>
             </article>
 
@@ -688,18 +735,18 @@ export default function Home() {
               <p className="font-mono-eyebrow">Platform</p>
               <div className="mt-4 flex flex-col gap-2.5 text-sm text-[var(--muted)]">
                 <Link href="/projects" className="hover:text-[var(--ink)] transition">Projects</Link>
-                <Link href="/marketplace" className="hover:text-[var(--ink)] transition">Marketplace</Link>
-                <Link href="/events" className="hover:text-[var(--ink)] transition">Events &amp; Demo Days</Link>
-                <Link href="/investors" className="hover:text-[var(--ink)] transition">Investor Portal</Link>
+                <a href="/chat" className="hover:text-[var(--ink)] transition">Team Chat</a>
+                <a href="/meetings" className="hover:text-[var(--ink)] transition">Meetings</a>
+                <a href="/your-issues" className="hover:text-[var(--ink)] transition">Issue Triage</a>
               </div>
             </div>
 
             <div>
               <p className="font-mono-eyebrow">Workspaces</p>
               <div className="mt-4 flex flex-col gap-2.5 text-sm text-[var(--muted)]">
-                <Link href="/dashboard" className="hover:text-[var(--ink)] transition">Milestone Tracking</Link>
-                <Link href="/projects/new" className="hover:text-[var(--ink)] transition">Post a Brief</Link>
-                <Link href="/auth/choose-role" className="hover:text-[var(--ink)] transition">Role Directory</Link>
+                <a href="/dashboard" className="hover:text-[var(--ink)] transition">Milestone Tracking</a>
+                <a href="/projects/new" className="hover:text-[var(--ink)] transition">Post a Brief</a>
+                <a href="/auth/choose-role" className="hover:text-[var(--ink)] transition">Role Directory</a>
                 <Link href="/help" className="hover:text-[var(--ink)] transition">Knowledge Base</Link>
               </div>
             </div>

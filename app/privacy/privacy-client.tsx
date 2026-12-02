@@ -1768,12 +1768,12 @@ export default function PrivacyPolicyClient() {
                 <Link href="/projects" className="hover:text-[var(--ink)] transition">
                   Browse Projects
                 </Link>
-                <Link href="/dashboard" className="hover:text-[var(--ink)] transition">
+                <a href="/dashboard" className="hover:text-[var(--ink)] transition">
                   Milestone Tracking
-                </Link>
-                <Link href="/projects/new" className="hover:text-[var(--ink)] transition">
+                </a>
+                <a href="/projects/new" className="hover:text-[var(--ink)] transition">
                   Post a Brief
-                </Link>
+                </a>
                 <Link href="/help" className="hover:text-[var(--ink)] transition">
                   Knowledge Base
                 </Link>
@@ -1792,9 +1792,9 @@ export default function PrivacyPolicyClient() {
                 <a href="/api/account" className="hover:text-[var(--ink)] transition">
                   Export Personal Data (JSON)
                 </a>
-                <Link href="/settings" className="hover:text-[var(--ink)] transition">
+                <a href="/settings" className="hover:text-[var(--ink)] transition">
                   Account Erasure Controls
-                </Link>
+                </a>
               </div>
             </div>
 

@@ -8,7 +8,7 @@ import {
   Check,
   Pencil,
   Trash2,
-  MoreHorizontal,
+  Kanban,
 } from "lucide-react";
 
 interface PostActionsProps {
@@ -16,6 +16,7 @@ interface PostActionsProps {
   onReact: (emoji: string) => void;
   onEdit?: () => void;
   onDelete?: () => void;
+  onCreateIssue?: () => void;
   onCopyText: () => void;
   isAuthor?: boolean;
 }
@@ -27,6 +28,7 @@ export function PostActions({
   onReact,
   onEdit,
   onDelete,
+  onCreateIssue,
   onCopyText,
   isAuthor = false,
 }: PostActionsProps) {
@@ -101,6 +103,18 @@ export function PostActions({
           title="Reply in thread"
         >
           <MessageSquareReply size={14} />
+        </button>
+      )}
+
+      {/* Create Plane issue from message */}
+      {onCreateIssue && (
+        <button
+          type="button"
+          onClick={onCreateIssue}
+          className="p-1.5 text-slate-400 hover:text-cyan-400 hover:bg-slate-800 rounded transition-colors"
+          title="Create Plane issue from message"
+        >
+          <Kanban size={14} />
         </button>
       )}
 

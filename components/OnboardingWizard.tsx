@@ -330,7 +330,10 @@ export default function OnboardingWizard({
       if (!r.ok) throw new Error(x.error || "Onboarding finalization failed");
       localStorage.removeItem(KEY);
       toast.success("Onboarding complete!");
-      window.location.assign(x.redirect || "/dashboard");
+      const workspaceTarget = x.redirect || "/dashboard";
+      window.location.assign(
+        `/problem-statements?onboarding=1&next=${encodeURIComponent(workspaceTarget)}`,
+      );
     } catch (e: any) {
       const msg = e?.message || "Failed to complete onboarding";
       setError(msg);
