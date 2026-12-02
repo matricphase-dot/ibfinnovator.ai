@@ -23,6 +23,7 @@ import { MessageItem, type MessageData } from "@/components/chat/post/message-it
 import { ChatInput } from "@/components/chat/chat-input";
 import { ThreadDrawer } from "@/components/chat/thread-drawer";
 import { getSupabaseBrowser } from "@/lib/supabase/browser";
+import { useWorkspace } from "@/components/ibf/layout/workspace-context";
 import toast from "react-hot-toast";
 
 interface ChatWorkspaceProps {
@@ -67,6 +68,7 @@ export function ChatWorkspace({
   projectName,
 }: ChatWorkspaceProps) {
   const router = useRouter();
+  const { currentWorkspace, loading: workspaceLoading } = useWorkspace();
   const channelMembersRef = useRef<any[]>([]);
 
   // State
@@ -100,12 +102,13 @@ export function ChatWorkspace({
   }, []);
 
   // 2. Load Channels & Direct Messages
-  const loadChannels = async () => {
+  const loadChannels = async (wsId?: string) => {
     try {
-      const res = await fetch("/api/chat/channels");
+      const qs = wsId && wsId !== "default" ? `?workspace_id=${encodeURIComponent(wsId)}` : "";
+      const res = await fetch(`/api/chat/channels${qs}`);
       if (res.ok) {
         const data = await res.json();
-        setWorkspaceName(data.workspace?.name || "IBF Community");
+        setWorkspaceName(data.workspace?.name || "IBF Workspace");
         const chList: Channel[] = data.channels || [];
         setChannels(chList);
         setDirectMessages(data.direct_messages || []);
@@ -118,16 +121,30 @@ export function ChatWorkspace({
         } else if (activeChannelId) {
           const current = chList.find((c) => c.id === activeChannelId);
           if (current) setActiveChannel(current);
+          else if (chList.length > 0) {
+            const generalCh = chList.find((c) => c.name === "general") || chList[0];
+            setActiveChannelId(generalCh.id);
+            setActiveChannel(generalCh);
+          } else {
+            setLoadingMessages(false);
+          }
+        } else {
+          setLoadingMessages(false);
         }
+      } else {
+        setLoadingMessages(false);
       }
+    } catch {
+      setLoadingMessages(false);
     } finally {
       setLoadingChannels(false);
     }
   };
 
   useEffect(() => {
-    void loadChannels();
-  }, []);
+    if (workspaceLoading) return;
+    void loadChannels(currentWorkspace?.id);
+  }, [workspaceLoading, currentWorkspace?.id]);
 
   // 3. Load Active Channel Details & Messages
   const loadMessages = async (channelId: string) => {
@@ -445,10 +462,20 @@ export function ChatWorkspace({
     description: string;
     is_private: boolean;
   }) => {
-    const res = await fetch("/api/chat/channels", {
+    const qs =
+      currentWorkspace?.id && currentWorkspace.id !== "default"
+        ? `?workspace_id=${encodeURIComponent(currentWorkspace.id)}`
+        : "";
+    const res = await fetch(`/api/chat/channels${qs}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
+      body: JSON.stringify({
+        ...data,
+        workspace_id:
+          currentWorkspace?.id && currentWorkspace.id !== "default"
+            ? currentWorkspace.id
+            : undefined,
+      }),
     });
 
     if (!res.ok) {
@@ -513,7 +540,7 @@ export function ChatWorkspace({
   const dateGroups = groupMessagesByDate(messages);
 
   return (
-    <div className="h-[calc(100vh-64px)] flex overflow-hidden bg-slate-950 text-slate-100">
+    <div className="h-full flex overflow-hidden bg-slate-50 text-slate-900">
       {/* 1. Left Pane: Channels Sidebar */}
       <ChannelSidebar
         workspaceName={workspaceName}
@@ -530,21 +557,21 @@ export function ChatWorkspace({
       />
 
       {/* 2. Center Pane: Message Feed & Chat Input */}
-      <main className="flex-1 flex flex-col min-w-0 bg-slate-900/30">
+      <main className="flex-1 flex flex-col min-w-0 bg-white">
         {/* Channel Header */}
-        <header className="h-14 px-5 flex items-center justify-between border-b border-slate-800/80 bg-slate-900/50 backdrop-blur z-10 shrink-0">
+        <header className="h-14 px-5 flex items-center justify-between border-b border-slate-200 bg-white z-10 shrink-0">
           <div className="flex items-center gap-2 min-w-0">
             {activeChannel?.is_private ? (
-              <Lock size={18} className="text-slate-400 shrink-0" />
+              <Lock size={18} className="text-slate-500 shrink-0" />
             ) : (
-              <Hash size={18} className="text-cyan-400 shrink-0" />
+              <Hash size={18} className="text-cyan-700 shrink-0" />
             )}
             <div className="min-w-0">
-              <h1 className="text-sm font-bold text-slate-100 truncate">
-                {activeChannel?.name || "Loading..."}
+              <h1 className="text-sm font-bold text-slate-900 truncate">
+                {activeChannel?.name || (loadingChannels ? "Loading channels…" : "Select a channel")}
               </h1>
               {activeChannel?.description && (
-                <p className="text-xs text-slate-400 truncate max-w-md hidden sm:block">
+                <p className="text-xs text-slate-500 truncate max-w-md hidden sm:block">
                   {activeChannel.description}
                 </p>
               )}
@@ -556,10 +583,10 @@ export function ChatWorkspace({
             {projectId && (
               <Link
                 href={`/projects/${projectId}/board`}
-                className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700/80 text-cyan-300 text-xs font-semibold border border-cyan-500/20 transition-all hover:scale-[1.02]"
+                className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-50 hover:bg-cyan-100 text-cyan-800 text-xs font-semibold border border-cyan-200 transition-all"
               >
                 <Kanban size={13} />
-                <span>Plane PM</span>
+                <span>Board</span>
               </Link>
             )}
 
@@ -568,10 +595,10 @@ export function ChatWorkspace({
               <button
                 type="button"
                 onClick={() => setShowMembersList(!showMembersList)}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition-colors"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-slate-200 transition-colors"
                 title="View channel members"
               >
-                <Users size={14} className="text-cyan-400" />
+                <Users size={14} className="text-cyan-700" />
                 <span>{channelMembers.length || 1}</span>
               </button>
 
@@ -582,21 +609,21 @@ export function ChatWorkspace({
                     className="fixed inset-0 z-40"
                     onClick={() => setShowMembersList(false)}
                   />
-                  <div className="absolute right-0 top-full mt-2 w-72 max-h-80 overflow-y-auto bg-slate-900 border border-slate-800 rounded-2xl p-3 shadow-2xl z-50 animate-in fade-in zoom-in-95 duration-100">
-                    <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 px-1">
+                  <div className="absolute right-0 top-full mt-2 w-72 max-h-80 overflow-y-auto bg-white border border-slate-200 rounded-2xl p-3 shadow-xl z-50 animate-in fade-in zoom-in-95 duration-100">
+                    <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 px-1">
                       Channel Members ({channelMembers.length})
                     </div>
                     <div className="space-y-1">
                       {channelMembers.map((m: any) => (
                         <div
                           key={m.id}
-                          className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-800/60 transition-colors"
+                          className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-50 transition-colors"
                         >
-                          <div className="w-7 h-7 rounded-lg bg-slate-800 text-cyan-300 text-xs font-bold flex items-center justify-center">
+                          <div className="w-7 h-7 rounded-lg bg-cyan-50 border border-cyan-200 text-cyan-700 text-xs font-bold flex items-center justify-center">
                             {m.name?.slice(0, 2).toUpperCase() || "MB"}
                           </div>
                           <div className="min-w-0 flex-1">
-                            <div className="text-xs font-semibold text-slate-200 truncate">
+                            <div className="text-xs font-semibold text-slate-900 truncate">
                               {m.name}
                             </div>
                             {m.username && (
@@ -616,20 +643,32 @@ export function ChatWorkspace({
         </header>
 
         {/* Message Feed Timeline */}
-        <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-6">
-          {loadingMessages ? (
+        <div className="flex-1 overflow-y-auto p-4 md:p-6 space-y-6 bg-slate-50/50">
+          {loadingMessages || loadingChannels ? (
             <div className="h-full flex items-center justify-center">
-              <Loader2 size={32} className="animate-spin text-cyan-400" />
+              <Loader2 size={28} className="animate-spin text-cyan-600" />
+            </div>
+          ) : !activeChannel ? (
+            <div className="h-full flex flex-col items-center justify-center text-center p-8">
+              <div className="w-14 h-14 rounded-2xl bg-cyan-50 border border-cyan-200 text-cyan-700 flex items-center justify-center mb-4">
+                <MessageSquare size={26} />
+              </div>
+              <h3 className="text-base font-bold text-slate-900">
+                No channel selected
+              </h3>
+              <p className="text-xs text-slate-600 max-w-sm mt-1 leading-relaxed">
+                Pick a channel from the list or create a new channel to start collaborating with your team.
+              </p>
             </div>
           ) : messages.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center p-8">
-              <div className="w-14 h-14 rounded-2xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center mb-4">
+              <div className="w-14 h-14 rounded-2xl bg-cyan-50 border border-cyan-200 text-cyan-700 flex items-center justify-center mb-4">
                 <Hash size={28} />
               </div>
-              <h3 className="text-base font-bold text-slate-200">
+              <h3 className="text-base font-bold text-slate-900">
                 Welcome to #{activeChannel?.name || "channel"}!
               </h3>
-              <p className="text-xs text-slate-400 max-w-sm mt-1 leading-relaxed">
+              <p className="text-xs text-slate-600 max-w-sm mt-1 leading-relaxed">
                 {activeChannel?.description ||
                   "This is the start of the conversation. Send a message to get things rolling."}
               </p>
@@ -640,9 +679,9 @@ export function ChatWorkspace({
                 {/* Date Divider Pill */}
                 <div className="relative flex items-center justify-center my-4">
                   <div className="absolute inset-0 flex items-center">
-                    <div className="w-full border-t border-slate-800/80" />
+                    <div className="w-full border-t border-slate-200" />
                   </div>
-                  <span className="relative px-3 py-0.5 rounded-full bg-slate-900 border border-slate-800 text-[11px] font-semibold text-slate-400 shadow-sm">
+                  <span className="relative px-3 py-0.5 rounded-full bg-white border border-slate-200 text-[11px] font-semibold text-slate-600 shadow-2xs">
                     {group.dateLabel}
                   </span>
                 </div>
@@ -667,12 +706,12 @@ export function ChatWorkspace({
         </div>
 
         {/* Typing Indicators & Composer Footer */}
-        <div className="p-4 pt-1 bg-slate-950/40">
+        <div className="p-4 pt-1 bg-white border-t border-slate-200">
           {/* Live Typing Indicator */}
           <div className="h-5 px-3 flex items-center">
             {typingUsers.length > 0 && (
-              <p className="text-[11px] text-cyan-400 font-medium animate-pulse flex items-center gap-1.5">
-                <span className="inline-block w-1.5 h-1.5 rounded-full bg-cyan-400" />
+              <p className="text-[11px] text-cyan-700 font-medium animate-pulse flex items-center gap-1.5">
+                <span className="inline-block w-1.5 h-1.5 rounded-full bg-cyan-600" />
                 {typingUsers.join(", ")}{" "}
                 {typingUsers.length === 1 ? "is typing…" : "are typing…"}
               </p>

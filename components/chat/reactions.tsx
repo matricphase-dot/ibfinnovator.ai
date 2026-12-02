@@ -46,8 +46,8 @@ export function Reactions({
           onClick={() => onToggleReaction(emoji)}
           className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium border transition-colors select-none ${
             hasReacted
-              ? "bg-cyan-500/15 border-cyan-500/40 text-cyan-300 hover:bg-cyan-500/25"
-              : "bg-slate-800/60 border-slate-700/60 text-slate-300 hover:bg-slate-700/60 hover:text-white"
+              ? "bg-cyan-50 border-cyan-300 text-cyan-800 hover:bg-cyan-100"
+              : "bg-slate-100 border-slate-200 text-slate-700 hover:bg-slate-200"
           }`}
           title={hasReacted ? `You reacted with ${emoji}` : `React with ${emoji}`}
         >
@@ -61,7 +61,7 @@ export function Reactions({
         <button
           type="button"
           onClick={() => setShowPicker(!showPicker)}
-          className="inline-flex items-center justify-center h-6 w-6 rounded-full border border-dashed border-slate-700/80 text-slate-400 hover:text-slate-200 hover:border-slate-500 hover:bg-slate-800/60 transition-colors"
+          className="inline-flex items-center justify-center h-6 w-6 rounded-full border border-dashed border-slate-300 text-slate-400 hover:text-slate-700 hover:border-slate-400 hover:bg-slate-100 transition-colors"
           title="Add reaction"
         >
           <Plus size={12} />
@@ -73,7 +73,7 @@ export function Reactions({
               className="fixed inset-0 z-40"
               onClick={() => setShowPicker(false)}
             />
-            <div className="absolute left-0 bottom-full mb-1.5 z-50 flex items-center gap-1 p-1.5 bg-slate-900 border border-slate-700 rounded-full shadow-2xl animate-in fade-in zoom-in-95 duration-100">
+            <div className="absolute left-0 bottom-full mb-1.5 z-50 flex items-center gap-1 p-1.5 bg-white border border-slate-200 rounded-full shadow-xl animate-in fade-in zoom-in-95 duration-100">
               {COMMON_EMOJIS.map((emoji) => (
                 <button
                   key={emoji}
@@ -82,7 +82,7 @@ export function Reactions({
                     onToggleReaction(emoji);
                     setShowPicker(false);
                   }}
-                  className="p-1.5 hover:scale-125 transition-transform text-sm leading-none rounded-full hover:bg-slate-800"
+                  className="p-1.5 hover:scale-125 transition-transform text-sm leading-none rounded-full hover:bg-slate-100"
                 >
                   {emoji}
                 </button>

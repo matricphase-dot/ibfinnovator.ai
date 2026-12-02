@@ -70,7 +70,7 @@ function renderFormattedContent(text: string) {
         <Link
           key={index}
           href="/your-issues"
-          className="inline-flex items-center px-1.5 py-0.5 mx-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 font-mono text-[12px] font-semibold hover:bg-cyan-500/25 transition-colors"
+          className="inline-flex items-center px-1.5 py-0.5 mx-0.5 rounded bg-cyan-50 text-cyan-700 border border-cyan-200 font-mono text-[12px] font-semibold hover:bg-cyan-100 transition-colors"
           title="View in Issue Triage"
         >
           {part}
@@ -78,16 +78,16 @@ function renderFormattedContent(text: string) {
       );
     }
     if (part.startsWith("**") && part.endsWith("**") && part.length >= 4) {
-      return <strong key={index} className="font-semibold text-white">{part.slice(2, -2)}</strong>;
+      return <strong key={index} className="font-semibold text-slate-900">{part.slice(2, -2)}</strong>;
     }
     if (part.startsWith("*") && part.endsWith("*") && part.length >= 2) {
-      return <em key={index} className="italic text-slate-200">{part.slice(1, -1)}</em>;
+      return <em key={index} className="italic text-slate-700">{part.slice(1, -1)}</em>;
     }
     if (part.startsWith("`") && part.endsWith("`") && part.length >= 2) {
       return (
         <code
           key={index}
-          className="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 font-mono text-[13px] border border-slate-700/60"
+          className="px-1.5 py-0.5 rounded bg-slate-100 text-cyan-800 font-mono text-[13px] border border-slate-200"
         >
           {part.slice(1, -1)}
         </code>
@@ -100,7 +100,7 @@ function renderFormattedContent(text: string) {
           href={part}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-cyan-400 hover:text-cyan-300 underline underline-offset-2 break-all"
+          className="text-cyan-700 hover:text-cyan-800 underline underline-offset-2 break-all"
         >
           {part}
         </a>
@@ -153,7 +153,7 @@ export function MessageItem({
 
   return (
     <div
-      className={`group relative flex gap-3 px-4 py-2 hover:bg-slate-900/60 transition-colors duration-100 ${
+      className={`group relative flex gap-3 px-4 py-2 hover:bg-slate-100/70 transition-colors duration-100 rounded-xl ${
         message.status === "sending" ? "opacity-60" : ""
       }`}
       id={`msg-${message.id}`}
@@ -179,10 +179,10 @@ export function MessageItem({
             alt={message.sender.name}
             width={36}
             height={36}
-            className="w-9 h-9 rounded-xl object-cover ring-1 ring-white/10"
+            className="w-9 h-9 rounded-xl object-cover ring-1 ring-slate-200"
           />
         ) : (
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-600/30 text-cyan-300 border border-cyan-500/30 flex items-center justify-center font-bold text-xs select-none shadow-sm">
+          <div className="w-9 h-9 rounded-xl bg-cyan-50 text-cyan-700 border border-cyan-200 flex items-center justify-center font-bold text-xs select-none shadow-2xs">
             {message.sender?.name ? message.sender.name.slice(0, 2).toUpperCase() : "IB"}
           </div>
         )}
@@ -191,11 +191,11 @@ export function MessageItem({
       {/* Message Content & Header */}
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline gap-2">
-          <span className="font-semibold text-slate-100 text-sm hover:underline cursor-pointer">
+          <span className="font-semibold text-slate-900 text-sm hover:underline cursor-pointer">
             {message.sender?.name || "Member"}
           </span>
           {message.sender?.username && (
-            <span className="text-[11px] text-cyan-400 font-mono">
+            <span className="text-[11px] text-cyan-700 font-mono">
               @{message.sender.username}
             </span>
           )}
@@ -209,7 +209,7 @@ export function MessageItem({
             <span className="text-[10px] text-slate-400 italic">(edited)</span>
           )}
           {message.status === "sending" && (
-            <span className="text-[10px] text-cyan-400/80 animate-pulse">sending...</span>
+            <span className="text-[10px] text-cyan-700 animate-pulse">sending...</span>
           )}
         </div>
 
@@ -227,7 +227,7 @@ export function MessageItem({
                   setIsEditing(false);
                 }
               }}
-              className="w-full bg-slate-950 border border-cyan-500/50 rounded-lg p-2.5 text-sm text-slate-100 focus:outline-none focus:ring-1 focus:ring-cyan-400 resize-none"
+              className="w-full bg-white border border-cyan-500 rounded-lg p-2.5 text-sm text-slate-900 focus:outline-none focus:ring-1 focus:ring-cyan-500 resize-none"
               rows={3}
               autoFocus
             />
@@ -236,7 +236,7 @@ export function MessageItem({
                 type="button"
                 disabled={isSaving}
                 onClick={handleSaveEdit}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-cyan-500 text-slate-950 text-xs font-semibold hover:bg-cyan-400 transition-colors disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-cyan-600 text-white text-xs font-semibold hover:bg-cyan-700 transition-colors disabled:opacity-50"
               >
                 <Check size={13} />
                 Save
@@ -244,18 +244,18 @@ export function MessageItem({
               <button
                 type="button"
                 onClick={() => setIsEditing(false)}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-slate-800 text-slate-300 text-xs hover:bg-slate-700 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-slate-100 text-slate-700 text-xs hover:bg-slate-200 transition-colors"
               >
                 <X size={13} />
                 Cancel
               </button>
-              <span className="text-[11px] text-slate-400 ml-auto">
+              <span className="text-[11px] text-slate-500 ml-auto">
                 Press Enter to save · Esc to cancel
               </span>
             </div>
           </div>
         ) : (
-          <div className="mt-1 text-sm text-slate-200 leading-relaxed break-words whitespace-pre-wrap">
+          <div className="mt-1 text-sm text-slate-800 leading-relaxed break-words whitespace-pre-wrap">
             {isDeleted ? (
               <span className="text-slate-400 italic">This message was deleted.</span>
             ) : (
@@ -276,7 +276,7 @@ export function MessageItem({
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group/img relative block rounded-xl overflow-hidden border border-slate-700/80 bg-slate-900 max-w-xs transition-transform hover:scale-[1.01]"
+                    className="group/img relative block rounded-xl overflow-hidden border border-slate-200 bg-slate-100 max-w-xs transition-transform hover:scale-[1.01]"
                   >
                     <Image
                       src={url}
@@ -285,7 +285,7 @@ export function MessageItem({
                       height={200}
                       className="max-h-56 object-cover"
                     />
-                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-medium gap-1">
+                    <div className="absolute inset-0 bg-slate-900/40 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-medium gap-1">
                       <ExternalLink size={14} /> Open Full Size
                     </div>
                   </a>
@@ -299,9 +299,9 @@ export function MessageItem({
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700/80 hover:border-cyan-500/50 hover:bg-slate-850 text-slate-200 text-xs transition-colors"
+                  className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 hover:border-cyan-400 hover:bg-cyan-50/40 text-slate-800 text-xs transition-colors"
                 >
-                  <FileText size={16} className="text-cyan-400 shrink-0" />
+                  <FileText size={16} className="text-cyan-700 shrink-0" />
                   <span className="truncate max-w-[200px] font-medium">{filename}</span>
                   <ExternalLink size={12} className="text-slate-400 shrink-0" />
                 </a>
@@ -324,14 +324,14 @@ export function MessageItem({
           <button
             type="button"
             onClick={() => onReplyInThread(message)}
-            className="mt-2 inline-flex items-center gap-2 px-2.5 py-1 rounded-md text-xs font-medium text-cyan-400 hover:text-cyan-300 hover:bg-cyan-500/10 transition-colors border border-transparent hover:border-cyan-500/20"
+            className="mt-2 inline-flex items-center gap-2 px-2.5 py-1 rounded-md text-xs font-medium text-cyan-700 hover:text-cyan-800 hover:bg-cyan-50 transition-colors border border-transparent hover:border-cyan-200"
           >
             <MessageSquare size={13} />
             <span>
               {message.reply_count} {message.reply_count === 1 ? "reply" : "replies"}
             </span>
             {message.last_reply_at && (
-              <span className="text-slate-400 text-[11px]">
+              <span className="text-slate-500 text-[11px]">
                 · Last reply {formatMessageTime(message.last_reply_at)}
               </span>
             )}

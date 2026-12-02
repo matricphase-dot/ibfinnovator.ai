@@ -42,15 +42,15 @@ export function PostActions({
   };
 
   return (
-    <div className="absolute right-4 -top-3.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-150 z-20 flex items-center bg-slate-900 border border-slate-700/80 rounded-lg shadow-lg px-1 py-0.5 space-x-0.5">
+    <div className="absolute right-4 -top-3.5 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-150 z-20 flex items-center bg-white border border-slate-200 rounded-lg shadow-md px-1 py-0.5 space-x-0.5">
       {/* Quick reaction pills */}
-      <div className="hidden sm:flex items-center space-x-0.5 border-r border-slate-700/60 pr-1 mr-0.5">
+      <div className="hidden sm:flex items-center space-x-0.5 border-r border-slate-200 pr-1 mr-0.5">
         {QUICK_REACTIONS.map((emoji) => (
           <button
             key={emoji}
             type="button"
             onClick={() => onReact(emoji)}
-            className="p-1 text-xs hover:scale-125 transition-transform rounded hover:bg-slate-800"
+            className="p-1 text-xs hover:scale-125 transition-transform rounded hover:bg-slate-100"
             title={`React with ${emoji}`}
           >
             {emoji}
@@ -63,7 +63,7 @@ export function PostActions({
         <button
           type="button"
           onClick={() => setShowEmojiMenu(!showEmojiMenu)}
-          className="p-1.5 text-slate-400 hover:text-slate-200 hover:bg-slate-800 rounded transition-colors"
+          className="p-1.5 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded transition-colors"
           title="Add Reaction"
         >
           <Smile size={14} />
@@ -75,7 +75,7 @@ export function PostActions({
               className="fixed inset-0 z-40"
               onClick={() => setShowEmojiMenu(false)}
             />
-            <div className="absolute right-0 bottom-full mb-1 z-50 flex items-center gap-1 p-1.5 bg-slate-900 border border-slate-700 rounded-full shadow-2xl">
+            <div className="absolute right-0 bottom-full mb-1 z-50 flex items-center gap-1 p-1.5 bg-white border border-slate-200 rounded-full shadow-xl">
               {["🎉", "👀", "💯", "💡", "🙌", "✨", "❤️", "👍"].map((emoji) => (
                 <button
                   key={emoji}
@@ -84,7 +84,7 @@ export function PostActions({
                     onReact(emoji);
                     setShowEmojiMenu(false);
                   }}
-                  className="p-1.5 text-sm hover:scale-125 transition-transform rounded-full hover:bg-slate-800"
+                  className="p-1.5 text-sm hover:scale-125 transition-transform rounded-full hover:bg-slate-100"
                 >
                   {emoji}
                 </button>
@@ -99,7 +99,7 @@ export function PostActions({
         <button
           type="button"
           onClick={onReplyInThread}
-          className="p-1.5 text-slate-400 hover:text-cyan-400 hover:bg-slate-800 rounded transition-colors"
+          className="p-1.5 text-slate-500 hover:text-cyan-700 hover:bg-slate-100 rounded transition-colors"
           title="Reply in thread"
         >
           <MessageSquareReply size={14} />
@@ -111,7 +111,7 @@ export function PostActions({
         <button
           type="button"
           onClick={onCreateIssue}
-          className="p-1.5 text-slate-400 hover:text-cyan-400 hover:bg-slate-800 rounded transition-colors"
+          className="p-1.5 text-slate-500 hover:text-cyan-700 hover:bg-slate-100 rounded transition-colors"
           title="Create Plane issue from message"
         >
           <Kanban size={14} />
@@ -122,10 +122,10 @@ export function PostActions({
       <button
         type="button"
         onClick={handleCopy}
-        className="p-1.5 text-slate-400 hover:text-slate-200 hover:bg-slate-800 rounded transition-colors"
+        className="p-1.5 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded transition-colors"
         title={copied ? "Copied!" : "Copy message"}
       >
-        {copied ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
+        {copied ? <Check size={14} className="text-emerald-600" /> : <Copy size={14} />}
       </button>
 
       {/* Author actions: Edit & Delete */}
@@ -135,7 +135,7 @@ export function PostActions({
             <button
               type="button"
               onClick={onEdit}
-              className="p-1.5 text-slate-400 hover:text-slate-200 hover:bg-slate-800 rounded transition-colors"
+              className="p-1.5 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded transition-colors"
               title="Edit message"
             >
               <Pencil size={14} />
@@ -145,7 +145,7 @@ export function PostActions({
             <button
               type="button"
               onClick={onDelete}
-              className="p-1.5 text-slate-400 hover:text-red-400 hover:bg-slate-800 rounded transition-colors"
+              className="p-1.5 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded transition-colors"
               title="Delete message"
             >
               <Trash2 size={14} />

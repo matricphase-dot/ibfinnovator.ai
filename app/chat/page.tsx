@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function ChatPage() {
   return (
-    <AppShell>
+    <AppShell breadcrumbs={[{ label: "Workspace", href: "/dashboard" }, { label: "Team Chat" }]}>
       <ChatWorkspace />
     </AppShell>
   );

@@ -127,14 +127,14 @@ export function IbfTopbar({
   return (
     <header className="sticky top-0 z-30 bg-white border-b border-slate-200 select-none flex-shrink-0 shadow-xs">
       {/* 1. TOP BAR: Hamburger + Breadcrumbs + Search Trigger + New Issue */}
-      <div className="h-14 px-4 sm:px-6 flex items-center justify-between gap-4">
+      <div className="h-14 px-4 sm:px-6 flex items-center justify-between gap-3">
         {/* Left: Mobile Toggle & Breadcrumbs */}
-        <div className="flex items-center gap-2.5 min-w-0">
+        <div className="flex items-center gap-2.5 flex-1 min-w-0 overflow-hidden">
           {onToggleMobileSidebar && (
             <button
               type="button"
               onClick={onToggleMobileSidebar}
-              className="lg:hidden p-1.5 text-slate-500 hover:text-slate-900 rounded-lg hover:bg-slate-100 transition"
+              className="lg:hidden p-1.5 text-slate-500 hover:text-slate-900 rounded-lg hover:bg-slate-100 transition shrink-0"
               title="Open Navigation"
             >
               <Menu size={18} />
@@ -142,7 +142,7 @@ export function IbfTopbar({
           )}
 
           {/* Dynamic Breadcrumbs */}
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-semibold min-w-0">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-semibold min-w-0 overflow-hidden">
             {breadcrumbs ? (
               breadcrumbs.map((crumb, idx) => (
                 <React.Fragment key={crumb.label}>
@@ -150,12 +150,12 @@ export function IbfTopbar({
                   {crumb.href ? (
                     <Link
                       href={crumb.href}
-                      className="text-slate-600 hover:text-slate-900 truncate transition"
+                      className="text-slate-600 hover:text-slate-900 truncate max-w-[160px] transition"
                     >
                       {crumb.label}
                     </Link>
                   ) : (
-                    <span className="text-slate-900 font-bold truncate">{crumb.label}</span>
+                    <span className="text-slate-900 font-bold truncate max-w-[180px]">{crumb.label}</span>
                   )}
                 </React.Fragment>
               ))
@@ -163,7 +163,7 @@ export function IbfTopbar({
               <>
                 <Link
                   href="/dashboard"
-                  className="text-slate-600 hover:text-slate-900 truncate transition"
+                  className="text-slate-600 hover:text-slate-900 truncate max-w-[140px] sm:max-w-[180px] transition shrink-0"
                 >
                   {workspaceName || "Workspace"}
                 </Link>
@@ -173,11 +173,11 @@ export function IbfTopbar({
                     <ChevronRight size={12} className="text-slate-400 flex-shrink-0" />
                     <Link
                       href={projectId ? `/projects/${projectId}/board` : "/dashboard"}
-                      className="text-slate-700 hover:text-slate-900 truncate flex items-center gap-1.5 transition font-semibold"
+                      className="text-slate-700 hover:text-slate-900 min-w-0 flex items-center gap-1.5 transition font-semibold"
                     >
-                      <span className="truncate">{projectName}</span>
+                      <span className="truncate max-w-[140px] lg:max-w-[240px] xl:max-w-[340px]">{projectName}</span>
                       {projectIdentifier && (
-                        <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-100 text-slate-700 border border-slate-200">
+                        <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-slate-100 text-slate-700 border border-slate-200 shrink-0">
                           {projectIdentifier}
                         </span>
                       )}
@@ -188,7 +188,7 @@ export function IbfTopbar({
                 {activeView && (
                   <>
                     <ChevronRight size={12} className="text-slate-400 flex-shrink-0" />
-                    <span className="text-slate-900 font-bold truncate">{viewTitle}</span>
+                    <span className="text-slate-900 font-bold truncate shrink-0">{viewTitle}</span>
                   </>
                 )}
               </>
@@ -197,19 +197,19 @@ export function IbfTopbar({
         </div>
 
         {/* Center: Universal Search Mockup (Cmd+K / Ctrl+K) */}
-        <div className="hidden md:flex items-center justify-center flex-1 max-w-sm">
+        <div className="hidden md:flex items-center justify-center shrink-0 w-56 lg:w-72">
           <button
             type="button"
             onClick={onOpenCommandPalette}
-            className="w-full flex items-center justify-between px-3 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 hover:border-slate-300 rounded-xl text-xs text-slate-600 transition group"
+            className="w-full flex items-center justify-between gap-2 px-3 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 hover:border-slate-300 rounded-xl text-xs text-slate-600 transition group whitespace-nowrap"
           >
-            <div className="flex items-center gap-2">
-              <Search size={14} className="text-slate-400 group-hover:text-cyan-700 transition" />
-              <span className="text-slate-500 group-hover:text-slate-700">
+            <div className="flex items-center gap-2 min-w-0">
+              <Search size={14} className="text-slate-400 group-hover:text-cyan-700 transition shrink-0" />
+              <span className="text-slate-500 group-hover:text-slate-700 truncate">
                 Search or jump to...
               </span>
             </div>
-            <div className="flex items-center gap-1 font-mono text-[10px] bg-white border border-slate-200 px-1.5 py-0.5 rounded text-slate-500 group-hover:text-slate-700 transition shadow-xs">
+            <div className="flex items-center gap-1 font-mono text-[10px] bg-white border border-slate-200 px-1.5 py-0.5 rounded text-slate-500 group-hover:text-slate-700 transition shadow-xs shrink-0">
               <span>{isMac ? "⌘" : "Ctrl"}</span>
               <span>K</span>
             </div>

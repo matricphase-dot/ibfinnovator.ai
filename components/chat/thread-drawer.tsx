@@ -97,12 +97,12 @@ export function ThreadDrawer({
   };
 
   return (
-    <aside className="w-full md:w-[420px] lg:w-[460px] h-full flex flex-col bg-slate-950 border-l border-slate-800/80 shadow-2xl z-30 shrink-0">
+    <aside className="w-full md:w-[420px] lg:w-[460px] h-full flex flex-col bg-white border-l border-slate-200 shadow-xl z-30 shrink-0">
       {/* Thread Header */}
-      <div className="h-14 px-4 flex items-center justify-between border-b border-slate-800/80 bg-slate-900/60 backdrop-blur">
+      <div className="h-14 px-4 flex items-center justify-between border-b border-slate-200 bg-slate-50">
         <div className="flex items-center gap-2 min-w-0">
-          <MessageSquare size={16} className="text-cyan-400 shrink-0" />
-          <span className="font-semibold text-slate-100 text-sm truncate">
+          <MessageSquare size={16} className="text-cyan-700 shrink-0" />
+          <span className="font-semibold text-slate-900 text-sm truncate">
             Thread
           </span>
           <span className="text-xs text-slate-500 font-mono truncate">
@@ -112,7 +112,7 @@ export function ThreadDrawer({
         <button
           type="button"
           onClick={onClose}
-          className="p-1.5 rounded-lg text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition-colors"
+          className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition-colors"
           title="Close Thread (Esc)"
         >
           <X size={16} />
@@ -120,9 +120,9 @@ export function ThreadDrawer({
       </div>
 
       {/* Messages Stream */}
-      <div className="flex-1 overflow-y-auto px-2 py-3 space-y-3">
+      <div className="flex-1 overflow-y-auto px-2 py-3 space-y-3 bg-white">
         {/* Root Parent Message */}
-        <div className="pb-3 border-b border-slate-800/80 bg-slate-900/20 rounded-xl">
+        <div className="pb-3 border-b border-slate-200 bg-slate-50 rounded-xl">
           <MessageItem
             message={parentMessage}
             currentUserId={currentUserId}
@@ -135,16 +135,16 @@ export function ThreadDrawer({
 
         {/* Reply Count Separator */}
         <div className="flex items-center gap-2 px-3 py-1">
-          <span className="text-xs font-semibold text-slate-400">
+          <span className="text-xs font-semibold text-slate-500">
             {replies.length} {replies.length === 1 ? "reply" : "replies"}
           </span>
-          <div className="flex-1 h-[1px] bg-slate-800" />
+          <div className="flex-1 h-[1px] bg-slate-200" />
         </div>
 
         {/* Thread Replies List */}
         {loading ? (
           <div className="py-12 flex items-center justify-center">
-            <Loader2 size={24} className="animate-spin text-cyan-400" />
+            <Loader2 size={24} className="animate-spin text-cyan-600" />
           </div>
         ) : (
           <div className="space-y-1">
@@ -165,7 +165,7 @@ export function ThreadDrawer({
       </div>
 
       {/* Thread Composer Footer */}
-      <div className="p-3 border-t border-slate-800/80 bg-slate-900/40">
+      <div className="p-3 border-t border-slate-200 bg-slate-50">
         <ChatInput
           placeholder={`Reply to @${parentMessage.sender?.name || "thread"}…`}
           onSendMessage={handleSendReply}

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { requireUser } from "@/lib/supabase/server";
 import { getActiveWorkspace } from "@/lib/workspace";
 import { checkRateLimit, rateLimitResponse } from "@/lib/rate-limit";
+import { apiError } from "@/lib/api";
 import { z } from "zod";
 
 const createChannelSchema = z.object({
@@ -33,8 +34,8 @@ export async function GET(req: NextRequest) {
       );
     }
 
-    // 1. Fetch channels in workspace
-    const { data: channels, error: channelsErr } = await supabase
+    // 1. Fetch channels in workspace (auto-provision defaults if workspace has none yet)
+    let { data: channels, error: channelsErr } = await supabase
       .from("channels")
       .select(
         "id, workspace_id, name, description, is_private, created_by, created_at, updated_at",
@@ -43,6 +44,36 @@ export async function GET(req: NextRequest) {
       .order("name", { ascending: true });
 
     if (channelsErr) throw channelsErr;
+
+    if (!channels || channels.length === 0) {
+      const defaults = [
+        { name: "general", description: "General workspace discussion" },
+        { name: "announcements", description: "Team milestones and updates" },
+        { name: "projects", description: "Product building, specs, and coordination" },
+      ];
+      const { data: seeded } = await supabase
+        .from("channels")
+        .insert(
+          defaults.map((d) => ({
+            workspace_id: workspace.id,
+            name: d.name,
+            description: d.description,
+            is_private: false,
+            created_by: user.id,
+          })),
+        )
+        .select(
+          "id, workspace_id, name, description, is_private, created_by, created_at, updated_at",
+        );
+
+      if (seeded && seeded.length > 0) {
+        channels = seeded;
+        await supabase.from("channel_members").upsert(
+          seeded.map((ch) => ({ channel_id: ch.id, user_id: user.id })),
+          { onConflict: "channel_id,user_id" },
+        );
+      }
+    }
 
     // 2. Fetch user's channel memberships
     const { data: userMemberships } = await supabase
@@ -115,11 +146,8 @@ export async function GET(req: NextRequest) {
       channels: enrichedChannels,
       direct_messages: directMessages,
     });
-  } catch (err: any) {
-    return NextResponse.json(
-      { error: err.message || "Failed to load channels" },
-      { status: 500 },
-    );
+  } catch (err: unknown) {
+    return apiError(err, "GET /api/chat/channels");
   }
 }
 
@@ -195,10 +223,7 @@ export async function POST(req: NextRequest) {
       },
       { status: 201 },
     );
-  } catch (err: any) {
-    return NextResponse.json(
-      { error: err.message || "Failed to create channel" },
-      { status: 500 },
-    );
+  } catch (err: unknown) {
+    return apiError(err, "POST /api/chat/channels");
   }
 }

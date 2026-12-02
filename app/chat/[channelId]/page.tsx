@@ -15,7 +15,7 @@ export default async function ChannelChatPage({
   const { channelId } = await params;
 
   return (
-    <AppShell>
+    <AppShell breadcrumbs={[{ label: "Workspace", href: "/dashboard" }, { label: "Team Chat", href: "/chat" }]}>
       <ChatWorkspace initialChannelId={channelId} />
     </AppShell>
   );
