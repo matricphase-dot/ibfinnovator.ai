@@ -61,6 +61,7 @@ export interface IbfSidebarProps {
   userProfile?: {
     name?: string;
     email?: string;
+    username?: string | null;
     avatar_url?: string;
     role?: string;
   } | null;
@@ -310,7 +311,11 @@ export function IbfSidebar({
 
       {/* 4. BOTTOM PINNED FOOTER: User Profile Menu */}
       <div className="p-3 border-t border-slate-200 bg-slate-50">
-        <IbfUserMenu userProfile={userProfile} isCollapsed={isCollapsed} />
+        <IbfUserMenu
+          userProfile={userProfile}
+          currentWorkspaceId={currentWorkspace?.id}
+          isCollapsed={isCollapsed}
+        />
       </div>
     </aside>
   );

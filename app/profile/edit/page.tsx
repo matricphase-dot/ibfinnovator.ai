@@ -19,7 +19,7 @@ import {
   Trash2,
   Copy,
 } from "lucide-react";
-import { MARKETING_ORIGIN } from "@/lib/auth/domain";
+import { MARKETING_ORIGIN, getSigninUrl } from "@/lib/auth/domain";
 import { isSafeHttpsUrl } from "@/lib/security/url";
 
 interface BioLink {
@@ -33,6 +33,7 @@ export default function EditPortfolioPage() {
   const [saving, setSaving] = useState(false);
 
   const [role, setRole] = useState("STUDENT");
+  const [avatarUrl, setAvatarUrl] = useState("");
   const [fullName, setFullName] = useState("");
   const [username, setUsername] = useState("");
   const [headline, setHeadline] = useState("");
@@ -49,11 +50,17 @@ export default function EditPortfolioPage() {
   useEffect(() => {
     fetch("/api/profile")
       .then(async (res) => {
+        if (res.status === 401) {
+          window.location.assign(getSigninUrl("/profile/edit"));
+          return null;
+        }
         if (!res.ok) throw new Error("Failed to load profile");
         return res.json();
       })
       .then((data) => {
+        if (!data) return;
         setRole(String(data.role || "STUDENT").toUpperCase());
+        setAvatarUrl(data.avatar_url || "");
         setFullName(data.full_name || data.name || "");
         setUsername(data.username || "");
         setHeadline(data.headline || "");
@@ -62,8 +69,23 @@ export default function EditPortfolioPage() {
         setStartupStage(data.startup_stage || "");
         setEducation(data.education || data.college || "");
         setSkillsText(Array.isArray(data.skills) ? data.skills.join(", ") : "");
-        setIsPublished(data.is_published !== false);
-        setLinks(Array.isArray(data.links) ? data.links : []);
+        setIsPublished(Boolean(data.is_published));
+        const storedLinks = Array.isArray(data.links) ? data.links : [];
+        if (storedLinks.length > 0) {
+          setLinks(storedLinks);
+        } else if (Array.isArray(data.portfolio_urls)) {
+          setLinks(
+            data.portfolio_urls
+              .filter((u: unknown): u is string => typeof u === "string" && isSafeHttpsUrl(u))
+              .map((u: string) => {
+                try {
+                  return { title: new URL(u).hostname.replace(/^www\./, ""), url: u };
+                } catch {
+                  return { title: "Portfolio Link", url: u };
+                }
+              }),
+          );
+        }
       })
       .catch(() => toast.error("Could not load portfolio settings"))
       .finally(() => setLoading(false));
@@ -116,12 +138,13 @@ export default function EditPortfolioPage() {
         .filter(Boolean)
         .slice(0, 30);
 
+      const cleanName = fullName.trim();
       const res = await fetch("/api/profile", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: fullName.trim() || undefined,
-          full_name: fullName.trim() || null,
+          name: cleanName.length >= 2 ? cleanName : undefined,
+          full_name: cleanName.length >= 2 ? cleanName : null,
           username: username.trim().toLowerCase() || undefined,
           headline: headline.trim() || null,
           bio: bio.trim() || null,
@@ -133,13 +156,28 @@ export default function EditPortfolioPage() {
           is_published: isPublished,
         }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        toast.error(typeof data.error === "string" ? data.error : "Failed to save portfolio");
+        const fieldMsg =
+          data?.error?.fieldErrors && typeof data.error.fieldErrors === "object"
+            ? Object.values(data.error.fieldErrors).flat()[0]
+            : null;
+        toast.error(
+          typeof data.error === "string"
+            ? data.error
+            : typeof fieldMsg === "string"
+              ? fieldMsg
+              : "Failed to save portfolio",
+        );
         return;
       }
       if (data.username) setUsername(data.username);
-      toast.success("Public portfolio updated");
+      setIsPublished(Boolean(data.is_published));
+      toast.success(
+        data.is_published
+          ? "Portfolio saved and published live!"
+          : "Portfolio saved as private draft",
+      );
     } catch {
       toast.error("Network error saving portfolio");
     } finally {
@@ -189,14 +227,15 @@ export default function EditPortfolioPage() {
                 <Copy size={14} />
                 Copy Link
               </button>
-              <Link
+              <a
                 href={`/@${username}`}
                 target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-cyan-600 text-white text-xs font-semibold hover:bg-cyan-700"
               >
                 <Eye size={14} />
-                View Live Page
-              </Link>
+                {isPublished ? "View Live Page" : "Preview Draft"}
+              </a>
             </div>
           )}
         </div>
@@ -392,36 +431,70 @@ export default function EditPortfolioPage() {
           </form>
 
           {/* Live Preview */}
-          <div className="rounded-2xl bg-[#070b14] text-slate-100 p-6 border border-slate-800 shadow-lg">
-            <div className="flex items-center justify-between text-xs text-slate-400 pb-4 border-b border-white/10">
-              <span className="inline-flex items-center gap-1.5 font-semibold text-white">
-                <Sparkles size={13} className="text-cyan-300" />
+          <div className="rounded-2xl bg-white text-slate-900 p-6 border border-slate-200 shadow-xs">
+            <div className="flex items-center justify-between text-xs text-slate-500 pb-4 border-b border-slate-200">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-slate-900">
+                <Sparkles size={13} className="text-cyan-700" />
                 Live Preview
               </span>
-              <span className="font-mono text-[11px]">{isPublished ? "Published" : "Hidden"}</span>
+              <span
+                className={`font-mono text-[10px] px-2 py-0.5 rounded-full border font-semibold ${
+                  isPublished
+                    ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                    : "bg-amber-50 text-amber-700 border-amber-200"
+                }`}
+              >
+                {isPublished ? "Published" : "Draft"}
+              </span>
             </div>
 
             <div className="py-8 flex flex-col items-center text-center">
               <div className="relative mb-4">
-                <div className="w-16 h-16 rounded-full bg-[#101b2c] border border-cyan-300/40 grid place-items-center text-cyan-300 font-black text-lg">
-                  {(fullName || username || "IB").slice(0, 2).toUpperCase()}
+                <div className="w-16 h-16 rounded-full bg-cyan-600 border-2 border-cyan-200 overflow-hidden grid place-items-center text-white font-black text-lg">
+                  {avatarUrl ? (
+                    <img src={avatarUrl} alt={fullName || username} className="w-full h-full object-cover" />
+                  ) : (
+                    (fullName || username || "IB").slice(0, 2).toUpperCase()
+                  )}
                 </div>
-                <span className="absolute -bottom-1 -right-1 p-1 rounded-full bg-[#070b14] border border-cyan-300/40 text-cyan-300">
+                <span className="absolute -bottom-1 -right-1 p-1 rounded-full bg-white border border-cyan-200 text-cyan-700 shadow-2xs">
                   {isFounder ? <Building2 size={12} /> : <GraduationCap size={12} />}
                 </span>
               </div>
 
-              <h2 className="text-xl font-bold text-white">{fullName || "Your Name"}</h2>
-              <p className="text-xs text-cyan-300 mt-1">@{username || "username"}</p>
-              <div className="mt-2 px-3 py-1 rounded-full text-[11px] bg-white/5 border border-white/10 text-slate-300">
+              <h2 className="text-xl font-bold text-slate-900">{fullName || "Your Name"}</h2>
+              <p className="text-xs font-mono text-cyan-700 mt-1">@{username || "username"}</p>
+              <div className="mt-2 px-3 py-1 rounded-full text-[11px] bg-slate-100 border border-slate-200 text-slate-700 font-medium">
                 {isFounder ? "Founder & Operator" : "Student & Builder"}
                 {isFounder && startupName ? ` · ${startupName}` : ""}
               </div>
 
-              {(headline || bio) && (
-                <p className="text-xs text-slate-400 mt-4 max-w-sm leading-relaxed">
-                  {headline || bio}
+              {headline && (
+                <p className="text-xs font-medium text-slate-800 mt-4 max-w-sm leading-relaxed">
+                  {headline}
                 </p>
+              )}
+              {bio && (
+                <p className="text-xs text-slate-600 mt-2 max-w-sm leading-relaxed">
+                  {bio}
+                </p>
+              )}
+
+              {(startupStage || education) && (
+                <div className="w-full grid grid-cols-2 gap-2 mt-4">
+                  {startupStage && (
+                    <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-left">
+                      <span className="text-[9px] font-mono uppercase text-slate-500">Stage</span>
+                      <p className="text-[11px] font-bold text-slate-900 truncate">{startupStage}</p>
+                    </div>
+                  )}
+                  {education && (
+                    <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-left">
+                      <span className="text-[9px] font-mono uppercase text-slate-500">Education</span>
+                      <p className="text-[11px] font-bold text-slate-900 truncate">{education}</p>
+                    </div>
+                  )}
+                </div>
               )}
 
               {skillsList.length > 0 && (
@@ -429,7 +502,7 @@ export default function EditPortfolioPage() {
                   {skillsList.slice(0, 8).map((s) => (
                     <span
                       key={s}
-                      className="px-2 py-0.5 rounded text-[10px] bg-cyan-300/10 border border-cyan-300/20 text-cyan-300"
+                      className="px-2 py-0.5 rounded text-[10px] bg-cyan-50 border border-cyan-200 text-cyan-800 font-medium"
                     >
                       {s}
                     </span>
@@ -442,14 +515,14 @@ export default function EditPortfolioPage() {
                   links.map((l, idx) => (
                     <div
                       key={`${l.url}-${idx}`}
-                      className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-between text-xs font-semibold text-white"
+                      className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-xs font-semibold text-slate-900"
                     >
                       <span className="truncate">{l.title}</span>
                       <ExternalLink size={13} className="text-slate-400 shrink-0" />
                     </div>
                   ))
                 ) : (
-                  <p className="text-xs text-slate-500 border border-dashed border-white/10 rounded-xl p-4">
+                  <p className="text-xs text-slate-500 border border-dashed border-slate-300 rounded-xl p-4">
                     Add links on the left to preview your bio stack.
                   </p>
                 )}

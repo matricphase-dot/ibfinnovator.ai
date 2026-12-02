@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/supabase/server";
 import { MARKETING_ORIGIN } from "@/lib/auth/domain";
 import {
@@ -149,6 +150,11 @@ export async function PATCH(r: Request) {
     }
 
     const updatedProfile = data as { username?: string | null };
+    if (updatedProfile.username) {
+      revalidatePath(`/portfolio/${updatedProfile.username}`);
+    }
+    revalidatePath("/profile");
+    revalidatePath("/profile/edit");
     void purgePortfolioEdgeCache(updatedProfile.username);
 
     return NextResponse.json({ ...(data as object), email: user.email });

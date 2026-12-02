@@ -378,3 +378,11 @@
     transition-duration: 0.001ms !important;
   }
 }
+
+html[data-theme="warm"] body,
+html[data-theme="warm"] .bg-slate-50 {
+  background-color: #f6f4ef;
+}
+html[data-theme="warm"] .bg-white {
+  background-color: #fdfcf9;
+}

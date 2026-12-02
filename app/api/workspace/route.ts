@@ -133,6 +133,7 @@ export async function GET(req: Request) {
         id: user.id,
         email: user.email,
         name: profile?.name || user.email?.split("@")[0] || "IBF Member",
+        username: profile?.username || null,
         avatar_url: profile?.avatar_url,
         role: profile?.role || "Member",
       },
