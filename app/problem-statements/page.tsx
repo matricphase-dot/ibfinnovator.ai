@@ -135,7 +135,7 @@ function ProblemStatementsContent() {
               : "Startup Problem Statement Bank"}
           </h1>
           <p className="text-sm text-slate-600 mt-1.5 max-w-3xl">
-            Browse {TOTAL_PROBLEMS.toLocaleString()} (2.5 lakh) curated real-world industry bottlenecks across{" "}
+            Browse {TOTAL_PROBLEMS.toLocaleString()} (3 lakh) curated real-world industry bottlenecks across{" "}
             {PROBLEM_DOMAINS.length} startup sectors. Select any problem to anchor your venture or launch a project brief immediately.
           </p>
         </div>
@@ -213,7 +213,7 @@ function ProblemStatementsContent() {
             type="text"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
-            placeholder="Search 250,000 problems (e.g. cold-chain, invoice, HIPAA, or PROB-042187)…"
+            placeholder="Search 300,000 problems (e.g. cold-chain, invoice, HIPAA, or PROB-042187)…"
             className="w-full pl-10 pr-9 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500"
           />
           {searchInput && (
@@ -437,7 +437,7 @@ function ProblemStatementsContent() {
 export default function ProblemStatementsPage() {
   return (
     <AppShell showTabs={false} breadcrumbs={[{ label: "Problem Statements" }]}>
-      <Suspense fallback={<div className="p-8 text-sm text-slate-500">Loading 250,000 problem statements…</div>}>
+      <Suspense fallback={<div className="p-8 text-sm text-slate-500">Loading 300,000 problem statements…</div>}>
         <ProblemStatementsContent />
       </Suspense>
     </AppShell>

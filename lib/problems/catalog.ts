@@ -1324,12 +1324,277 @@ const DOMAIN_BLUEPRINTS: DomainBlueprint[] = [
       "simplifying large binary asset versioning for distributed art teams",
     ],
   },
+  {
+    domain: "Retail & Commerce Ops",
+    skills: ["TypeScript", "POS APIs", "Inventory AI", "Payments"],
+    personas: [
+      "multi-store specialty apparel boutiques",
+      "neighborhood pharmacy and wellness chains",
+      "local electronics and appliance dealers",
+      "kirana and independent grocery store owners",
+      "pop-up and weekend market retail brands",
+      "eyewear and optical retail franchises",
+      "hardware and building-supply store managers",
+      "bookstore and stationery chain buyers",
+      "omni-channel jewelry showroom operators",
+      "duty-free and airport kiosk retailers",
+    ],
+    bottlenecks: [
+      "shelf stockouts on fast-moving SKUs while slow stock ties up 40% cash",
+      "manual barcode sticker printing and supplier invoice entry taking 4 hours daily",
+      "in-store staff unable to locate nearby branch stock for out-of-size shoppers",
+      "shrinkage and cashier override leakage hidden in end-of-day register closes",
+      "disconnected in-store POS loyalty from WhatsApp and online repeat offers",
+      "slow manual physical stock audits requiring full weekend store closures",
+      "inaccurate vendor rebate and damaged-goods credit-note tracking",
+      "long checkout queues during weekend rush on clunky legacy desktop terminals",
+      "unoptimized store staff shift schedules mismatched to hourly footfall",
+      "manual markdown pricing guessing losing margin on seasonal clearance",
+    ],
+    contexts: [
+      "across 5–50 retail outlets operating on tight working-capital budgets",
+      "for offline-resilient tablet POS checkouts in basement or mall dead-zones",
+      "with high SKU turnover exceeding 10,000 active barcodes",
+      "during festive weekend surges where queue wait times kill conversion",
+      "where store clerks have minimal technical training and high turnover",
+      "across cash, UPI, card, and buy-online-pickup-in-store (BOPIS) flows",
+      "for franchisees balancing central brand pricing with local vendor buys",
+      "under strict GST/VAT batch-level expiry and warranty serial tracking",
+      "where suppliers still send handwritten or WhatsApp image invoices",
+      "across hybrid showroom-plus-local-delivery neighborhood commerce",
+    ],
+    outcomes: [
+      "automating supplier purchase orders from live sell-through velocity",
+      "turning supplier invoice photos into instant GRN inventory updates",
+      "enabling instant cross-branch stock transfers and endless-aisle checkout",
+      "flagging abnormal register voids and shrinkage patterns daily",
+      "converting walk-in UPI/card shoppers into automated WhatsApp repeat buyers",
+      "cutting cycle-count inventory audits from 2 days to 45 minutes via mobile scan",
+      "tracking every supplier rebate and expiry credit note automatically",
+      "matching store staff shifts directly to predicted hourly foot-traffic curves",
+      "recommending margin-optimal seasonal markdowns SKU by SKU",
+      "syncing online storefront stock with physical shelves in under 10 seconds",
+    ],
+  },
+  {
+    domain: "Construction & Architecture",
+    skills: ["TypeScript", "BIM/CAD", "Mobile Offline", "Computer Vision"],
+    personas: [
+      "commercial general-contractor site superintendents",
+      "MEP (mechanical, electrical, plumbing) subcontractors",
+      "residential architectural and interior design studios",
+      "structural safety and concrete-QA field engineers",
+      "ready-mix concrete and aggregate fleet dispatchers",
+      "quantity surveyors and BOQ cost estimators",
+      "civil infrastructure bridge and road contractors",
+      "solar and telecom tower civil erection crews",
+      "precast and modular prefab factory coordinators",
+      "safety EHS officers managing multi-contractor sites",
+    ],
+    bottlenecks: [
+      "costly rework from crews building off outdated 2D PDF blueprint revisions",
+      "untracked change orders and verbal site instructions turning into legal disputes",
+      "idle crane and concrete-pump hours waiting on delayed ready-mix deliveries",
+      "weeks spent manually measuring BOQ quantities from architectural CAD sheets",
+      "missing rebar, curing, and compaction QA sign-off photos before pours",
+      "subcontractor billing disputes over unverified percent-complete claims",
+      "delayed RFI responses between field superintendents and structural engineers",
+      "unmonitored scaffolding, trench, and harness safety compliance gaps",
+      "material theft and untracked cement/steel consumption across sub-sites",
+      "fragmented snag-list punch items tracked in blurry WhatsApp group chats",
+    ],
+    contexts: [
+      "on active multi-story concrete sites with zero cellar Wi-Fi connectivity",
+      "across 20+ specialty subcontractors sharing one compressed master schedule",
+      "under strict liquidated-damages delay penalties and RERA/OSHA audits",
+      "for mid-sized builders lacking enterprise $100k BIM software teams",
+      "across multilingual site foremen and migrant trade crews",
+      "where every concrete pour error costs $50,000+ in demolition rework",
+      "for fast-track commercial interior fit-outs with 60-day handovers",
+      "across distributed highway and pipeline linear job sites",
+      "during pre-construction tender bidding with 72-hour quote deadlines",
+      "where project owners demand weekly photographic progress proof for bank draws",
+    ],
+    outcomes: [
+      "pinning RFIs, punch items, and photo logs straight onto versioned blueprints",
+      "turning CAD/PDF drawings into structured BOQ cost takeoffs in minutes",
+      "tracking ready-mix concrete trucks and pour windows live to cut idle cranes",
+      "automating geo-tagged rebar and waterproofing QA checklists before sign-off",
+      "documenting change-order approvals on-site with instant owner sign-off",
+      "verifying subcontractor progress invoices against timestamped visual proof",
+      "flagging missing PPE and fall-hazard zones from existing site CCTV",
+      "reconciling daily steel, cement, and Diesel deliveries against BOQ budgets",
+      "cutting punch-list handover closeout time by 60% with automated snag routing",
+      "delivering weekly automated drone/360° progress-vs-schedule reports",
+    ],
+  },
+  {
+    domain: "Media & Journalism",
+    skills: ["Next.js", "Audio/Video AI", "Search/RAG", "Subscriptions"],
+    personas: [
+      "independent investigative newsrooms",
+      "local city and hyperlocal digital publishers",
+      "B2B trade-magazine editorial teams",
+      "documentary filmmakers and archival researchers",
+      "podcast networks managing 20+ weekly shows",
+      "fact-checking desks during election cycles",
+      "scientific and policy research communicators",
+      "sports beat reporters covering live matches",
+      "regional-language digital news startups",
+      "photojournalists and wire-agency contributors",
+    ],
+    bottlenecks: [
+      "weeks spent transcribing and cross-referencing 10,000-page leaked/FOIA PDFs",
+      "reader ad-blocker revenue collapse with 92% bounce on metered paywalls",
+      "synthetic deepfakes and manipulated viral clips overwhelming fact-check desks",
+      "manual multi-language translation delaying regional news coverage by hours",
+      "lost licensing royalties when news clips and photos get scraped without credit",
+      "slow manual clipping and timestamped highlight assembly for live broadcasts",
+      "audience fatigue from clickbait pushing readers away from deep reporting",
+      "unsearchable 15-year audio/video archives sitting idle on cold storage",
+      "high subscriber churn after single-story impulse sign-ups",
+      "lack of transparent source-provenance badges for trustworthy reporting",
+    ],
+    contexts: [
+      "for lean 10-person investigative teams competing with legacy conglomerates",
+      "during fast-breaking news cycles requiring verification within 15 minutes",
+      "under strict source-protection confidentiality and zero-leak security",
+      "across bilingual and vernacular audiences underserved by English press",
+      "for niche B2B trade publications monetizing high-value $500/yr readers",
+      "with multimedia storytelling combining audio, maps, and primary documents",
+      "across decentralized freelancer stringer networks filing from mobile",
+      "under tightening AI-crawler content licensing and copyright disputes",
+      "for public-interest nonprofits relying on reader memberships and grants",
+      "where trust depends on verifiable primary-source citations",
+    ],
+    outcomes: [
+      "indexing 100k+ FOIA documents into entity-linked timelines in minutes",
+      "verifying video/audio provenance and detecting deepfake splicing rapidly",
+      "converting archival footage into searchable, licensable clip libraries",
+      "personalizing reader paywall offers around topic affinity to double conversions",
+      "automating accurate regional-language newsroom translation with style guides",
+      "generating live match and hearing transcripts with speaker attribution",
+      "packaging verified primary-source citations alongside every published claim",
+      "blocking unauthorized AI scraper bots while metering licensed API access",
+      "turning long investigative series into interactive audio and newsletter briefs",
+      "cutting subscriber churn by 30% with curated weekly deep-dive digests",
+    ],
+  },
+  {
+    domain: "Sports & FitnessTech",
+    skills: ["React Native", "Computer Vision", "Wearables API", "Payments"],
+    personas: [
+      "independent boutique fitness and Pilates studios",
+      "youth cricket, football, and tennis academy coaches",
+      "marathon and endurance running club organizers",
+      "sports physical therapists and ACL rehab clinics",
+      "collegiate athletic strength-and-conditioning staffs",
+      "padel, pickleball, and turf court facility owners",
+      "combat-sports and martial-arts gym operators",
+      "amateur weekend league commissioners",
+      "online personal trainers managing 80+ remote clients",
+      "golf and biomechanical swing-analysis coaches",
+    ],
+    bottlenecks: [
+      "empty off-peak court and studio slots draining 35% of monthly facility rent",
+      "high member churn at month 2 due to zero visible progress tracking",
+      "manual WhatsApp court booking, split payments, and rainout rescheduling",
+      "expensive $20k biomechanics lab cameras inaccessible to grassroots academies",
+      "unmonitored youth athlete overtraining causing preventable ACL/shoulder injuries",
+      "hours spent manually writing repetitive weekly check-ins for online clients",
+      "messy spreadsheet tournament fixtures, player stats, and referee payouts",
+      "fragmented wearable data (Garmin, Apple, Whoop) ignored by local coaches",
+      "missed membership auto-renewal failures and awkward front-desk collections",
+      "inability for amateur athletes to build verified highlight reels for scouts",
+    ],
+    contexts: [
+      "for neighborhood turf and studio owners running on single-operator budgets",
+      "using single-smartphone camera angles on outdoor courts and pitches",
+      "across high-humidity outdoor academies with limited power and Wi-Fi",
+      "for hybrid trainers coaching clients remotely across time zones",
+      "during weekend amateur tournaments hosting 64+ teams simultaneously",
+      "where members book impulsively via mobile in under 30 seconds",
+      "across youth sports where parents expect transparent safety and progress logs",
+      "for multi-coach studios tracking trainer utilization and per-class margin",
+      "integrating cleanly with Apple Health, Garmin, and Strava APIs",
+      "where community leaderboards and partner matching drive retention",
+    ],
+    outcomes: [
+      "filling off-peak courts with dynamic pricing and automated player-level matching",
+      "analyzing bowling, swing, and running biomechanics from a single phone video",
+      "flagging acute-to-chronic workload spikes early to prevent youth injuries",
+      "automating WhatsApp/mobile booking, split-pay, and waitlist backfill",
+      "unifying Garmin/Apple wearable recovery metrics into one coach dashboard",
+      "generating automated highlight reels and verified stats from match footage",
+      "cutting online trainer check-in admin time by 70% with smart form summaries",
+      "lifting 90-day gym retention by 25% through milestone progress visuals",
+      "running seamless knockout brackets, live scores, and referee payouts",
+      "recovering failed recurring memberships automatically without front-desk friction",
+    ],
+  },
+  {
+    domain: "PetTech & Home Services",
+    skills: ["Next.js", "React Native", "Scheduling", "Payments"],
+    personas: [
+      "independent veterinary clinics and mobile vets",
+      "neighborhood pet grooming, boarding, and daycare centers",
+      "residential HVAC, plumbing, and electrical service owners",
+      "solo home-cleaning and deep-sanitization crews",
+      "landscape, pool, and lawn-care route operators",
+      "appliance-repair technician networks",
+      "dog-walking and certified pet-sitter collectives",
+      "pest-control and termite-inspection franchises",
+      "specialty pet nutrition and prescription diet brands",
+      "home-security and smart-lock installation pros",
+    ],
+    bottlenecks: [
+      "missed incoming service phone calls while techs are on ladders or with pets",
+      "inefficient technician routing wasting 90 minutes per van daily in traffic",
+      "paper vet vaccination cards and fragmented allergy/diet records across clinics",
+      "high appointment no-shows and awkward on-site cash/invoice chasing",
+      "lack of transparent live ETA and technician photo proof for busy homeowners",
+      "manual good-better-best estimate quoting stalling approvals at the doorstep",
+      "untracked recurring seasonal maintenance contracts slipping unrenewed",
+      "pet boarding anxiety when owners get zero structured daily updates",
+      "inventory stockouts on van truck parts forcing costly second return visits",
+      "difficulty verifying background checks and licensing for solo home pros",
+    ],
+    contexts: [
+      "for 2–15 van local service operators competing against national aggregators",
+      "where customers expect Uber-like live arrival tracking and instant card/UPI pay",
+      "across recurring weekly/monthly neighborhood route density",
+      "for busy dual-income pet parents willing to pay for trusted preventative care",
+      "with rugged mobile UX usable by technicians wearing gloves outdoors",
+      "across seasonal weather surges (summer AC failures, spring lawn growth)",
+      "where 60% of high-margin jobs come from missed-call text-back leads",
+      "under municipal contractor licensing, pet-vaccination, and insurance rules",
+      "for mobile vets and groomers operating out of retrofitted vans",
+      "where word-of-mouth neighborhood referrals drive lowest CAC",
+    ],
+    outcomes: [
+      "answering missed service calls via instant SMS/voice AI booking within 15 seconds",
+      "optimizing multi-van neighborhood routes to fit 2 more paid jobs per day",
+      "delivering live Uber-style tech ETA links and instant tap-to-pay invoices",
+      "presenting visual good-better-best repair quotes that boost ticket size 25%",
+      "giving pet parents structured vet records and one-tap boarding photo updates",
+      "automating seasonal HVAC, pest, and vet-booster renewal bookings",
+      "tracking truck-stock parts per van to eliminate second-trip return visits",
+      "cutting grooming/vet appointment no-shows by 50% with automated deposits",
+      "verifying technician background, license, and insurance badges automatically",
+      "turning completed jobs into verified Google/neighborhood review referrals",
+    ],
+  },
 ];
 
-// 25 domains * 10 personas * 10 bottlenecks * 10 contexts * 10 outcomes = 250,000 unique problems
+// 30 domains * 10 personas * 10 bottlenecks * 10 contexts * 10 outcomes = 300,000 (3 lakh) unique problems
 export const PROBLEMS_PER_DOMAIN = 10 * 10 * 10 * 10; // 10,000
-export const TOTAL_PROBLEMS = DOMAIN_BLUEPRINTS.length * PROBLEMS_PER_DOMAIN; // 250,000
+export const TOTAL_PROBLEMS = DOMAIN_BLUEPRINTS.length * PROBLEMS_PER_DOMAIN; // 300,000
 export const PROBLEM_DOMAINS = DOMAIN_BLUEPRINTS.map((d) => d.domain);
+
+// Coprime strides so consecutive browse cards span all 30 domains, personas, bottlenecks, contexts & outcomes
+const DOMAIN_COUNT_STRIDE = 17; // gcd(17, 30) === 1
+const PB_STRIDE = 37; // gcd(37, 100) === 1 — visits all 100 (persona, bottleneck) pairs before repeating
+const CO_STRIDE = 17; // gcd(17, 100) === 1 — visits all 100 (context, outcome) pairs per (p, b)
 
 const STAGES: ProblemDifficulty[] = ["IDEA", "MVP", "BETA"];
 
@@ -1358,7 +1623,9 @@ function buildProblem(
   const outcome = bp.outcomes[oIdx];
 
   const stage = STAGES[(pIdx + bIdx + cIdx + oIdx) % STAGES.length];
-  const title = `${bp.domain}: Fixing ${bottleneck.split(" ").slice(0, 8).join(" ")} for ${persona}`;
+  const shortPersona = capitalize(persona);
+  const shortBottleneck = bottleneck.split(" ").slice(0, 7).join(" ");
+  const title = `${shortPersona}: ${shortBottleneck}`;
   const statement = `${capitalize(persona)} face ${bottleneck} ${context}. A focused startup solution can solve this by ${outcome}.`;
 
   return {
@@ -1366,7 +1633,7 @@ function buildProblem(
     numericId,
     domain: bp.domain,
     stage,
-    title: title.length > 110 ? `${title.slice(0, 107)}...` : title,
+    title: title.length > 105 ? `${title.slice(0, 102)}...` : title,
     persona,
     bottleneck,
     context,
@@ -1458,7 +1725,7 @@ export function queryProblems(opts: ProblemQueryOptions = {}): ProblemQueryResul
         )
       : DOMAIN_BLUEPRINTS.map((_, i) => i);
 
-  // Fast unfiltered path: O(pageSize)
+  // Fast unfiltered path: O(pageSize) using bijective coprime stride so every card is distinct
   if (tokens.length === 0 && !stageFilter) {
     const total = domainIndices.length * PROBLEMS_PER_DOMAIN;
     const totalPages = Math.max(1, Math.ceil(total / pageSize));
@@ -1466,22 +1733,28 @@ export function queryProblems(opts: ProblemQueryOptions = {}): ProblemQueryResul
     const start = (page - 1) * pageSize;
     const end = Math.min(total, start + pageSize);
     const items: ProblemStatement[] = [];
-    for (let idx = start; idx < end; idx++) {
-      const dSlot = Math.floor(idx / PROBLEMS_PER_DOMAIN);
-      const dIdx = domainIndices[dSlot];
-      let rem = idx % PROBLEMS_PER_DOMAIN;
-      const pIdx = Math.floor(rem / 1000);
-      rem %= 1000;
-      const bIdx = Math.floor(rem / 100);
-      rem %= 100;
-      const cIdx = Math.floor(rem / 10);
-      const oIdx = rem % 10;
+    const isAllDomains = domainIndices.length === DOMAIN_BLUEPRINTS.length;
+
+    for (let slot = start; slot < end; slot++) {
+      const dSlot = slot % domainIndices.length;
+      const withinDomain = Math.floor(slot / domainIndices.length);
+      const dIdx = isAllDomains
+        ? (dSlot * DOMAIN_COUNT_STRIDE + 3) % DOMAIN_BLUEPRINTS.length
+        : domainIndices[dSlot];
+      const j = (withinDomain + dSlot * 31) % 100;
+      const k = (Math.floor(withinDomain / 100) + dSlot * 13) % 100;
+      const pb = (j * PB_STRIDE + 19) % 100;
+      const co = (k * CO_STRIDE + j * 73 + 7) % 100;
+      const pIdx = Math.floor(pb / 10);
+      const bIdx = pb % 10;
+      const cIdx = Math.floor(co / 10);
+      const oIdx = co % 10;
       items.push(buildProblem(dIdx, pIdx, bIdx, cIdx, oIdx));
     }
     return { items, total, page, pageSize, totalPages };
   }
 
-  // Bitmask search path across selected domains (~1ms worst-case across 250,000 items)
+  // Bitmask search path with coprime axis strides so filtered results also stay diverse
   const startOffset = (requestedPage - 1) * pageSize;
   const endOffset = startOffset + pageSize;
   let total = 0;
@@ -1498,7 +1771,6 @@ export function queryProblems(opts: ProblemQueryOptions = {}): ProblemQueryResul
     const cMasks = tokens.length > 0 ? buildTokenMasks(bp.contexts, tokens) : null;
     const oMasks = tokens.length > 0 ? buildTokenMasks(bp.outcomes, tokens) : null;
 
-    // Quick domain-level upper-bound check: if union of all axis masks can't cover targetMask, skip 10,000 items in O(1)
     if (tokens.length > 0) {
       let union = dMask;
       for (let i = 0; i < 10; i++) {
@@ -1507,13 +1779,17 @@ export function queryProblems(opts: ProblemQueryOptions = {}): ProblemQueryResul
       if ((union & targetMask) !== targetMask) continue;
     }
 
-    for (let p = 0; p < 10; p++) {
+    for (let pi = 0; pi < 10; pi++) {
+      const p = (pi * 3 + dIdx) % 10;
       const m1 = dMask | (pMasks ? pMasks[p] : 0);
-      for (let b = 0; b < 10; b++) {
+      for (let bi = 0; bi < 10; bi++) {
+        const b = (bi * 7 + pi) % 10;
         const m2 = m1 | (bMasks ? bMasks[b] : 0);
-        for (let c = 0; c < 10; c++) {
+        for (let ci = 0; ci < 10; ci++) {
+          const c = (ci * 3 + bi) % 10;
           const m3 = m2 | (cMasks ? cMasks[c] : 0);
-          for (let o = 0; o < 10; o++) {
+          for (let oi = 0; oi < 10; oi++) {
+            const o = (oi * 9 + ci) % 10;
             if (tokens.length > 0) {
               const m4 = m3 | oMasks![o];
               if ((m4 & targetMask) !== targetMask) continue;
