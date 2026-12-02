@@ -34,7 +34,7 @@ export interface IbfUserMenuProps {
   isCollapsed?: boolean;
 }
 
-type ThemeMode = "light" | "warm";
+type ThemeMode = "light" | "warm" | "dark";
 
 export function IbfUserMenu({
   userProfile,
@@ -58,7 +58,7 @@ export function IbfUserMenu({
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem("ibf_theme");
-      if (saved === "warm" || saved === "light") {
+      if (saved === "warm" || saved === "light" || saved === "dark") {
         setTheme(saved);
         document.documentElement.dataset.theme = saved;
       }
@@ -104,8 +104,7 @@ export function IbfUserMenu({
     }
   }
 
-  function handleToggleTheme() {
-    const next: ThemeMode = theme === "light" ? "warm" : "light";
+  function handleSelectTheme(next: ThemeMode) {
     setTheme(next);
     document.documentElement.dataset.theme = next;
     try {
@@ -113,7 +112,9 @@ export function IbfUserMenu({
     } catch {
       // Ignore storage errors
     }
-    toast.success(next === "warm" ? "Switched to Warm Paper" : "Switched to Light Crisp");
+    const label =
+      next === "dark" ? "Dark Mode" : next === "warm" ? "Warm Paper" : "Light Crisp";
+    toast.success(`Switched to ${label}`);
   }
 
   async function handleInviteSubmit(e: React.FormEvent) {
@@ -266,23 +267,43 @@ export function IbfUserMenu({
               Invite Team Members
             </button>
 
-            <button
-              type="button"
-              onClick={handleToggleTheme}
-              className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition"
-            >
-              <span className="flex items-center gap-2.5">
-                {theme === "light" ? (
-                  <Sun size={14} className="text-slate-500" />
-                ) : (
-                  <Moon size={14} className="text-amber-600" />
-                )}
-                Theme
-              </span>
-              <span className="text-[10px] font-mono text-cyan-800 bg-cyan-50 px-2 py-0.5 rounded-full border border-cyan-200">
-                {theme === "light" ? "Light Crisp" : "Warm Paper"}
-              </span>
-            </button>
+            <div className="px-3 py-2 rounded-lg text-xs font-semibold text-slate-700">
+              <div className="flex items-center justify-between mb-1.5">
+                <span className="flex items-center gap-2">
+                  {theme === "dark" ? (
+                    <Moon size={14} className="text-cyan-600" />
+                  ) : (
+                    <Sun size={14} className={theme === "warm" ? "text-amber-600" : "text-slate-500"} />
+                  )}
+                  Theme
+                </span>
+                <span className="text-[10px] font-mono text-cyan-800 bg-cyan-50 px-1.5 py-0.5 rounded border border-cyan-200">
+                  {theme === "dark" ? "Dark" : theme === "warm" ? "Warm" : "Light"}
+                </span>
+              </div>
+              <div className="grid grid-cols-3 gap-1 p-0.5 bg-slate-100 border border-slate-200 rounded-lg">
+                {(
+                  [
+                    { id: "light", label: "Light" },
+                    { id: "warm", label: "Warm" },
+                    { id: "dark", label: "Dark" },
+                  ] as const
+                ).map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => handleSelectTheme(opt.id)}
+                    className={`py-1 rounded-md text-[11px] font-semibold transition ${
+                      theme === opt.id
+                        ? "bg-white text-cyan-700 border border-cyan-200 shadow-2xs"
+                        : "text-slate-600 hover:text-slate-900"
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
 
           <div className="mt-1 pt-1 border-t border-slate-100">

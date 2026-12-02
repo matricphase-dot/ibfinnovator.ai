@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { Toaster } from "react-hot-toast";
 import { Analytics } from "@vercel/analytics/next";
 import ServiceWorkerRegistration from "@/components/ServiceWorkerRegistration";
+import ThemeSync from "@/components/ThemeSync";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://innovators-global.com"),
@@ -30,6 +31,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
+        <ThemeSync />
         {children}
         <Toaster position="bottom-right" />
         <ServiceWorkerRegistration />
