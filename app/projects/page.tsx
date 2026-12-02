@@ -19,19 +19,19 @@ export default function Projects() {
     return () => clearTimeout(t);
   }, [q]);
   return (
-    <>
+    <div className="min-h-screen bg-slate-50 text-slate-900">
       <NavBar />
-      <div className="bg-[#0d1322] text-white py-14 border-b border-white/[.06]">
+      <div className="bg-white py-12 border-b border-slate-200">
         <div className="max-w-6xl mx-auto px-6">
           <div className="flex flex-col md:flex-row md:items-end gap-6">
             <div>
-              <p className="text-cyan-300 font-bold text-[10px] tracking-[.2em]">
+              <p className="text-cyan-700 font-mono font-bold text-[11px] tracking-[.18em] uppercase">
                 LIVE PROJECT DIRECTORY
               </p>
-              <h1 className="text-4xl font-black mt-3">
+              <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mt-2">
                 Find something worth building.
               </h1>
-              <p className="text-slate-400 mt-3">
+              <p className="text-slate-600 mt-2 text-sm sm:text-base">
                 Explore real projects published by the IBF founder community.
               </p>
             </div>
@@ -42,13 +42,13 @@ export default function Projects() {
           </div>
           <label className="relative block max-w-2xl mt-7">
             <Search
-              className="absolute left-4 top-4 text-slate-500"
-              size={20}
+              className="absolute left-4 top-3.5 text-slate-400"
+              size={18}
             />
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              className="field py-4 pl-12"
+              className="field py-3 pl-11"
               placeholder="Search by project, domain, or skill…"
             />
           </label>
@@ -56,12 +56,12 @@ export default function Projects() {
       </div>
       <main className="max-w-6xl mx-auto px-6 py-10">
         <div className="flex items-center mb-7">
-          <p className="text-sm text-slate-500">
-            <b className="text-white">{items.length}</b> open projects
+          <p className="text-sm text-slate-600">
+            <b className="text-slate-900">{items.length}</b> open projects
           </p>
           <a
             href="/projects/new"
-            className="ml-auto text-xs text-cyan-300 font-bold flex gap-1"
+            className="ml-auto text-xs text-cyan-700 hover:text-cyan-800 font-bold flex items-center gap-1"
           >
             <Plus size={14} />
             Founder? Publish a project
@@ -69,7 +69,7 @@ export default function Projects() {
         </div>
         {loading ? (
           <div className="py-32 grid place-items-center">
-            <Loader2 className="animate-spin text-cyan-300" />
+            <Loader2 className="animate-spin text-cyan-600" />
           </div>
         ) : items.length ? (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -86,7 +86,7 @@ export default function Projects() {
                   skills: x.required_skills || [],
                   founder: x.founder?.name || "IBF Founder",
                   initials: (x.title || "IB").slice(0, 2),
-                  color: "#00f5d4",
+                  color: "#0891b2",
                   commit: x.commitment_hours
                     ? `${x.commitment_hours} hrs/wk`
                     : "Flexible",
@@ -96,12 +96,12 @@ export default function Projects() {
             ))}
           </div>
         ) : (
-          <div className="py-24 border border-dashed border-white/10 rounded-2xl text-center">
-            <FolderKanban size={40} className="mx-auto text-slate-600" />
-            <h2 className="text-xl font-bold mt-4">
+          <div className="py-24 bg-white border border-dashed border-slate-300 rounded-2xl text-center">
+            <FolderKanban size={40} className="mx-auto text-slate-400" />
+            <h2 className="text-xl font-bold text-slate-900 mt-4">
               Be the first to publish a project
             </h2>
-            <p className="text-sm text-slate-500 mt-2">
+            <p className="text-sm text-slate-600 mt-2">
               Describe what you are building and the skills you need.
             </p>
             <a href="/projects/new" className="btn btn-primary mt-6">
@@ -111,6 +111,6 @@ export default function Projects() {
           </div>
         )}
       </main>
-    </>
+    </div>
   );
 }

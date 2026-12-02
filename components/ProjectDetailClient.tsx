@@ -102,28 +102,28 @@ export default function Detail() {
   }
   if (loading)
     return (
-      <>
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <NavBar />
         <div className="min-h-[70vh] grid place-items-center">
-          <Loader2 className="animate-spin text-cyan-300" />
+          <Loader2 className="animate-spin text-cyan-600" />
         </div>
-      </>
+      </div>
     );
   if (error || !p)
     return (
-      <>
+      <div className="min-h-screen bg-slate-50 text-slate-900">
         <NavBar />
-        <div className="min-h-[70vh] grid place-items-center text-center">
+        <div className="min-h-[70vh] grid place-items-center text-center px-6">
           <div>
-            <BriefcaseBusiness className="mx-auto text-slate-600" size={44} />
-            <h1 className="text-2xl font-black mt-4">Project not found</h1>
-            <p className="text-slate-500 mt-2">{error}</p>
+            <BriefcaseBusiness className="mx-auto text-slate-400" size={44} />
+            <h1 className="text-2xl font-bold text-slate-900 mt-4">Project not found</h1>
+            <p className="text-slate-600 mt-2">{error}</p>
             <Link href="/projects" className="btn btn-primary mt-6">
               Return to projects
             </Link>
           </div>
         </div>
-      </>
+      </div>
     );
   const createdRaw = p.created_at ? new Date(p.created_at) : null;
   const createdLabel =
@@ -135,13 +135,13 @@ export default function Detail() {
     (c) => c.project_id === id && c.status === "ACCEPTED",
   );
   return (
-    <>
+    <div className="min-h-screen bg-slate-50 text-slate-900">
       <NavBar />
       <main className="max-w-6xl mx-auto px-6 py-9">
         <div className="flex items-center">
           <Link
             href="/projects"
-            className="text-sm text-slate-500 hover:text-cyan-300 flex items-center gap-2"
+            className="text-sm font-medium text-slate-600 hover:text-cyan-700 flex items-center gap-2"
           >
             <ArrowLeft size={15} />
             All projects
@@ -152,33 +152,35 @@ export default function Detail() {
           </button>
         </div>
         <div className="grid lg:grid-cols-[1fr_340px] gap-8 mt-7">
-          <article className="bg-white border border-slate-200 rounded-3xl p-7 md:p-9">
+          <article className="bg-white border border-slate-200 rounded-2xl p-7 md:p-9 shadow-2xs">
             <div className="flex items-start">
-              <span className="w-16 h-16 shrink-0 rounded-2xl bg-cyan-300 text-slate-950 grid place-items-center font-black text-xl">
+              <span className="w-16 h-16 shrink-0 rounded-2xl bg-cyan-50 border border-cyan-200 text-cyan-700 grid place-items-center font-bold text-xl">
                 {p.title.slice(0, 2).toUpperCase()}
               </span>
-              <div className="ml-5">
+              <div className="ml-5 min-w-0">
                 <div className="flex flex-wrap gap-2">
-                  <span className="pill bg-emerald-50 text-emerald-700">
+                  <span className="pill bg-emerald-50 text-emerald-700 border-emerald-200">
                     {p.status}
                   </span>
-                  <span className="pill bg-slate-100">{p.stage || "IDEA"}</span>
+                  <span className="pill bg-slate-100 text-slate-700 border-slate-200">
+                    {p.stage || "IDEA"}
+                  </span>
                   {p.engagement_type && (
-                    <span className="pill bg-slate-100">
+                    <span className="pill bg-slate-100 text-slate-700 border-slate-200">
                       {p.engagement_type}
                     </span>
                   )}
                 </div>
-                <h1 className="text-3xl md:text-4xl font-black mt-3 text-white">
+                <h1 className="text-2xl sm:text-3xl font-bold tracking-tight mt-3 text-slate-900 break-words">
                   {p.title}
                 </h1>
-                <p className="text-sm text-slate-500 mt-2">
+                <p className="text-sm text-slate-500 mt-1.5">
                   {p.domain || "Startup"} · Published{" "}
                   {createdLabel}
                 </p>
               </div>
             </div>
-            <hr className="my-8 border-slate-100" />
+            <hr className="my-8 border-slate-200" />
             <Section title="What we’re building" text={p.description} />
             {p.problem_statement && (
               <Section title="The problem" text={p.problem_statement} />
@@ -186,17 +188,17 @@ export default function Detail() {
             {p.solution_overview && (
               <Section title="Our solution" text={p.solution_overview} />
             )}
-            <h2 className="font-extrabold text-lg mt-8">
+            <h2 className="font-bold text-lg text-slate-900 mt-8">
               Skills we’re looking for
             </h2>
             <div className="flex flex-wrap gap-2 mt-3">
               {p.required_skills?.map((x: string) => (
-                <span key={x} className="pill bg-violet-50 text-violet-700">
+                <span key={x} className="pill bg-violet-50 text-violet-700 border-violet-200">
                   {x}
                 </span>
               ))}
             </div>
-            <h2 className="font-extrabold text-lg mt-8">Project files</h2>
+            <h2 className="font-bold text-lg text-slate-900 mt-8">Project files</h2>
             <AttachmentPreview attachments={p.attachments} />
             {isOwner && me?.id && (
               <div className="mt-3">
@@ -211,7 +213,7 @@ export default function Detail() {
                 />
               </div>
             )}
-            <h2 className="font-extrabold text-lg mt-8">Project milestones</h2>
+            <h2 className="font-bold text-lg text-slate-900 mt-8">Project milestones</h2>
             {p.milestones?.length ? (
               p.milestones.map((x: any) => (
                 <div className="flex gap-3 mt-4" key={x.id}>
@@ -237,13 +239,13 @@ export default function Detail() {
             )}
           </article>
           <aside>
-            <div className="sticky top-24 bg-white border border-slate-200 rounded-2xl p-6">
-              <span className="pill bg-emerald-50 text-emerald-700">
+            <div className="sticky top-24 bg-white border border-slate-200 rounded-2xl p-6 shadow-2xs">
+              <span className="pill bg-emerald-50 text-emerald-700 border-emerald-200">
                 <Sparkles size={13} />
                 Open for collaboration
               </span>
-              <h3 className="font-extrabold mt-5">Project commitment</h3>
-              <div className="space-y-4 my-5 py-5 border-y border-slate-100 text-sm">
+              <h3 className="font-bold text-slate-900 mt-5">Project commitment</h3>
+              <div className="space-y-4 my-5 py-5 border-y border-slate-200 text-sm text-slate-700">
                 <p className="flex gap-2">
                   <Clock size={17} className="text-slate-400" />
                   {p.commitment_hours
@@ -262,36 +264,36 @@ export default function Detail() {
                 </p>
               </div>
               {isOwner ? (
-                <div className="p-3 rounded-xl border border-cyan-300/15 bg-cyan-300/[.05] text-center">
-                  <Link
+                <div className="p-3 rounded-xl border border-cyan-200 bg-cyan-50/70 text-center">
+                  <a
                     href={`/projects/${id}/board`}
-                    className="btn btn-primary w-full mt-3 flex items-center justify-center gap-2"
+                    className="btn btn-primary w-full flex items-center justify-center gap-2"
                   >
                     Open PM Board
-                  </Link>
-                  <Link
+                  </a>
+                  <a
                     href="/dashboard"
                     className="btn btn-secondary w-full mt-2"
                   >
                     Manage from dashboard
-                  </Link>
+                  </a>
                   {!hasAccepted && (
-                    <p className="text-[10px] text-slate-500 mt-2">
+                    <p className="text-[11px] text-slate-500 mt-2">
                       No accepted collaborators yet
                     </p>
                   )}
                 </div>
               ) : hasAccepted ? (
-                <div className="p-3 rounded-xl border border-cyan-300/15 bg-cyan-300/[.05] text-center space-y-2">
-                  <span className="pill bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs">
+                <div className="p-3 rounded-xl border border-cyan-200 bg-cyan-50/70 text-center space-y-2">
+                  <span className="pill bg-emerald-50 text-emerald-700 border-emerald-200 text-xs">
                     Team Member
                   </span>
-                  <Link
+                  <a
                     href={`/projects/${id}/board`}
                     className="btn btn-primary w-full mt-2 flex items-center justify-center gap-2"
                   >
                     Open PM Board
-                  </Link>
+                  </a>
                 </div>
               ) : (
                 <div className="space-y-2">
@@ -313,8 +315,8 @@ export default function Detail() {
                 <Bookmark size={16} />
                 {busy === "bookmark" ? "Saving…" : "Save project"}
               </button>
-              <div className="flex items-center mt-6 pt-5 border-t border-white/[.07]">
-                <span className="w-10 h-10 rounded-full bg-cyan-300/10 text-cyan-300 grid place-items-center font-bold">
+              <div className="flex items-center mt-6 pt-5 border-t border-slate-200">
+                <span className="w-10 h-10 rounded-full bg-cyan-50 border border-cyan-200 text-cyan-700 grid place-items-center font-bold">
                   {p.founder?.name
                     ?.split(" ")
                     .map((x: string) => x[0])
@@ -322,7 +324,7 @@ export default function Detail() {
                     .slice(0, 2)
                     .toUpperCase() || "IB"}
                 </span>
-                <p className="ml-3 text-sm">
+                <p className="ml-3 text-sm text-slate-900">
                   <b>{p.founder?.name || "IBF Founder"}</b>
                   <br />
                   <span className="text-xs text-slate-500">
@@ -334,14 +336,14 @@ export default function Detail() {
           </aside>
         </div>
       </main>
-    </>
+    </div>
   );
 }
 function Section({ title, text }: { title: string; text: string }) {
   return (
     <section className="mt-8 first:mt-0">
-      <h2 className="font-extrabold text-lg">{title}</h2>
-      <p className="text-slate-400 leading-7 mt-3 whitespace-pre-wrap">
+      <h2 className="font-bold text-lg text-slate-900">{title}</h2>
+      <p className="text-slate-600 leading-7 mt-2.5 whitespace-pre-wrap">
         {text}
       </p>
     </section>
