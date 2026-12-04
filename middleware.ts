@@ -68,6 +68,7 @@ const PROTECTED_PREFIXES = [
   "/dashboard",
   "/founder",
   "/profile",
+  "/pitch-deck",
   "/settings",
   "/chat",
   "/team",
@@ -145,12 +146,14 @@ export default async function middleware(req: NextRequest) {
 
   const { pathname, search } = req.nextUrl;
 
-  // 1. Handle /@username rewrite to /portfolio/[username] (runs before static check so usernames with dots work)
+  // 1. Handle /@username and /@username/deck rewrites (runs before static check so usernames with dots work)
   if (pathname.startsWith("/@")) {
-    const username = pathname.slice(2).split("/")[0];
+    const rest = pathname.slice(2);
+    const [username, sub] = rest.split("/");
     if (username) {
       const url = req.nextUrl.clone();
-      url.pathname = `/portfolio/${username}`;
+      url.pathname =
+        sub === "deck" ? `/portfolio/${username}/deck` : `/portfolio/${username}`;
       return NextResponse.rewrite(url);
     }
   }

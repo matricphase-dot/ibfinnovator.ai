@@ -53,15 +53,19 @@ export default function SignInPage() {
     } catch {}
 
     let active = true;
-    getSupabaseBrowser()
-      .auth.getUser()
-      .then(async ({ data: { user } }) => {
-        if (!active || !user) return;
-        const destination =
-          getExplicitNext() || (await resolveSignedInDestination(user.id));
-        if (active) window.location.assign(destination);
-      })
-      .catch(() => {});
+    try {
+      getSupabaseBrowser()
+        .auth.getUser()
+        .then(async ({ data: { user } }) => {
+          if (!active || !user) return;
+          const destination =
+            getExplicitNext() || (await resolveSignedInDestination(user.id));
+          if (active) window.location.assign(destination);
+        })
+        .catch(() => {});
+    } catch {
+      // Missing public Supabase env vars in local dev — surface on action submit
+    }
     return () => {
       active = false;
     };

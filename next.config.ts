@@ -1,12 +1,14 @@
 import type { NextConfig } from "next";
 import { withSentryConfig } from "@sentry/nextjs/config";
 
+const isDev = process.env.NODE_ENV !== "production";
+
 // ROOT (Supabase-only): no Clerk script/frame sources. OAuth happens on
 // Supabase + provider domains via top-level redirect (no inline gadgets).
-// unsafe-eval removed; isolation headers added; API gets private no-store.
+// unsafe-eval removed in production; allowed in dev for Next.js HMR/React Refresh.
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://static.cloudflareinsights.com",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://challenges.cloudflare.com https://static.cloudflareinsights.com`,
   "connect-src 'self' https://innovators-global.com https://*.innovators-global.com https://*.supabase.co wss://*.supabase.co https://*.ingest.sentry.io https://*.ingest.us.sentry.io https://*.sentry.io https://cloudflareinsights.com",
   "img-src 'self' data: blob: https://*.supabase.co https://images.unsplash.com https://*.googleusercontent.com https://media.licdn.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
@@ -17,15 +19,19 @@ const csp = [
   "base-uri 'self'",
   "form-action 'self' https://innovators-global.com https://*.innovators-global.com",
   "frame-ancestors 'none'",
-  "upgrade-insecure-requests",
+  ...(isDev ? [] : ["upgrade-insecure-requests"]),
 ].join("; ");
 
 const pageSecurityHeaders = [
   { key: "Content-Security-Policy", value: csp },
-  {
-    key: "Strict-Transport-Security",
-    value: "max-age=63072000; includeSubDomains; preload",
-  },
+  ...(isDev
+    ? []
+    : [
+        {
+          key: "Strict-Transport-Security",
+          value: "max-age=63072000; includeSubDomains; preload",
+        },
+      ]),
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },

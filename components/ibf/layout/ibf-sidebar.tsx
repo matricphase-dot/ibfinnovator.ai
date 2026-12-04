@@ -20,6 +20,7 @@ import {
   UserCircle2,
   BriefcaseBusiness,
   Compass,
+  Presentation,
   Settings,
 } from "lucide-react";
 import { MARKETING_ORIGIN } from "@/lib/auth/domain";
@@ -208,6 +209,14 @@ export function IbfSidebar({
           href: "/profile/edit",
           icon: BriefcaseBusiness,
           isActive: isPathActive("/profile/edit"),
+          external: false,
+        },
+        {
+          id: "pitch-deck",
+          label: "Pitch Deck Builder",
+          href: "/pitch-deck",
+          icon: Presentation,
+          isActive: isPathActive("/pitch-deck"),
           external: false,
         },
         {

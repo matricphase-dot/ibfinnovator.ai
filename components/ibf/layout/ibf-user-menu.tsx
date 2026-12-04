@@ -16,6 +16,7 @@ import {
   X,
   Loader2,
   Send,
+  Presentation,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import { getSupabaseBrowser } from "@/lib/supabase/browser";
@@ -229,20 +230,44 @@ export function IbfUserMenu({
               Customize Portfolio
             </Link>
 
+            <Link
+              href="/pitch-deck"
+              onClick={() => setIsOpen(false)}
+              className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition"
+            >
+              <Presentation size={14} className="text-slate-500" />
+              Pitch Deck Builder
+            </Link>
+
             {username && (
-              <a
-                href={`/@${username}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setIsOpen(false)}
-                className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition"
-              >
-                <span className="flex items-center gap-2.5">
-                  <ExternalLink size={14} className="text-slate-500" />
-                  View Portfolio
-                </span>
-                <span className="text-[10px] font-mono text-cyan-700">/@{username}</span>
-              </a>
+              <>
+                <a
+                  href={`/@${username}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsOpen(false)}
+                  className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <ExternalLink size={14} className="text-slate-500" />
+                    View Portfolio
+                  </span>
+                  <span className="text-[10px] font-mono text-cyan-700">/@{username}</span>
+                </a>
+                <a
+                  href={`/@${username}/deck`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsOpen(false)}
+                  className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <Presentation size={14} className="text-slate-500" />
+                    View Pitch Deck
+                  </span>
+                  <span className="text-[10px] font-mono text-cyan-700">/deck</span>
+                </a>
+              </>
             )}
 
             <Link

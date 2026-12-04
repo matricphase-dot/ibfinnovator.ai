@@ -6,6 +6,7 @@ import {
   safeHttpsUrlNullableSchema,
   safeHttpsUrlSchema,
 } from "@/lib/security/url";
+import { linksPayloadSchema } from "@/lib/portfolio";
 import { z } from "zod";
 
 const usernameSchema = z
@@ -19,12 +20,6 @@ const usernameSchema = z
     "Username may contain only lowercase letters, numbers, and underscores",
   );
 
-const portfolioLinkSchema = z.object({
-  title: z.string().trim().min(1).max(80),
-  url: safeHttpsUrlSchema(),
-  icon: z.string().trim().max(40).optional(),
-});
-
 const update = z.object({
   name: z.string().min(2).optional(),
   full_name: z.string().trim().min(2).max(120).nullable().optional(),
@@ -36,7 +31,7 @@ const update = z.object({
   skills: z.array(z.string()).max(30).optional(),
   interests: z.array(z.string()).max(30).optional(),
   portfolio_urls: z.array(safeHttpsUrlSchema()).max(20).optional(),
-  links: z.array(portfolioLinkSchema).max(20).optional(),
+  links: linksPayloadSchema.optional(),
   availability: z.string().nullable().optional(),
   engagement_preferences: z.array(z.string()).optional(),
   company: z.string().nullable().optional(),
@@ -69,7 +64,10 @@ async function purgePortfolioEdgeCache(username: string | null | undefined) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          files: [`${MARKETING_ORIGIN}/@${username}`],
+          files: [
+            `${MARKETING_ORIGIN}/@${username}`,
+            `${MARKETING_ORIGIN}/@${username}/deck`,
+          ],
         }),
       },
     );
@@ -152,9 +150,11 @@ export async function PATCH(r: Request) {
     const updatedProfile = data as { username?: string | null };
     if (updatedProfile.username) {
       revalidatePath(`/portfolio/${updatedProfile.username}`);
+      revalidatePath(`/portfolio/${updatedProfile.username}/deck`);
     }
     revalidatePath("/profile");
     revalidatePath("/profile/edit");
+    revalidatePath("/pitch-deck");
     void purgePortfolioEdgeCache(updatedProfile.username);
 
     return NextResponse.json({ ...(data as object), email: user.email });

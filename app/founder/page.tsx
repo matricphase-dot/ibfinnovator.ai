@@ -13,6 +13,7 @@ import {
   Kanban,
   Loader2,
   Plus,
+  Presentation,
   Sparkles,
   Users,
   X,
@@ -150,6 +151,13 @@ export default function FounderPage() {
             >
               <Kanban size={15} />
               Plane workspace
+            </Link>
+            <Link
+              href="/pitch-deck"
+              className="px-4 py-2.5 rounded-xl border border-slate-200 hover:border-cyan-300 text-slate-700 text-xs font-bold inline-flex items-center gap-2 transition"
+            >
+              <Presentation size={15} />
+              Pitch Deck Builder
             </Link>
             <Link
               href="/analytics"
