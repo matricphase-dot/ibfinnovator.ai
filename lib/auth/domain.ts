@@ -80,13 +80,17 @@ export function extractExplicitNext(raw: string | null | undefined): string | nu
   return sanitizeNext(t);
 }
 
-export const REFERRAL_ADMIN_EMAIL = "aadityamehra289@gmail.com";
+export const REFERRAL_ADMIN_EMAILS = [
+  "aadityamehra289@gmail.com",
+  "siddeshnwagh01@gmail.com",
+] as const;
+
+export const REFERRAL_ADMIN_EMAIL = REFERRAL_ADMIN_EMAILS[0];
 
 export function isReferralAdminEmail(email?: string | null): boolean {
-  return (
-    typeof email === "string" &&
-    email.trim().toLowerCase() === REFERRAL_ADMIN_EMAIL
-  );
+  if (typeof email !== "string") return false;
+  const normalized = email.trim().toLowerCase();
+  return (REFERRAL_ADMIN_EMAILS as readonly string[]).includes(normalized);
 }
 
 export const REFERRAL_CODE_REGEX = /^[A-Z0-9_-]{3,32}$/;

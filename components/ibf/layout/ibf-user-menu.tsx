@@ -17,10 +17,15 @@ import {
   Loader2,
   Send,
   Presentation,
+  Ticket,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import { getSupabaseBrowser } from "@/lib/supabase/browser";
-import { DEFAULT_SIGNIN_URL, MARKETING_ORIGIN } from "@/lib/auth/domain";
+import {
+  DEFAULT_SIGNIN_URL,
+  isReferralAdminEmail,
+  MARKETING_ORIGIN,
+} from "@/lib/auth/domain";
 
 export interface IbfUserMenuProps {
   userProfile?: {
@@ -238,6 +243,20 @@ export function IbfUserMenu({
               <Presentation size={14} className="text-slate-500" />
               Pitch Deck Builder
             </Link>
+
+            {isReferralAdminEmail(userProfile?.email) && (
+              <Link
+                href="/admin/referrals"
+                onClick={() => setIsOpen(false)}
+                className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold text-cyan-800 bg-cyan-50/70 hover:bg-cyan-100/70 transition"
+              >
+                <span className="flex items-center gap-2.5">
+                  <Ticket size={14} className="text-cyan-700" />
+                  Referral Tracker
+                </span>
+                <span className="text-[10px] font-mono text-cyan-700">Admin</span>
+              </Link>
+            )}
 
             {username && (
               <>

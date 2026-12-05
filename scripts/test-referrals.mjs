@@ -110,6 +110,8 @@ assert.ok(
 
 assert.strictEqual(isReferralAdminEmail("aadityamehra289@gmail.com"), true);
 assert.strictEqual(isReferralAdminEmail("AadityaMehra289@gmail.com"), true);
+assert.strictEqual(isReferralAdminEmail("siddeshnwagh01@gmail.com"), true);
+assert.strictEqual(isReferralAdminEmail("SiddeshNWagh01@gmail.com"), true);
 assert.strictEqual(isReferralAdminEmail("someone@gmail.com"), false);
 assert.strictEqual(isReferralAdminEmail(null), false);
 console.log("  ✓ Admin route, middleware, SSR gate, rate-limit, and RLS hardening verified");

@@ -36,12 +36,15 @@ export async function requireSuperAdmin(path = "unknown"): Promise<AdminCheck> {
 
   const { data: profile } = await supabaseAdmin
     .from("profiles")
-    .select("id, role")
+    .select("id, role, suspended")
     .eq("id", user.id)
     .maybeSingle();
 
-  if (profile?.role === "SUPER_ADMIN") {
-    const ok: AdminCheck = { profileId: profile.id, isAdmin: true };
+  const isEmailAdmin =
+    isReferralAdminEmail(user.email) && Boolean(user.email_confirmed_at);
+
+  if (!profile?.suspended && (profile?.role === "SUPER_ADMIN" || isEmailAdmin)) {
+    const ok: AdminCheck = { profileId: profile?.id ?? user.id, isAdmin: true };
     await auditAdminCheck({ ...ok, path });
     return ok;
   }
