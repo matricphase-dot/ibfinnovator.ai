@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useCallback, useState, useEffect, useRef } from "react";
 import { X, MessageSquare, Loader2 } from "lucide-react";
 import { MessageItem, type MessageData } from "@/components/chat/post/message-item";
 import { ChatInput } from "@/components/chat/chat-input";
@@ -29,7 +29,7 @@ export function ThreadDrawer({
   const bottomRef = useRef<HTMLDivElement>(null);
 
   // Load thread replies
-  const loadReplies = async () => {
+  const loadReplies = useCallback(async () => {
     try {
       const res = await fetch(`/api/chat/threads/${parentMessage.id}`);
       if (res.ok) {
@@ -41,12 +41,12 @@ export function ThreadDrawer({
     } finally {
       setLoading(false);
     }
-  };
+  }, [parentMessage.id]);
 
   useEffect(() => {
     setLoading(true);
     void loadReplies();
-  }, [parentMessage.id]);
+  }, [loadReplies]);
 
   // Scroll to bottom on new replies
   useEffect(() => {

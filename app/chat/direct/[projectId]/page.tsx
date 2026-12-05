@@ -3,7 +3,7 @@ import AppShell from "@/components/AppShell";
 import { ArrowLeft, Loader2, Paperclip, Send, X } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import FileUploader, { type UploadedFile } from "@/components/FileUploader";
 import AttachmentPreview from "@/components/AttachmentPreview";
 import MessageActions from "@/components/MessageActions";
@@ -25,7 +25,7 @@ export default function DirectChat() {
     typingTimer = useRef<any>(null);
   const loadSeq = useRef(0);
   const loadAbort = useRef<AbortController | null>(null);
-  async function load() {
+  const load = useCallback(async () => {
     const seq = ++loadSeq.current;
     loadAbort.current?.abort();
     const ctrl = new AbortController();
@@ -50,7 +50,7 @@ export default function DirectChat() {
     } finally {
       if (seq === loadSeq.current) setLoading(false);
     }
-  }
+  }, [projectId]);
   useEffect(() => {
     fetch("/api/profile")
       .then((r) => (r.ok ? r.json() : null))
@@ -105,7 +105,7 @@ export default function DirectChat() {
       loadAbort.current?.abort();
       if (supabase && channel) void supabase.removeChannel(channel).catch(() => {});
     };
-  }, [projectId, me?.id, me?.name]);
+  }, [projectId, me?.id, me?.name, load]);
   useEffect(() => {
     const node = bottom.current;
     if (node && typeof node.scrollIntoView === "function")

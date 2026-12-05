@@ -2,7 +2,7 @@
 import AppShell from "@/components/AppShell";
 import { Loader2, Plus, Send, Users } from "lucide-react";
 import { useParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import FileUploader, { type UploadedFile } from "@/components/FileUploader";
 import AttachmentPreview from "@/components/AttachmentPreview";
@@ -21,7 +21,7 @@ export default function Team() {
     [task, setTask] = useState(""),
     presence = useRef<any>(null),
     typingTimer = useRef<any>(null);
-  async function load() {
+  const load = useCallback(async () => {
     try {
       const r = await fetch(`/api/team/${projectId}`, { cache: "no-store" });
       const x = await r.json().catch(() => ({}));
@@ -47,12 +47,12 @@ export default function Team() {
     } finally {
       setLoading(false);
     }
-  }
+  }, [projectId]);
   useEffect(() => {
     load();
     const t = setInterval(load, 5000);
     return () => clearInterval(t);
-  }, [projectId]);
+  }, [load]);
   useEffect(() => {
     fetch("/api/profile")
       .then((r) => (r.ok ? r.json() : null))
@@ -95,7 +95,7 @@ export default function Team() {
       clearTimeout(typingTimer.current);
       if (supabase && c) void supabase.removeChannel(c);
     };
-  }, [d?.room?.id, me?.id]);
+  }, [d?.room?.id, me?.id, load]);
   async function message() {
     if (!text.trim()) return;
     const r = await fetch("/api/team/messages", {

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useCallback, useState, useEffect, useMemo } from "react";
 import { Module } from "@/types/database.types";
 import { ModuleModal } from "./module-modal";
 import { ModuleCard } from "./module-card";
@@ -49,7 +49,7 @@ export function ModulesView({
   const [selectedModuleId, setSelectedModuleId] = useState<string | null>(null);
   const [refreshTrigger, setRefreshTrigger] = useState(0);
 
-  async function loadModules() {
+  const loadModules = useCallback(async () => {
     setLoading(true);
     try {
       const res = await fetch(`/api/projects/${projectId}/modules`);
@@ -61,11 +61,11 @@ export function ModulesView({
     } finally {
       setLoading(false);
     }
-  }
+  }, [projectId]);
 
   useEffect(() => {
     if (projectId) loadModules();
-  }, [projectId]);
+  }, [projectId, loadModules]);
 
   // Handle open Drawer
   function handleOpenDrawer(moduleId: string) {

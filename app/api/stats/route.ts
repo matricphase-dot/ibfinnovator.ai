@@ -27,7 +27,6 @@ export async function GET() {
     );
   } catch (e) {
     Sentry.captureException(e, { tags: { api: "stats" } });
-    // eslint-disable-next-line no-console
     console.error("[stats:error]", e);
     return NextResponse.json(
       { error: "Stats temporarily unavailable" },

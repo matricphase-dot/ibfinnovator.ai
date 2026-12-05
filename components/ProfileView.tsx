@@ -9,7 +9,7 @@ import {
   UserRound,
 } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 export default function ProfileView({
   userId,
   own = false,
@@ -20,7 +20,7 @@ export default function ProfileView({
   const [p, setP] = useState<any>(null),
     [me, setMe] = useState<any>(null),
     [loading, setLoading] = useState(true);
-  async function load() {
+  const load = useCallback(async () => {
     setLoading(true);
     try {
       const current = await fetch("/api/profile").then((r) =>
@@ -37,10 +37,10 @@ export default function ProfileView({
     } finally {
       setLoading(false);
     }
-  }
+  }, [userId, own]);
   useEffect(() => {
     load();
-  }, [userId, own]);
+  }, [load]);
   if (loading)
     return (
       <AppShell>

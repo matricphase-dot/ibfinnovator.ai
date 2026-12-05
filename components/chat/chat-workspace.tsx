@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useCallback, useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -102,7 +102,7 @@ export function ChatWorkspace({
   }, []);
 
   // 2. Load Channels & Direct Messages
-  const loadChannels = async (wsId?: string) => {
+  const loadChannels = useCallback(async (wsId?: string) => {
     try {
       const qs = wsId && wsId !== "default" ? `?workspace_id=${encodeURIComponent(wsId)}` : "";
       const res = await fetch(`/api/chat/channels${qs}`);
@@ -139,12 +139,12 @@ export function ChatWorkspace({
     } finally {
       setLoadingChannels(false);
     }
-  };
+  }, [activeChannelId]);
 
   useEffect(() => {
     if (workspaceLoading) return;
     void loadChannels(currentWorkspace?.id);
-  }, [workspaceLoading, currentWorkspace?.id]);
+  }, [workspaceLoading, currentWorkspace?.id, loadChannels]);
 
   // 3. Load Active Channel Details & Messages
   const loadMessages = async (channelId: string) => {

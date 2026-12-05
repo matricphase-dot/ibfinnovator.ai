@@ -50,7 +50,6 @@ export function apiError(e: unknown, context?: string): NextResponse {
     } catch {
       // never throw from error path
     }
-    // eslint-disable-next-line no-console
     console.error(`[api:error${context ? `:${context}` : ""}]`, e);
   }
   return NextResponse.json({ error: message }, { status });
