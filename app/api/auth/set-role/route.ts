@@ -10,11 +10,14 @@ export async function POST(req: Request) {
       .safeParse(await req.json().catch(() => null));
     if (!parsed.success)
       return NextResponse.json({ error: "Invalid role" }, { status: 400 });
+    // Postgres user_role enum and set_onboarding_role() support FOUNDER | STUDENT;
+    // Startup Team (EMPLOYEE) maps onto the builder/collaborator STUDENT role.
+    const dbRole = parsed.data.role === "FOUNDER" ? "FOUNDER" : "STUDENT";
     const { error } = await supabase.rpc("set_onboarding_role", {
-      p_role: parsed.data.role,
+      p_role: dbRole,
     });
     if (error) throw error;
-    return NextResponse.json({ ok: true, profileId: user.id });
+    return NextResponse.json({ ok: true, profileId: user.id, role: dbRole });
   } catch (e: any) {
     const message = e.message || "Unable to set role";
     return NextResponse.json(
