@@ -1,10 +1,42 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { CheckCircle2, Loader2, Mail } from "lucide-react";
+import { useEffect, useState } from "react";
+import { CheckCircle2, Loader2, Mail, Tag, X } from "lucide-react";
 import { getSupabaseBrowser } from "@/lib/supabase/browser";
-import { IS_PROD, APP_ORIGIN, buildAuthCallbackUrl } from "@/lib/auth/domain";
+import {
+  IS_PROD,
+  APP_ORIGIN,
+  buildAuthCallbackUrl,
+  getSharedCookieOptions,
+  REFERRAL_COOKIE_NAME,
+} from "@/lib/auth/domain";
+
+function readCookie(name: string): string {
+  try {
+    const prefix = `${name}=`;
+    const item = document.cookie
+      .split("; ")
+      .find((row) => row.startsWith(prefix));
+    return item ? decodeURIComponent(item.slice(prefix.length)) : "";
+  } catch {
+    return "";
+  }
+}
+
+function persistReferralCookie(code: string) {
+  const clean = code.trim().toUpperCase();
+  const opts = getSharedCookieOptions();
+  const parts = [
+    `${REFERRAL_COOKIE_NAME}=${encodeURIComponent(clean)}`,
+    `path=${opts.path}`,
+    clean ? "max-age=3600" : "max-age=0",
+    `samesite=${opts.sameSite}`,
+  ];
+  if (opts.domain) parts.push(`domain=${opts.domain}`);
+  if (opts.secure) parts.push("secure");
+  document.cookie = parts.join("; ");
+}
 
 /**
  * ROOT (Supabase-only): email signup (verification link) + Google + LinkedIn (OIDC).
@@ -17,16 +49,88 @@ export default function SignUpPage() {
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
   const [submittedEmail, setSubmittedEmail] = useState("");
+  const [referralCode, setReferralCode] = useState("");
+  const [referralCheck, setReferralCheck] = useState<{
+    checking: boolean;
+    valid?: boolean;
+    label?: string;
+    reason?: string;
+  }>({ checking: false });
+
+  async function validateCode(raw: string) {
+    const clean = raw.trim().toUpperCase();
+    if (!clean) {
+      setReferralCheck({ checking: false });
+      persistReferralCookie("");
+      return null;
+    }
+    setReferralCheck({ checking: true });
+    try {
+      const res = await fetch(
+        `/api/referrals/validate?code=${encodeURIComponent(clean)}`,
+        { cache: "no-store" },
+      );
+      const data = await res.json().catch(() => ({}));
+      if (data?.valid) {
+        setReferralCheck({
+          checking: false,
+          valid: true,
+          label: data.label,
+        });
+        persistReferralCookie(clean);
+        return clean;
+      }
+      setReferralCheck({
+        checking: false,
+        valid: false,
+        reason: data?.reason || "Invalid referral code",
+      });
+      return null;
+    } catch {
+      setReferralCheck({ checking: false });
+      return null;
+    }
+  }
+
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const fromUrl = params.get("ref") || params.get("referral");
+      const initial = (fromUrl || readCookie(REFERRAL_COOKIE_NAME) || "")
+        .trim()
+        .toUpperCase();
+      if (initial) {
+        setReferralCode(initial);
+        void validateCode(initial);
+      }
+    } catch {
+      // Ignore URL parse error
+    }
+  }, []);
 
   async function oauth(provider: "google" | "linkedin_oidc") {
     setLoading(provider === "google" ? "google" : "linkedin");
     setError("");
     const roleTarget = IS_PROD ? `${APP_ORIGIN}/auth/choose-role` : "/auth/choose-role";
     try {
+      const cleanRef = referralCode.trim().toUpperCase();
+      let activeRef: string | null = null;
+      if (cleanRef) {
+        activeRef = await validateCode(cleanRef);
+        if (!activeRef) {
+          setError("Please fix or clear the referral code before continuing.");
+          setLoading(null);
+          return;
+        }
+      }
       const { data, error } = await getSupabaseBrowser().auth.signInWithOAuth({
         provider,
         options: {
-          redirectTo: buildAuthCallbackUrl(window.location.origin, roleTarget),
+          redirectTo: buildAuthCallbackUrl(
+            window.location.origin,
+            roleTarget,
+            activeRef,
+          ),
         },
       });
       if (error) throw error;
@@ -50,16 +154,41 @@ export default function SignUpPage() {
     setSubmittedEmail(emailVal);
     const roleTarget = IS_PROD ? `${APP_ORIGIN}/auth/choose-role` : "/auth/choose-role";
     try {
+      const cleanRef = referralCode.trim().toUpperCase();
+      let activeRef: string | null = null;
+      if (cleanRef) {
+        activeRef = await validateCode(cleanRef);
+        if (!activeRef) {
+          setError("Please fix or clear the referral code before continuing.");
+          setLoading(null);
+          return;
+        }
+      }
       const { data, error } = await getSupabaseBrowser().auth.signUp({
         email: emailVal,
         password: passwordVal,
         options: {
-          data: { name: nameVal },
-          emailRedirectTo: buildAuthCallbackUrl(window.location.origin, roleTarget),
+          data: {
+            name: nameVal,
+            ...(activeRef ? { referral_code: activeRef } : {}),
+          },
+          emailRedirectTo: buildAuthCallbackUrl(
+            window.location.origin,
+            roleTarget,
+            activeRef,
+          ),
         },
       });
       if (error) throw error;
       if (data?.session) {
+        if (activeRef) {
+          await fetch("/api/referrals/claim", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ code: activeRef, method: "email" }),
+          }).catch(() => {});
+          persistReferralCookie("");
+        }
         window.location.assign(roleTarget);
       } else {
         setSent(true);
@@ -217,6 +346,63 @@ export default function SignUpPage() {
                     placeholder="At least 8 characters"
                     className="field mt-1.5"
                   />
+                </div>
+
+                <div>
+                  <div className="flex items-center justify-between">
+                    <label htmlFor="signup-referral" className="block text-xs font-mono font-medium tracking-wide uppercase text-[var(--ink)]">
+                      Referral code <span className="text-[var(--muted)] lowercase font-normal">(optional)</span>
+                    </label>
+                    {referralCode && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setReferralCode("");
+                          setReferralCheck({ checking: false });
+                          persistReferralCookie("");
+                        }}
+                        className="inline-flex items-center gap-0.5 text-[11px] text-[var(--muted)] hover:text-[var(--ink)]"
+                      >
+                        <X size={11} /> Clear
+                      </button>
+                    )}
+                  </div>
+                  <div className="relative mt-1.5">
+                    <input
+                      id="signup-referral"
+                      name="referral_code"
+                      value={referralCode}
+                      onChange={(e) => {
+                        const val = e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+                        setReferralCode(val);
+                        if (!val) {
+                          setReferralCheck({ checking: false });
+                          persistReferralCookie("");
+                        } else {
+                          setReferralCheck({ checking: false });
+                        }
+                      }}
+                      onBlur={() => {
+                        if (referralCode.trim()) void validateCode(referralCode);
+                      }}
+                      maxLength={32}
+                      placeholder="e.g. SPRING26"
+                      className="field font-mono uppercase tracking-wider pr-8"
+                    />
+                    <Tag size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--muted)] pointer-events-none" />
+                  </div>
+                  {referralCheck.checking && (
+                    <p className="text-[11px] text-[var(--muted)] mt-1">Checking referral code…</p>
+                  )}
+                  {!referralCheck.checking && referralCheck.valid && (
+                    <p className="text-[11px] text-[#2F5D46] mt-1 flex items-center gap-1 font-medium">
+                      <CheckCircle2 size={12} />
+                      Applied{referralCheck.label ? `: ${referralCheck.label}` : ""}
+                    </p>
+                  )}
+                  {!referralCheck.checking && referralCheck.valid === false && referralCheck.reason && (
+                    <p className="text-[11px] text-[#9C3826] mt-1">{referralCheck.reason}</p>
+                  )}
                 </div>
 
                 {error && (

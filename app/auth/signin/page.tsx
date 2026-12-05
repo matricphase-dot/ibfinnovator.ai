@@ -45,11 +45,15 @@ function persistNextCookie(nextTarget: string | null) {
 export default function SignInPage() {
   const [loading, setLoading] = useState<"email" | "google" | "linkedin" | null>(null);
   const [error, setError] = useState("");
+  const [referralRef, setReferralRef] = useState("");
 
   useEffect(() => {
     try {
-      const err = new URLSearchParams(window.location.search).get("error");
+      const params = new URLSearchParams(window.location.search);
+      const err = params.get("error");
       if (err) setError(decodeURIComponent(err));
+      const ref = params.get("ref") || params.get("referral");
+      if (ref) setReferralRef(ref.trim().toUpperCase());
     } catch {}
 
     let active = true;
@@ -300,7 +304,10 @@ export default function SignInPage() {
 
         <p className="text-center text-sm text-[var(--muted)] mt-6">
           Don&apos;t have an account yet?{" "}
-          <Link href="/auth/signup" className="text-[var(--accent)] font-medium hover:underline">
+          <Link
+            href={referralRef ? `/auth/signup?ref=${encodeURIComponent(referralRef)}` : "/auth/signup"}
+            className="text-[var(--accent)] font-medium hover:underline"
+          >
             Create an account
           </Link>
         </p>

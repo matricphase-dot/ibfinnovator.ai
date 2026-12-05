@@ -80,6 +80,25 @@ export function extractExplicitNext(raw: string | null | undefined): string | nu
   return sanitizeNext(t);
 }
 
+export const REFERRAL_ADMIN_EMAIL = "aadityamehra289@gmail.com";
+
+export function isReferralAdminEmail(email?: string | null): boolean {
+  return (
+    typeof email === "string" &&
+    email.trim().toLowerCase() === REFERRAL_ADMIN_EMAIL
+  );
+}
+
+export const REFERRAL_CODE_REGEX = /^[A-Z0-9_-]{3,32}$/;
+export const REFERRAL_COOKIE_NAME = "ibf_referral_code";
+
+export function normalizeReferralCode(raw: unknown): string | null {
+  if (typeof raw !== "string") return null;
+  const cleaned = raw.trim().toUpperCase();
+  if (!cleaned || !REFERRAL_CODE_REGEX.test(cleaned)) return null;
+  return cleaned;
+}
+
 /**
  * Builds the canonical OAuth / email verification callback URL.
  * Uses MARKETING_ORIGIN on production domains (including www/app) so redirectTo
@@ -88,6 +107,7 @@ export function extractExplicitNext(raw: string | null | undefined): string | nu
 export function buildAuthCallbackUrl(
   browserOrigin: string,
   nextTarget?: string | null,
+  referralCode?: string | null,
 ): string {
   let base = browserOrigin;
   try {
@@ -108,6 +128,10 @@ export function buildAuthCallbackUrl(
   const explicitNext = extractExplicitNext(nextTarget);
   if (explicitNext) {
     callbackUrl.searchParams.set("next", explicitNext);
+  }
+  const cleanRef = normalizeReferralCode(referralCode);
+  if (cleanRef) {
+    callbackUrl.searchParams.set("ref", cleanRef);
   }
   return callbackUrl.toString();
 }

@@ -9,6 +9,7 @@ import {
   getDefaultHomeForRole,
   extractExplicitNext,
   getSharedCookieOptions,
+  isReferralAdminEmail,
 } from "@/lib/auth/domain";
 
 function rejectCrossSiteMutation(req: NextRequest): NextResponse | null {
@@ -65,6 +66,7 @@ function rejectCrossSiteMutation(req: NextRequest): NextResponse | null {
 }
 
 const PROTECTED_PREFIXES = [
+  "/admin",
   "/dashboard",
   "/founder",
   "/profile",
@@ -196,6 +198,7 @@ export default async function middleware(req: NextRequest) {
   // Initialize Supabase client to check session
   let response = NextResponse.next({ request: req });
   let userId: string | null = null;
+  let userEmail: string | null = null;
   let supabase: ReturnType<typeof createServerClient> | null = null;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -224,8 +227,10 @@ export default async function middleware(req: NextRequest) {
         data: { user },
       } = await supabase.auth.getUser();
       userId = user?.id ?? null;
+      userEmail = user?.email ?? null;
     } catch {
       userId = null;
+      userEmail = null;
     }
   }
 
@@ -284,6 +289,10 @@ export default async function middleware(req: NextRequest) {
     }
 
     // Authenticated on app domain:
+    // Restrict /admin/* exclusively to the authorized referral admin email
+    if ((pathname === "/admin" || pathname.startsWith("/admin/")) && !isReferralAdminEmail(userEmail)) {
+      return createRedirect(await getRoleDestination());
+    }
     // If hitting root "/" or auth pages on app -> route by role (/founder vs /dashboard)
     if (pathname === "/" || pathname === "/auth/signin" || pathname === "/auth/signup") {
       return createRedirect(await getRoleDestination());
@@ -342,6 +351,9 @@ export default async function middleware(req: NextRequest) {
       redirect.pathname = "/auth/signin";
       redirect.searchParams.set("next", `${pathname}${search}`);
       return createRedirect(redirect);
+    }
+    if ((pathname === "/admin" || pathname.startsWith("/admin/")) && !isReferralAdminEmail(userEmail)) {
+      return createRedirect(new URL(await getRoleDestination(), req.url));
     }
     return touchPresenceCookie(response, req);
   }

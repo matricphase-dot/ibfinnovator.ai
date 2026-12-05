@@ -11,6 +11,7 @@ import {
   APP_ORIGIN,
   MARKETING_ORIGIN,
 } from "@/lib/auth/domain";
+import { claimReferralCodeForUser, REFERRAL_COOKIE_NAME } from "@/lib/referrals";
 
 function getRequestOrigin(request: Request, url: URL): string {
   const rawHost =
@@ -63,6 +64,11 @@ export async function GET(request: Request) {
   const response = NextResponse.redirect(new URL(next, requestOrigin));
   if (store.has("ibf_auth_next")) {
     response.cookies.set("ibf_auth_next", "", { ...sharedCookieOpts, maxAge: 0 });
+  }
+  const rawReferral =
+    url.searchParams.get("ref") ?? store.get(REFERRAL_COOKIE_NAME)?.value ?? null;
+  if (store.has(REFERRAL_COOKIE_NAME)) {
+    response.cookies.set(REFERRAL_COOKIE_NAME, "", { ...sharedCookieOpts, maxAge: 0 });
   }
 
   const supabase = createServerClient(
@@ -127,9 +133,24 @@ export async function GET(request: Request) {
 
       const { data: profile } = await supabase
         .from("profiles")
-        .select("role, onboarding_completed")
+        .select("role, onboarding_completed, created_at")
         .eq("id", user.id)
         .maybeSingle();
+
+      // Attribute optional referral code only for new signups that haven't completed onboarding
+      const effectiveRef = rawReferral || (user.user_metadata?.referral_code as string | undefined);
+      if (effectiveRef && (!profile || !profile.onboarding_completed)) {
+        const provider = String(
+          user.app_metadata?.provider ||
+            user.identities?.[0]?.provider ||
+            "email",
+        );
+        await claimReferralCodeForUser({
+          userId: user.id,
+          rawCode: effectiveRef,
+          signupMethod: provider,
+        });
+      }
 
       // If newly created user has not completed onboarding, route them to role selection.
       // Otherwise route Founder -> /founder and Student -> /dashboard when no explicit ?next= was requested.

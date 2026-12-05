@@ -22,8 +22,9 @@ import {
   Compass,
   Presentation,
   Settings,
+  Ticket,
 } from "lucide-react";
-import { MARKETING_ORIGIN } from "@/lib/auth/domain";
+import { isReferralAdminEmail, MARKETING_ORIGIN } from "@/lib/auth/domain";
 import { IbfWorkspaceSwitcher } from "./ibf-workspace-switcher";
 import { IbfProjectTree } from "./ibf-project-tree";
 import { IbfUserMenu } from "./ibf-user-menu";
@@ -85,6 +86,7 @@ export function IbfSidebar({
   const pathname = usePathname();
   const isFounder =
     userProfile?.role === "FOUNDER" || userProfile?.role === "SUPER_ADMIN";
+  const isReferralAdmin = isReferralAdminEmail(userProfile?.email);
 
   const isPathActive = (href: string) =>
     pathname === href || (href !== "/dashboard" && pathname.startsWith(`${href}/`));
@@ -101,6 +103,18 @@ export function IbfSidebar({
                 href: "/founder",
                 icon: Sparkles,
                 isActive: isPathActive("/founder"),
+                external: false,
+              },
+            ]
+          : []),
+        ...(isReferralAdmin
+          ? [
+              {
+                id: "admin-referrals",
+                label: "Referral Tracker",
+                href: "/admin/referrals",
+                icon: Ticket,
+                isActive: isPathActive("/admin/referrals"),
                 external: false,
               },
             ]
