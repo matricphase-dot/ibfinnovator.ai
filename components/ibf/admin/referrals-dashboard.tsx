@@ -230,6 +230,16 @@ export function ReferralsDashboard() {
     return [...codes].sort((a, b) => b.uses_count - a.uses_count)[0];
   }, [codes]);
 
+  const onboardedByCode = useMemo(() => {
+    const map: Record<string, number> = {};
+    for (const s of signups) {
+      if (s.user?.onboarding_completed) {
+        map[s.code] = (map[s.code] || 0) + 1;
+      }
+    }
+    return map;
+  }, [signups]);
+
   function exportCsv() {
     const headers = [
       "Referral Code",
@@ -491,6 +501,7 @@ export function ReferralsDashboard() {
                         <th className="px-4 py-3">Code</th>
                         <th className="px-4 py-3">Campaign / Partner</th>
                         <th className="px-4 py-3">Sign-Ups</th>
+                        <th className="px-4 py-3">Onboarded</th>
                         <th className="px-4 py-3">Status</th>
                         <th className="px-4 py-3 text-right">Actions</th>
                       </tr>
@@ -521,6 +532,9 @@ export function ReferralsDashboard() {
                             <td className="px-4 py-3 font-mono font-semibold text-slate-900">
                               {row.uses_count}
                               {row.max_uses ? ` / ${row.max_uses}` : ""}
+                            </td>
+                            <td className="px-4 py-3 font-mono text-slate-700">
+                              {onboardedByCode[row.code] || 0}
                             </td>
                             <td className="px-4 py-3">
                               <span

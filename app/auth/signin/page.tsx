@@ -13,6 +13,7 @@ import {
   IS_PROD,
   APP_ORIGIN,
   getDefaultHomeForRole,
+  REFERRAL_COOKIE_NAME,
 } from "@/lib/auth/domain";
 
 function getExplicitNext(): string | null {
@@ -53,7 +54,20 @@ export default function SignInPage() {
       const err = params.get("error");
       if (err) setError(decodeURIComponent(err));
       const ref = params.get("ref") || params.get("referral");
-      if (ref) setReferralRef(ref.trim().toUpperCase());
+      if (ref) {
+        const clean = ref.trim().toUpperCase();
+        setReferralRef(clean);
+        const opts = getSharedCookieOptions();
+        const parts = [
+          `${REFERRAL_COOKIE_NAME}=${encodeURIComponent(clean)}`,
+          `path=${opts.path}`,
+          "max-age=3600",
+          `samesite=${opts.sameSite}`,
+        ];
+        if (opts.domain) parts.push(`domain=${opts.domain}`);
+        if (opts.secure) parts.push("secure");
+        document.cookie = parts.join("; ");
+      }
     } catch {}
 
     let active = true;
@@ -84,7 +98,11 @@ export default function SignInPage() {
       const { data, error } = await getSupabaseBrowser().auth.signInWithOAuth({
         provider,
         options: {
-          redirectTo: buildAuthCallbackUrl(window.location.origin, explicitNext),
+          redirectTo: buildAuthCallbackUrl(
+            window.location.origin,
+            explicitNext,
+            referralRef || null,
+          ),
         },
       });
       if (error) throw error;

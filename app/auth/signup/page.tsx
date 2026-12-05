@@ -247,7 +247,64 @@ export default function SignUpPage() {
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-2 gap-3 mt-6">
+              <div className="mt-6 p-3.5 rounded-[2px] border border-[var(--hairline)] bg-[var(--base)]/70">
+                <div className="flex items-center justify-between">
+                  <label htmlFor="signup-referral" className="block text-[11px] font-mono font-medium tracking-wide uppercase text-[var(--ink)]">
+                    Referral code <span className="text-[var(--muted)] lowercase font-normal">(optional)</span>
+                  </label>
+                  {referralCode && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setReferralCode("");
+                        setReferralCheck({ checking: false });
+                        persistReferralCookie("");
+                      }}
+                      className="inline-flex items-center gap-0.5 text-[11px] text-[var(--muted)] hover:text-[var(--ink)]"
+                    >
+                      <X size={11} /> Clear
+                    </button>
+                  )}
+                </div>
+                <div className="relative mt-1.5">
+                  <input
+                    id="signup-referral"
+                    name="referral_code"
+                    value={referralCode}
+                    onChange={(e) => {
+                      const val = e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+                      setReferralCode(val);
+                      if (!val) {
+                        setReferralCheck({ checking: false });
+                        persistReferralCookie("");
+                      } else {
+                        setReferralCheck({ checking: false });
+                      }
+                    }}
+                    onBlur={() => {
+                      if (referralCode.trim()) void validateCode(referralCode);
+                    }}
+                    maxLength={32}
+                    placeholder="Have an invite/referral code? e.g. IITBOMBAY"
+                    className="field font-mono uppercase tracking-wider pr-8 text-xs"
+                  />
+                  <Tag size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--muted)] pointer-events-none" />
+                </div>
+                {referralCheck.checking && (
+                  <p className="text-[11px] text-[var(--muted)] mt-1">Checking referral code…</p>
+                )}
+                {!referralCheck.checking && referralCheck.valid && (
+                  <p className="text-[11px] text-[#2F5D46] mt-1 flex items-center gap-1 font-medium">
+                    <CheckCircle2 size={12} />
+                    Applied{referralCheck.label ? `: ${referralCheck.label}` : ""}
+                  </p>
+                )}
+                {!referralCheck.checking && referralCheck.valid === false && referralCheck.reason && (
+                  <p className="text-[11px] text-[#9C3826] mt-1">{referralCheck.reason}</p>
+                )}
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 mt-4">
                 <button
                   type="button"
                   onClick={() => oauth("google")}
@@ -346,63 +403,6 @@ export default function SignUpPage() {
                     placeholder="At least 8 characters"
                     className="field mt-1.5"
                   />
-                </div>
-
-                <div>
-                  <div className="flex items-center justify-between">
-                    <label htmlFor="signup-referral" className="block text-xs font-mono font-medium tracking-wide uppercase text-[var(--ink)]">
-                      Referral code <span className="text-[var(--muted)] lowercase font-normal">(optional)</span>
-                    </label>
-                    {referralCode && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setReferralCode("");
-                          setReferralCheck({ checking: false });
-                          persistReferralCookie("");
-                        }}
-                        className="inline-flex items-center gap-0.5 text-[11px] text-[var(--muted)] hover:text-[var(--ink)]"
-                      >
-                        <X size={11} /> Clear
-                      </button>
-                    )}
-                  </div>
-                  <div className="relative mt-1.5">
-                    <input
-                      id="signup-referral"
-                      name="referral_code"
-                      value={referralCode}
-                      onChange={(e) => {
-                        const val = e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g, "");
-                        setReferralCode(val);
-                        if (!val) {
-                          setReferralCheck({ checking: false });
-                          persistReferralCookie("");
-                        } else {
-                          setReferralCheck({ checking: false });
-                        }
-                      }}
-                      onBlur={() => {
-                        if (referralCode.trim()) void validateCode(referralCode);
-                      }}
-                      maxLength={32}
-                      placeholder="e.g. SPRING26"
-                      className="field font-mono uppercase tracking-wider pr-8"
-                    />
-                    <Tag size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--muted)] pointer-events-none" />
-                  </div>
-                  {referralCheck.checking && (
-                    <p className="text-[11px] text-[var(--muted)] mt-1">Checking referral code…</p>
-                  )}
-                  {!referralCheck.checking && referralCheck.valid && (
-                    <p className="text-[11px] text-[#2F5D46] mt-1 flex items-center gap-1 font-medium">
-                      <CheckCircle2 size={12} />
-                      Applied{referralCheck.label ? `: ${referralCheck.label}` : ""}
-                    </p>
-                  )}
-                  {!referralCheck.checking && referralCheck.valid === false && referralCheck.reason && (
-                    <p className="text-[11px] text-[#9C3826] mt-1">{referralCheck.reason}</p>
-                  )}
                 </div>
 
                 {error && (

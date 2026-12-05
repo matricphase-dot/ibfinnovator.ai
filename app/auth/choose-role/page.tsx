@@ -1,20 +1,89 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { Rocket, GraduationCap, Loader2 } from "lucide-react";
+import { useEffect, useState } from "react";
+import { CheckCircle2, Rocket, GraduationCap, Loader2, Tag } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 export default function ChooseRolePage() {
   const [role, setRole] = useState<"FOUNDER" | "STUDENT" | "EMPLOYEE" | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [referralCode, setReferralCode] = useState("");
+  const [claimedCode, setClaimedCode] = useState<string | null>(null);
+  const [referralStatus, setReferralStatus] = useState<{
+    busy?: boolean;
+    message?: string;
+    ok?: boolean;
+  }>({});
   const router = useRouter();
+
+  useEffect(() => {
+    fetch("/api/referrals/claim", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d?.claimed && d?.code) {
+          setClaimedCode(d.code);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  async function applyReferralCode(raw: string): Promise<boolean> {
+    const clean = raw.trim().toUpperCase();
+    if (!clean) return true;
+    setReferralStatus({ busy: true });
+    try {
+      const res = await fetch("/api/referrals/claim", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ code: clean, method: "onboarding" }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setReferralStatus({
+          busy: false,
+          ok: false,
+          message: data.error || "Invalid referral code",
+        });
+        return false;
+      }
+      if (data.claimed && data.code) {
+        setClaimedCode(data.code);
+        setReferralStatus({
+          busy: false,
+          ok: true,
+          message: `Referral code ${data.code} applied`,
+        });
+        return true;
+      }
+      setReferralStatus({
+        busy: false,
+        ok: false,
+        message: data.reason || "Referral code is invalid or unavailable",
+      });
+      return false;
+    } catch {
+      setReferralStatus({
+        busy: false,
+        ok: false,
+        message: "Could not verify referral code",
+      });
+      return false;
+    }
+  }
 
   async function save() {
     if (!role) return;
     setLoading(true);
     setError("");
+    if (!claimedCode && referralCode.trim()) {
+      const ok = await applyReferralCode(referralCode);
+      if (!ok) {
+        setLoading(false);
+        return;
+      }
+    }
     const r = await fetch("/api/auth/set-role", {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -107,6 +176,57 @@ export default function ChooseRolePage() {
               Collaborate in real-time Mattermost channels, execute sprint cycles, and resolve project tasks.
             </p>
           </button>
+        </div>
+
+        <div className="mt-6 p-4 border border-[var(--hairline)] bg-[var(--surface)] rounded-[2px]">
+          {claimedCode ? (
+            <p className="text-xs text-[#2F5D46] font-medium flex items-center gap-1.5">
+              <CheckCircle2 size={14} />
+              Referral code <span className="font-mono font-bold">{claimedCode}</span> applied to your sign-up.
+            </p>
+          ) : (
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
+              <label
+                htmlFor="choose-role-referral"
+                className="text-xs font-mono uppercase tracking-wide text-[var(--ink)] flex items-center gap-1.5 shrink-0"
+              >
+                <Tag size={13} className="text-[var(--muted)]" />
+                Referral code <span className="text-[var(--muted)] lowercase font-normal">(optional)</span>
+              </label>
+              <div className="flex flex-1 gap-2">
+                <input
+                  id="choose-role-referral"
+                  value={referralCode}
+                  onChange={(e) => {
+                    setReferralCode(
+                      e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g, ""),
+                    );
+                    if (referralStatus.message) setReferralStatus({});
+                  }}
+                  maxLength={32}
+                  placeholder="e.g. IITBOMBAY"
+                  className="field font-mono uppercase tracking-wider text-xs py-1.5"
+                />
+                <button
+                  type="button"
+                  disabled={!referralCode.trim() || referralStatus.busy}
+                  onClick={() => void applyReferralCode(referralCode)}
+                  className="btn bg-[var(--base)] border-[var(--hairline)] hover:border-[var(--ink)] text-xs font-medium px-4 shrink-0 disabled:opacity-50"
+                >
+                  {referralStatus.busy ? "Checking…" : "Apply"}
+                </button>
+              </div>
+            </div>
+          )}
+          {referralStatus.message && !claimedCode && (
+            <p
+              className={`text-[11px] mt-1.5 ${
+                referralStatus.ok ? "text-[#2F5D46]" : "text-[#9C3826]"
+              }`}
+            >
+              {referralStatus.message}
+            </p>
+          )}
         </div>
 
         {error && (

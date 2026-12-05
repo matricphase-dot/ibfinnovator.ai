@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { requireUser } from "@/lib/supabase/server";
+import { supabaseAdmin } from "@/lib/supabase/admin";
 import { claimReferralCodeForUser } from "@/lib/referrals";
 import { checkRateLimit, rateLimitResponse } from "@/lib/rate-limit";
 
@@ -8,6 +9,28 @@ const bodySchema = z.object({
   code: z.string().trim().min(3).max(32),
   method: z.string().trim().max(32).optional(),
 });
+
+export async function GET() {
+  try {
+    const { user } = await requireUser();
+    const { data } = await supabaseAdmin
+      .from("referral_signups")
+      .select("code")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    return NextResponse.json({
+      claimed: Boolean(data?.code),
+      code: data?.code ?? null,
+    });
+  } catch (e: any) {
+    const message = e?.message || "Authentication required";
+    return NextResponse.json(
+      { error: message },
+      { status: message === "UNAUTHORIZED" ? 401 : 500 },
+    );
+  }
+}
 
 export async function POST(req: Request) {
   try {
