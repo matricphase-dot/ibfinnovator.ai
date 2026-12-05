@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { CheckCircle2, Loader2, Tag, X } from "lucide-react";
 import { getSupabaseBrowser } from "@/lib/supabase/browser";
 
@@ -54,7 +54,7 @@ export default function SignInPage() {
     reason?: string;
   }>({ checking: false });
 
-  function persistReferralCookie(code: string) {
+  const persistReferralCookie = useCallback((code: string) => {
     const clean = code.trim().toUpperCase();
     const opts = getSharedCookieOptions();
     const parts = [
@@ -66,38 +66,41 @@ export default function SignInPage() {
     if (opts.domain) parts.push(`domain=${opts.domain}`);
     if (opts.secure) parts.push("secure");
     document.cookie = parts.join("; ");
-  }
+  }, []);
 
-  async function validateReferral(raw: string) {
-    const clean = raw.trim().toUpperCase();
-    if (!clean) {
-      setReferralCheck({ checking: false });
-      persistReferralCookie("");
-      return null;
-    }
-    setReferralCheck({ checking: true });
-    try {
-      const res = await fetch(
-        `/api/referrals/validate?code=${encodeURIComponent(clean)}`,
-        { cache: "no-store" },
-      );
-      const data = await res.json().catch(() => ({}));
-      if (data?.valid) {
-        setReferralCheck({ checking: false, valid: true, label: data.label });
-        persistReferralCookie(clean);
-        return clean;
+  const validateReferral = useCallback(
+    async (raw: string) => {
+      const clean = raw.trim().toUpperCase();
+      if (!clean) {
+        setReferralCheck({ checking: false });
+        persistReferralCookie("");
+        return null;
       }
-      setReferralCheck({
-        checking: false,
-        valid: false,
-        reason: data?.reason || "Referral code is invalid or unavailable",
-      });
-      return null;
-    } catch {
-      setReferralCheck({ checking: false });
-      return null;
-    }
-  }
+      setReferralCheck({ checking: true });
+      try {
+        const res = await fetch(
+          `/api/referrals/validate?code=${encodeURIComponent(clean)}`,
+          { cache: "no-store" },
+        );
+        const data = await res.json().catch(() => ({}));
+        if (data?.valid) {
+          setReferralCheck({ checking: false, valid: true, label: data.label });
+          persistReferralCookie(clean);
+          return clean;
+        }
+        setReferralCheck({
+          checking: false,
+          valid: false,
+          reason: data?.reason || "Referral code is invalid or unavailable",
+        });
+        return null;
+      } catch {
+        setReferralCheck({ checking: false });
+        return null;
+      }
+    },
+    [persistReferralCookie],
+  );
 
   useEffect(() => {
     try {
@@ -129,7 +132,7 @@ export default function SignInPage() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [validateReferral]);
 
   async function oauth(provider: "google" | "linkedin_oidc") {
     setLoading(provider === "google" ? "google" : "linkedin");

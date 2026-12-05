@@ -54,7 +54,7 @@ function MarkdownPreview({ content }: { content: string }) {
   if (!content.trim()) {
     return (
       <p className="text-xs text-slate-500 italic py-2">
-        No description provided yet. Click "Write" to add details.
+        No description provided yet. Click &quot;Write&quot; to add details.
       </p>
     );
   }

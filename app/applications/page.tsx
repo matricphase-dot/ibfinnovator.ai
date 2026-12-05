@@ -135,12 +135,12 @@ export default function Applications() {
                 ? "Applications will appear when students express interest."
                 : "Explore matched projects and submit a thoughtful application."}
             </p>
-            <a
+            <Link
               href="/projects"
               className="btn btn-primary mt-5"
             >
               {founder ? "View projects" : "Find opportunities"}
-            </a>
+            </Link>
           </div>
         )}
       </div>

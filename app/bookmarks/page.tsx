@@ -1,6 +1,7 @@
 "use client";
 
 import AppShell from "@/components/AppShell";
+import Link from "next/link";
 import { Bookmark, FolderKanban, Loader2, Trash2, UserRound } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -139,9 +140,9 @@ export default function Page() {
             <p className="text-sm text-slate-600 mt-2">
               Use the bookmark button while exploring IBF.
             </p>
-            <a href="/projects" className="btn btn-primary mt-5">
+            <Link href="/projects" className="btn btn-primary mt-5">
               Start exploring
-            </a>
+            </Link>
           </div>
         )}
       </div>

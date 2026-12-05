@@ -1,5 +1,6 @@
 "use client";
 import AppShell from "@/components/AppShell";
+import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 import { Loader2, Plus, X } from "lucide-react";
 export default function NewProject() {
@@ -200,7 +201,7 @@ export default function NewProject() {
             </div>
             <div className="flex flex-wrap gap-2 mt-2">
               {skills.map((s) => (
-                <span className="pill bg-violet-50 text-violet-700">
+                <span key={s} className="pill bg-violet-50 text-violet-700">
                   {s}
                   <button
                     type="button"
@@ -248,12 +249,12 @@ export default function NewProject() {
           {error && (
             <div className="p-4 border border-red-400/20 bg-red-400/[.06] text-red-300 rounded-xl text-sm">
               <p>{error}</p>
-              <a
+              <Link
                 href="/projects"
                 className="inline-block mt-2 text-cyan-300 font-bold"
               >
                 Check published projects →
-              </a>
+              </Link>
             </div>
           )}
           <button

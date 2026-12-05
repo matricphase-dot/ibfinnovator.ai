@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { getSupabaseBrowser } from '@/lib/supabase/browser';
+import { APP_ORIGIN } from '@/lib/auth/domain';
 import {
   ArrowRight,
   CheckCircle2,
@@ -249,7 +250,7 @@ export default function Home() {
             </p>
 
             <div className="mt-10 flex flex-col gap-3.5 sm:flex-row sm:items-center">
-              <a href="/projects/new" className="btn-editorial">
+              <a href={`${APP_ORIGIN}/projects/new`} className="btn-editorial">
                 Post a project brief
               </a>
               <Link href="/projects" className="btn-ghost flex items-center gap-2">
@@ -575,7 +576,7 @@ export default function Home() {
                 ))}
               </ul>
               <div className="mt-8 pt-4">
-                <a href="/projects/new" className="btn-editorial text-sm">
+                <a href={`${APP_ORIGIN}/projects/new`} className="btn-editorial text-sm">
                   Post a founder brief
                 </a>
               </div>
@@ -735,18 +736,18 @@ export default function Home() {
               <p className="font-mono-eyebrow">Platform</p>
               <div className="mt-4 flex flex-col gap-2.5 text-sm text-[var(--muted)]">
                 <Link href="/projects" className="hover:text-[var(--ink)] transition">Projects</Link>
-                <a href="/chat" className="hover:text-[var(--ink)] transition">Team Chat</a>
-                <a href="/meetings" className="hover:text-[var(--ink)] transition">Meetings</a>
-                <a href="/your-issues" className="hover:text-[var(--ink)] transition">Issue Triage</a>
+                <a href={`${APP_ORIGIN}/chat`} className="hover:text-[var(--ink)] transition">Team Chat</a>
+                <a href={`${APP_ORIGIN}/meetings`} className="hover:text-[var(--ink)] transition">Meetings</a>
+                <a href={`${APP_ORIGIN}/your-issues`} className="hover:text-[var(--ink)] transition">Issue Triage</a>
               </div>
             </div>
 
             <div>
               <p className="font-mono-eyebrow">Workspaces</p>
               <div className="mt-4 flex flex-col gap-2.5 text-sm text-[var(--muted)]">
-                <a href="/dashboard" className="hover:text-[var(--ink)] transition">Milestone Tracking</a>
-                <a href="/projects/new" className="hover:text-[var(--ink)] transition">Post a Brief</a>
-                <a href="/auth/choose-role" className="hover:text-[var(--ink)] transition">Role Directory</a>
+                <a href={`${APP_ORIGIN}/dashboard`} className="hover:text-[var(--ink)] transition">Milestone Tracking</a>
+                <a href={`${APP_ORIGIN}/projects/new`} className="hover:text-[var(--ink)] transition">Post a Brief</a>
+                <a href={`${APP_ORIGIN}/auth/choose-role`} className="hover:text-[var(--ink)] transition">Role Directory</a>
                 <Link href="/help" className="hover:text-[var(--ink)] transition">Knowledge Base</Link>
               </div>
             </div>

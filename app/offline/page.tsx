@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Offline() {
   return (
     <main className="min-h-screen bg-slate-50 grid place-items-center p-6 text-center">
@@ -7,9 +9,9 @@ export default function Offline() {
         <p className="text-slate-500 mt-3">
           Reconnect to continue using live IBF collaboration features.
         </p>
-        <a href="/" className="btn btn-primary mt-6">
+        <Link href="/" className="btn btn-primary mt-6">
           Try again
-        </a>
+        </Link>
       </div>
     </main>
   );

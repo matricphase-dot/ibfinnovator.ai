@@ -1,6 +1,7 @@
 "use client";
 import NavBar from "@/components/NavBar";
 import ProjectCard from "@/components/ProjectCard";
+import { APP_ORIGIN } from "@/lib/auth/domain";
 import { Search, Plus, Loader2, FolderKanban } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -35,7 +36,7 @@ export default function Projects() {
                 Explore real projects published by the IBF founder community.
               </p>
             </div>
-            <a href="/projects/new" className="btn btn-primary md:ml-auto">
+            <a href={`${APP_ORIGIN}/projects/new`} className="btn btn-primary md:ml-auto">
               <Plus size={17} />
               Submit your project
             </a>
@@ -60,7 +61,7 @@ export default function Projects() {
             <b className="text-slate-900">{items.length}</b> open projects
           </p>
           <a
-            href="/projects/new"
+            href={`${APP_ORIGIN}/projects/new`}
             className="ml-auto text-xs text-cyan-700 hover:text-cyan-800 font-bold flex items-center gap-1"
           >
             <Plus size={14} />
@@ -104,7 +105,7 @@ export default function Projects() {
             <p className="text-sm text-slate-600 mt-2">
               Describe what you are building and the skills you need.
             </p>
-            <a href="/projects/new" className="btn btn-primary mt-6">
+            <a href={`${APP_ORIGIN}/projects/new`} className="btn btn-primary mt-6">
               <Plus size={16} />
               Submit project
             </a>

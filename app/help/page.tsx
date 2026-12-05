@@ -1,5 +1,6 @@
 "use client";
 import AppShell from "@/components/AppShell";
+import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
@@ -271,9 +272,9 @@ export default function Help() {
             <p className="text-sm text-slate-500 mt-2 leading-6">
               Ask founders and builders in the community room.
             </p>
-            <a href="/chat/general" className="audience-link">
+            <Link href="/chat/general" className="audience-link">
               Open community chat <ArrowRight size={14} />
-            </a>
+            </Link>
           </div>
           <div className="p-6 rounded-2xl border border-white/10 bg-white/[.02]">
             <Mail className="text-amber-300" />

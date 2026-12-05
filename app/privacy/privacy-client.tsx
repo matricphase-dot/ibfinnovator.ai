@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { APP_ORIGIN } from "@/lib/auth/domain";
 import {
   ArrowLeft,
   ArrowRight,
@@ -1768,10 +1769,10 @@ export default function PrivacyPolicyClient() {
                 <Link href="/projects" className="hover:text-[var(--ink)] transition">
                   Browse Projects
                 </Link>
-                <a href="/dashboard" className="hover:text-[var(--ink)] transition">
+                <a href={`${APP_ORIGIN}/dashboard`} className="hover:text-[var(--ink)] transition">
                   Milestone Tracking
                 </a>
-                <a href="/projects/new" className="hover:text-[var(--ink)] transition">
+                <a href={`${APP_ORIGIN}/projects/new`} className="hover:text-[var(--ink)] transition">
                   Post a Brief
                 </a>
                 <Link href="/help" className="hover:text-[var(--ink)] transition">
