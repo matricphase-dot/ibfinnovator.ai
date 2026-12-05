@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Loader2 } from "lucide-react";
+import { CheckCircle2, Loader2, Tag, X } from "lucide-react";
 import { getSupabaseBrowser } from "@/lib/supabase/browser";
 
 import {
@@ -47,6 +47,57 @@ export default function SignInPage() {
   const [loading, setLoading] = useState<"email" | "google" | "linkedin" | null>(null);
   const [error, setError] = useState("");
   const [referralRef, setReferralRef] = useState("");
+  const [referralCheck, setReferralCheck] = useState<{
+    checking: boolean;
+    valid?: boolean;
+    label?: string;
+    reason?: string;
+  }>({ checking: false });
+
+  function persistReferralCookie(code: string) {
+    const clean = code.trim().toUpperCase();
+    const opts = getSharedCookieOptions();
+    const parts = [
+      `${REFERRAL_COOKIE_NAME}=${encodeURIComponent(clean)}`,
+      `path=${opts.path}`,
+      clean ? "max-age=3600" : "max-age=0",
+      `samesite=${opts.sameSite}`,
+    ];
+    if (opts.domain) parts.push(`domain=${opts.domain}`);
+    if (opts.secure) parts.push("secure");
+    document.cookie = parts.join("; ");
+  }
+
+  async function validateReferral(raw: string) {
+    const clean = raw.trim().toUpperCase();
+    if (!clean) {
+      setReferralCheck({ checking: false });
+      persistReferralCookie("");
+      return null;
+    }
+    setReferralCheck({ checking: true });
+    try {
+      const res = await fetch(
+        `/api/referrals/validate?code=${encodeURIComponent(clean)}`,
+        { cache: "no-store" },
+      );
+      const data = await res.json().catch(() => ({}));
+      if (data?.valid) {
+        setReferralCheck({ checking: false, valid: true, label: data.label });
+        persistReferralCookie(clean);
+        return clean;
+      }
+      setReferralCheck({
+        checking: false,
+        valid: false,
+        reason: data?.reason || "Referral code is invalid or unavailable",
+      });
+      return null;
+    } catch {
+      setReferralCheck({ checking: false });
+      return null;
+    }
+  }
 
   useEffect(() => {
     try {
@@ -57,16 +108,7 @@ export default function SignInPage() {
       if (ref) {
         const clean = ref.trim().toUpperCase();
         setReferralRef(clean);
-        const opts = getSharedCookieOptions();
-        const parts = [
-          `${REFERRAL_COOKIE_NAME}=${encodeURIComponent(clean)}`,
-          `path=${opts.path}`,
-          "max-age=3600",
-          `samesite=${opts.sameSite}`,
-        ];
-        if (opts.domain) parts.push(`domain=${opts.domain}`);
-        if (opts.secure) parts.push("secure");
-        document.cookie = parts.join("; ");
+        void validateReferral(clean);
       }
     } catch {}
 
@@ -93,6 +135,16 @@ export default function SignInPage() {
     setLoading(provider === "google" ? "google" : "linkedin");
     setError("");
     try {
+      const cleanRef = referralRef.trim().toUpperCase();
+      let activeRef: string | null = null;
+      if (cleanRef) {
+        activeRef = await validateReferral(cleanRef);
+        if (!activeRef) {
+          setError("Please fix or clear the referral code before continuing.");
+          setLoading(null);
+          return;
+        }
+      }
       const explicitNext = getExplicitNext();
       persistNextCookie(explicitNext);
       const { data, error } = await getSupabaseBrowser().auth.signInWithOAuth({
@@ -101,7 +153,7 @@ export default function SignInPage() {
           redirectTo: buildAuthCallbackUrl(
             window.location.origin,
             explicitNext,
-            referralRef || null,
+            activeRef,
           ),
         },
       });
@@ -201,7 +253,73 @@ export default function SignInPage() {
             Access your projects, team workspace, and milestone credentials.
           </p>
 
-          <div className="grid grid-cols-2 gap-3 mt-6">
+          <div className="mt-5 p-3 rounded-[2px] border border-[var(--hairline)] bg-[var(--base)]/70">
+            <div className="flex items-center justify-between">
+              <label
+                htmlFor="signin-referral"
+                className="block text-[11px] font-mono font-medium tracking-wide uppercase text-[var(--ink)]"
+              >
+                Referral code{" "}
+                <span className="text-[var(--muted)] lowercase font-normal">
+                  (optional · new sign-ups)
+                </span>
+              </label>
+              {referralRef && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setReferralRef("");
+                    setReferralCheck({ checking: false });
+                    persistReferralCookie("");
+                  }}
+                  className="inline-flex items-center gap-0.5 text-[11px] text-[var(--muted)] hover:text-[var(--ink)]"
+                >
+                  <X size={11} /> Clear
+                </button>
+              )}
+            </div>
+            <div className="relative mt-1.5">
+              <input
+                id="signin-referral"
+                name="referral_code"
+                value={referralRef}
+                onChange={(e) => {
+                  const val = e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+                  setReferralRef(val);
+                  if (!val) {
+                    setReferralCheck({ checking: false });
+                    persistReferralCookie("");
+                  } else {
+                    setReferralCheck({ checking: false });
+                  }
+                }}
+                onBlur={() => {
+                  if (referralRef.trim()) void validateReferral(referralRef);
+                }}
+                maxLength={32}
+                placeholder="e.g. IITBOMBAY"
+                className="field font-mono uppercase tracking-wider pr-8 text-xs"
+              />
+              <Tag
+                size={14}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--muted)] pointer-events-none"
+              />
+            </div>
+            {referralCheck.checking && (
+              <p className="text-[11px] text-[var(--muted)] mt-1">Checking referral code…</p>
+            )}
+            {!referralCheck.checking && referralCheck.valid && (
+              <p className="text-[11px] text-[#2F5D46] mt-1 flex items-center gap-1 font-medium">
+                <CheckCircle2 size={12} />
+                Applied{referralCheck.label ? `: ${referralCheck.label}` : ""}
+              </p>
+            )}
+            {!referralCheck.checking && referralCheck.valid === false && referralCheck.reason && (
+              <p className="text-[11px] text-[#9C3826] mt-1">{referralCheck.reason}</p>
+            )}
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 mt-4">
             <button
               type="button"
               onClick={() => oauth("google")}
