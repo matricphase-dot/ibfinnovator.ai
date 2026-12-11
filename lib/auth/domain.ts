@@ -13,6 +13,11 @@ export const MARKETING_ORIGIN = IS_PROD
   ? "https://innovators-global.com"
   : (process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000");
 
+/** Canonical SEO origin matching the live production host (apex redirects 308 -> www). */
+export const CANONICAL_ORIGIN = IS_PROD
+  ? "https://www.innovators-global.com"
+  : (process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000");
+
 export const APP_ORIGIN = IS_PROD
   ? "https://app.innovators-global.com"
   : (process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000");

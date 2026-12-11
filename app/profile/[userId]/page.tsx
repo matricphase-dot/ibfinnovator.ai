@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import ProfileView from "@/components/ProfileView";
 import { supabasePublic } from "@/lib/supabase/public";
-const base = "https://innovators-global.com";
+import { CANONICAL_ORIGIN } from "@/lib/auth/domain";
+const base = CANONICAL_ORIGIN;
 async function getProfile(userId: string) {
   const { data } = await supabasePublic
     .from("profiles")

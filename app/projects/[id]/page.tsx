@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { supabasePublic } from "@/lib/supabase/public";
 import ProjectDetailClient from "@/components/ProjectDetailClient";
-const base = "https://innovators-global.com";
+import { CANONICAL_ORIGIN } from "@/lib/auth/domain";
+const base = CANONICAL_ORIGIN;
 async function getProject(id: string) {
   // ROOT FIX: surface RLS/DB errors instead of swallowing (was: double-fetch + fake metadata).
   const { data, error } = await supabasePublic

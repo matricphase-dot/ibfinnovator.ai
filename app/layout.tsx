@@ -5,53 +5,73 @@ import { Analytics } from "@vercel/analytics/next";
 import ServiceWorkerRegistration from "@/components/ServiceWorkerRegistration";
 import ThemeSync from "@/components/ThemeSync";
 
+const SITE_URL = "https://www.innovators-global.com";
+
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://www.innovators-global.com/#organization",
+      "@id": `${SITE_URL}/#organization`,
       name: "Innovator Bridge Foundry",
-      alternateName: "IBF",
-      url: "https://www.innovators-global.com",
+      alternateName: ["IBF", "Innovator Bridge Foundry, Inc.", "The Innovators"],
+      url: SITE_URL,
+      logo: `${SITE_URL}/icons/icon-512.png`,
       email: "hello@innovators-global.com",
       description:
-        "Innovator Bridge Foundry (IBF) connects early-stage venture founders with ambitious student engineers, researchers, and designers.",
+        "Innovator Bridge Foundry (IBF), founded by Siddhesh Wagh and Aditya Mehra, connects early-stage venture founders with ambitious student engineers, researchers, and designers.",
       founder: [
-        {
-          "@type": "Person",
-          name: "Siddhesh Wagh",
-          jobTitle: "Founder",
-        },
-        {
-          "@type": "Person",
-          name: "Aditya Mehra",
-          jobTitle: "Founder",
-        },
+        { "@id": `${SITE_URL}/#siddhesh-wagh` },
+        { "@id": `${SITE_URL}/#aditya-mehra` },
       ],
     },
     {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#siddhesh-wagh`,
+      name: "Siddhesh Wagh",
+      jobTitle: "Founder",
+      description: "Founder of Innovator Bridge Foundry (IBF).",
+      worksFor: { "@id": `${SITE_URL}/#organization` },
+      affiliation: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#aditya-mehra`,
+      name: "Aditya Mehra",
+      jobTitle: "Founder",
+      description: "Founder of Innovator Bridge Foundry (IBF).",
+      worksFor: { "@id": `${SITE_URL}/#organization` },
+      affiliation: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
       "@type": "WebSite",
-      "@id": "https://www.innovators-global.com/#website",
-      url: "https://www.innovators-global.com",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
       name: "IBF – Innovator Bridge Foundry",
-      publisher: { "@id": "https://www.innovators-global.com/#organization" },
+      description:
+        "Siddhesh Wagh and Aditya Mehra are the founders of Innovator Bridge Foundry (IBF), connecting early-stage founders with student builders and researchers.",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      creator: [
+        { "@id": `${SITE_URL}/#siddhesh-wagh` },
+        { "@id": `${SITE_URL}/#aditya-mehra` },
+      ],
     },
   ],
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.innovators-global.com"),
+  metadataBase: new URL(SITE_URL),
   manifest: "/manifest.json",
   title: {
     default: "IBF — Innovator Bridge Foundry | Build what matters, together",
     template: "%s · IBF",
   },
   description:
-    "Innovator Bridge Foundry (IBF), founded by Siddhesh Wagh and Aditya Mehra, connects early-stage founders with student builders and researchers.",
+    "Siddhesh Wagh and Aditya Mehra are the founders of Innovator Bridge Foundry (IBF), connecting early-stage founders with student builders and researchers.",
   keywords: [
     "Innovator Bridge Foundry",
     "IBF",
+    "Founders of Innovator Bridge Foundry",
     "Siddhesh Wagh",
     "Aditya Mehra",
     "startup collaboration",
@@ -65,10 +85,16 @@ export const metadata: Metadata = {
   openGraph: {
     title: "IBF — Innovator Bridge Foundry",
     description:
-      "Founded by Siddhesh Wagh and Aditya Mehra. Connecting early-stage founders with ambitious builders and researchers.",
-    url: "https://www.innovators-global.com",
+      "Siddhesh Wagh and Aditya Mehra are the founders of Innovator Bridge Foundry (IBF), connecting early-stage founders with ambitious builders and researchers.",
+    url: SITE_URL,
     siteName: "IBF – Innovator Bridge Foundry",
     type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "IBF — Innovator Bridge Foundry",
+    description:
+      "Siddhesh Wagh and Aditya Mehra are the founders of Innovator Bridge Foundry (IBF), connecting early-stage founders with ambitious builders and researchers.",
   },
 };
 

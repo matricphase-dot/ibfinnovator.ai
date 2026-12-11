@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
 import { supabasePublic } from "@/lib/supabase/public";
-import { MARKETING_ORIGIN } from "@/lib/auth/domain";
+import { CANONICAL_ORIGIN } from "@/lib/auth/domain";
 
-const base = MARKETING_ORIGIN;
+const base = CANONICAL_ORIGIN;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const fixed: MetadataRoute.Sitemap = [

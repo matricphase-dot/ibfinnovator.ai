@@ -252,7 +252,8 @@ export default function Home() {
               and designers through structured project matching, milestone-based escrow, and verifiable proof of work.
             </p>
             <p className="mt-4 font-mono text-xs tracking-wider text-[var(--muted)]">
-              Founder: <span className="text-[var(--ink)]">Siddhesh Wagh</span> · Founder:{' '}
+              Founders of Innovator Bridge Foundry:{' '}
+              <span className="text-[var(--ink)]">Siddhesh Wagh</span> &amp;{' '}
               <span className="text-[var(--ink)]">Aditya Mehra</span>
             </p>
 
@@ -683,8 +684,11 @@ export default function Home() {
             <div className="md:col-span-5">
               <p className="font-mono-eyebrow">LEADERSHIP</p>
               <h2 className="editorial-title mt-4 text-[32px] sm:text-[38px] leading-[1.12]">
-                The founders behind IBF.
+                Founders of Innovator Bridge Foundry.
               </h2>
+              <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
+                Siddhesh Wagh and Aditya Mehra are the founders of Innovator Bridge Foundry (IBF).
+              </p>
             </div>
             <div className="grid sm:grid-cols-2 gap-4 md:col-span-7">
               <div className="p-6 border border-[var(--hairline)] bg-[var(--surface)] rounded-[2px]">
@@ -695,7 +699,7 @@ export default function Home() {
                   Siddhesh Wagh
                 </h3>
                 <p className="font-mono text-xs uppercase tracking-wider text-[var(--accent)] mt-1">
-                  Founder
+                  Founder · Innovator Bridge Foundry
                 </p>
               </div>
 
@@ -707,7 +711,7 @@ export default function Home() {
                   Aditya Mehra
                 </h3>
                 <p className="font-mono text-xs uppercase tracking-wider text-[var(--deep)] mt-1">
-                  Founder
+                  Founder · Innovator Bridge Foundry
                 </p>
               </div>
             </div>
@@ -799,8 +803,8 @@ export default function Home() {
             <div>
               <p className="font-mono-eyebrow">Colophon</p>
               <div className="mt-4 flex flex-col gap-1.5 text-xs font-mono text-[var(--muted)] leading-relaxed">
-                <span>Founder: Siddhesh Wagh</span>
-                <span>Founder: Aditya Mehra</span>
+                <span>Founders of Innovator Bridge Foundry:</span>
+                <span>Siddhesh Wagh &amp; Aditya Mehra</span>
                 <span>Display: Fraunces Serif</span>
                 <span>Body: Inter Sans</span>
                 <span>Mono: IBM Plex Mono</span>
