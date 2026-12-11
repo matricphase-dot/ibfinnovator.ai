@@ -670,6 +670,43 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Founders */}
+        <section className="editorial-section border-b border-[var(--hairline)]">
+          <div className="editorial-wrap grid gap-10 md:grid-cols-12 md:items-center md:gap-16">
+            <div className="md:col-span-5">
+              <p className="font-mono-eyebrow">LEADERSHIP</p>
+              <h2 className="editorial-title mt-4 text-[32px] sm:text-[38px] leading-[1.12]">
+                The founders behind IBF.
+              </h2>
+            </div>
+            <div className="grid sm:grid-cols-2 gap-4 md:col-span-7">
+              <div className="p-6 border border-[var(--hairline)] bg-[var(--surface)] rounded-[2px]">
+                <div className="w-10 h-10 rounded-[2px] bg-[var(--base)] border border-[var(--hairline)] flex items-center justify-center font-display font-medium text-[var(--ink)] text-sm">
+                  SW
+                </div>
+                <h3 className="font-display font-medium text-xl text-[var(--ink)] mt-4">
+                  Siddhesh Wagh
+                </h3>
+                <p className="font-mono text-xs uppercase tracking-wider text-[var(--accent)] mt-1">
+                  Founder
+                </p>
+              </div>
+
+              <div className="p-6 border border-[var(--hairline)] bg-[var(--surface)] rounded-[2px]">
+                <div className="w-10 h-10 rounded-[2px] bg-[var(--base)] border border-[var(--hairline)] flex items-center justify-center font-display font-medium text-[var(--ink)] text-sm">
+                  AM
+                </div>
+                <h3 className="font-display font-medium text-xl text-[var(--ink)] mt-4">
+                  Aditya Mehra
+                </h3>
+                <p className="font-mono text-xs uppercase tracking-wider text-[var(--deep)] mt-1">
+                  Co-Founder
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Asymmetric Closing Section (Replacing centered AI template) */}
         <section className="editorial-section bg-[var(--surface)]">
           <div className="editorial-wrap grid md:grid-cols-12 gap-10 items-center">
@@ -755,6 +792,8 @@ export default function Home() {
             <div>
               <p className="font-mono-eyebrow">Colophon</p>
               <div className="mt-4 flex flex-col gap-1.5 text-xs font-mono text-[var(--muted)] leading-relaxed">
+                <span>Founder: Siddhesh Wagh</span>
+                <span>Co-Founder: Aditya Mehra</span>
                 <span>Display: Fraunces Serif</span>
                 <span>Body: Inter Sans</span>
                 <span>Mono: IBM Plex Mono</span>
