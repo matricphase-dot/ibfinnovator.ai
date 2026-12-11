@@ -213,6 +213,9 @@ export default function Home() {
               <Link className="font-mono-eyebrow hover:text-[var(--ink)] transition" href="#workspace">
                 Workspace
               </Link>
+              <Link className="font-mono-eyebrow hover:text-[var(--ink)] transition" href="#leadership">
+                Founders
+              </Link>
               <a className="font-mono-eyebrow hover:text-[var(--ink)] transition" href="/dashboard">
                 Dashboard
               </a>
@@ -247,6 +250,10 @@ export default function Home() {
             <p className="mt-7 max-w-[620px] text-[17px] sm:text-[19px] leading-[1.7] text-[var(--muted)]">
               IBF bridges early-stage venture founders with ambitious student engineers, researchers,
               and designers through structured project matching, milestone-based escrow, and verifiable proof of work.
+            </p>
+            <p className="mt-4 font-mono text-xs tracking-wider text-[var(--muted)]">
+              Founder: <span className="text-[var(--ink)]">Siddhesh Wagh</span> · Co-Founder:{' '}
+              <span className="text-[var(--ink)]">Aditya Mehra</span>
             </p>
 
             <div className="mt-10 flex flex-col gap-3.5 sm:flex-row sm:items-center">
@@ -671,7 +678,7 @@ export default function Home() {
         </section>
 
         {/* Founders */}
-        <section className="editorial-section border-b border-[var(--hairline)]">
+        <section id="leadership" className="editorial-section border-b border-[var(--hairline)]">
           <div className="editorial-wrap grid gap-10 md:grid-cols-12 md:items-center md:gap-16">
             <div className="md:col-span-5">
               <p className="font-mono-eyebrow">LEADERSHIP</p>

@@ -10,10 +10,10 @@ const organizationJsonLd = {
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://innovators-global.com/#organization",
+      "@id": "https://www.innovators-global.com/#organization",
       name: "Innovator Bridge Foundry",
       alternateName: "IBF",
-      url: "https://innovators-global.com",
+      url: "https://www.innovators-global.com",
       email: "hello@innovators-global.com",
       description:
         "Innovator Bridge Foundry (IBF) connects early-stage venture founders with ambitious student engineers, researchers, and designers.",
@@ -32,16 +32,16 @@ const organizationJsonLd = {
     },
     {
       "@type": "WebSite",
-      "@id": "https://innovators-global.com/#website",
-      url: "https://innovators-global.com",
+      "@id": "https://www.innovators-global.com/#website",
+      url: "https://www.innovators-global.com",
       name: "IBF – Innovator Bridge Foundry",
-      publisher: { "@id": "https://innovators-global.com/#organization" },
+      publisher: { "@id": "https://www.innovators-global.com/#organization" },
     },
   ],
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://innovators-global.com"),
+  metadataBase: new URL("https://www.innovators-global.com"),
   manifest: "/manifest.json",
   title: {
     default: "IBF — Innovator Bridge Foundry | Build what matters, together",
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     title: "IBF — Innovator Bridge Foundry",
     description:
       "Founded by Siddhesh Wagh and co-founded by Aditya Mehra. Connecting early-stage founders with ambitious builders and researchers.",
-    url: "https://innovators-global.com",
+    url: "https://www.innovators-global.com",
     siteName: "IBF – Innovator Bridge Foundry",
     type: "website",
   },
