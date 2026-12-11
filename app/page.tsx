@@ -251,11 +251,19 @@ export default function Home() {
               IBF bridges early-stage venture founders with ambitious student engineers, researchers,
               and designers through structured project matching, milestone-based escrow, and verifiable proof of work.
             </p>
-            <p className="mt-4 font-mono text-xs tracking-wider text-[var(--muted)]">
-              Founders of Innovator Bridge Foundry:{' '}
-              <span className="text-[var(--ink)]">Siddhesh Wagh</span> &amp;{' '}
-              <span className="text-[var(--ink)]">Aditya Mehra</span>
-            </p>
+            <div className="mt-6 inline-flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-[2px] border border-[var(--hairline)] bg-[var(--surface)] px-4 py-2.5 text-sm">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--muted)]">
+                Founders of Innovator Bridge Foundry
+              </span>
+              <span className="text-[var(--hairline)]" aria-hidden="true">·</span>
+              <a href="#leadership" className="font-medium text-[var(--ink)] hover:text-[var(--accent)] transition">
+                Siddhesh Wagh
+              </a>
+              <span className="text-[var(--muted)]">&amp;</span>
+              <a href="#leadership" className="font-medium text-[var(--ink)] hover:text-[var(--accent)] transition">
+                Aditya Mehra
+              </a>
+            </div>
 
             <div className="mt-10 flex flex-col gap-3.5 sm:flex-row sm:items-center">
               <a href={`${APP_ORIGIN}/projects/new`} className="btn-editorial">

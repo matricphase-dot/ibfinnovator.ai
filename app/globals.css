@@ -403,6 +403,7 @@ html[data-theme="dark"] {
   --ibf-text-secondary: #94a3b8;
   --ibf-text-muted: #64748b;
   --bg: #090e1a;
+  --base: #090e1a;
   --surface: #0f172a;
   --surface-2: #162033;
   --ink: #f1f5f9;
