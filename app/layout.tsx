@@ -26,7 +26,7 @@ const organizationJsonLd = {
         {
           "@type": "Person",
           name: "Aditya Mehra",
-          jobTitle: "Co-Founder",
+          jobTitle: "Founder",
         },
       ],
     },
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     template: "%s · IBF",
   },
   description:
-    "Innovator Bridge Foundry (IBF), founded by Siddhesh Wagh and co-founded by Aditya Mehra, connects early-stage founders with student builders and researchers.",
+    "Innovator Bridge Foundry (IBF), founded by Siddhesh Wagh and Aditya Mehra, connects early-stage founders with student builders and researchers.",
   keywords: [
     "Innovator Bridge Foundry",
     "IBF",
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     "startup collaboration",
   ],
   authors: [{ name: "Siddhesh Wagh" }, { name: "Aditya Mehra" }],
-  creator: "Siddhesh Wagh",
+  creator: "Siddhesh Wagh, Aditya Mehra",
   publisher: "Innovator Bridge Foundry",
   alternates: {
     canonical: "/",
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "IBF — Innovator Bridge Foundry",
     description:
-      "Founded by Siddhesh Wagh and co-founded by Aditya Mehra. Connecting early-stage founders with ambitious builders and researchers.",
+      "Founded by Siddhesh Wagh and Aditya Mehra. Connecting early-stage founders with ambitious builders and researchers.",
     url: "https://www.innovators-global.com",
     siteName: "IBF – Innovator Bridge Foundry",
     type: "website",

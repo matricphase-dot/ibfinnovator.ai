@@ -252,7 +252,7 @@ export default function Home() {
               and designers through structured project matching, milestone-based escrow, and verifiable proof of work.
             </p>
             <p className="mt-4 font-mono text-xs tracking-wider text-[var(--muted)]">
-              Founder: <span className="text-[var(--ink)]">Siddhesh Wagh</span> · Co-Founder:{' '}
+              Founders: <span className="text-[var(--ink)]">Siddhesh Wagh</span> ·{' '}
               <span className="text-[var(--ink)]">Aditya Mehra</span>
             </p>
 
@@ -707,7 +707,7 @@ export default function Home() {
                   Aditya Mehra
                 </h3>
                 <p className="font-mono text-xs uppercase tracking-wider text-[var(--deep)] mt-1">
-                  Co-Founder
+                  Founder
                 </p>
               </div>
             </div>
@@ -800,7 +800,7 @@ export default function Home() {
               <p className="font-mono-eyebrow">Colophon</p>
               <div className="mt-4 flex flex-col gap-1.5 text-xs font-mono text-[var(--muted)] leading-relaxed">
                 <span>Founder: Siddhesh Wagh</span>
-                <span>Co-Founder: Aditya Mehra</span>
+                <span>Founder: Aditya Mehra</span>
                 <span>Display: Fraunces Serif</span>
                 <span>Body: Inter Sans</span>
                 <span>Mono: IBM Plex Mono</span>
