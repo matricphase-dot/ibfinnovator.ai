@@ -252,7 +252,7 @@ export default function Home() {
               and designers through structured project matching, milestone-based escrow, and verifiable proof of work.
             </p>
             <p className="mt-4 font-mono text-xs tracking-wider text-[var(--muted)]">
-              Founders: <span className="text-[var(--ink)]">Siddhesh Wagh</span> ·{' '}
+              Founder: <span className="text-[var(--ink)]">Siddhesh Wagh</span> · Founder:{' '}
               <span className="text-[var(--ink)]">Aditya Mehra</span>
             </p>
 
