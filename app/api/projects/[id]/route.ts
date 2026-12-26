@@ -27,14 +27,14 @@ export async function GET(
   const { data, error } = await s
     .from("projects")
     .select(
-      "*,founder:profiles!founder_id(id,name,avatar_url,bio,company,average_rating,endorsement_count),milestones(*)",
+      "id,title,description,domain,stage,problem_statement,solution_overview,engagement_type,commitment_hours,duration_weeks,status,required_skills,attachments,founder_id,created_at,founder:profiles!founder_id(id,name,avatar_url,bio,company,average_rating,endorsement_count),milestones(id,title,status,due_date,sort_order)",
     )
     .eq("id", id)
     .single();
   if (error)
     return NextResponse.json(
       {
-        error: error.code === "PGRST116" ? "Project not found" : error.message,
+        error: error.code === "PGRST116" ? "Project not found" : "Failed to load project",
       },
       { status: error.code === "PGRST116" ? 404 : 500 },
     );

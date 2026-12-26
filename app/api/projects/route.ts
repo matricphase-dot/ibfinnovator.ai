@@ -26,9 +26,13 @@ export async function GET(req: NextRequest) {
 
     let query = s
       .from("projects")
-      .select("*,founder:profiles!founder_id(id,name,avatar_url,average_rating)", {
-        count: "exact",
-      })
+      .select(
+        "id,title,description,domain,stage,required_skills,commitment_hours,duration_weeks,engagement_type,status,created_at,founder:profiles!founder_id(id,name,avatar_url,average_rating)",
+        {
+          count: "exact",
+        },
+      )
+      .eq("status", "OPEN")
       .order("created_at", { ascending: false });
 
     if (cleanQ) {
@@ -42,9 +46,9 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: "Failed to fetch projects" }, { status: 500 });
     }
     return NextResponse.json({ projects: data || [], total: count || 0 });
-  } catch (err: any) {
+  } catch {
     return NextResponse.json(
-      { error: err?.message || "Internal server error" },
+      { error: "Internal server error" },
       { status: 500 },
     );
   }

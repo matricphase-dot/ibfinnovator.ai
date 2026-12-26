@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { supabasePublic } from "@/lib/supabase/public";
+import { supabaseAdmin } from "@/lib/supabase/admin";
 
 export async function GET(
   _: Request,
@@ -11,7 +11,7 @@ export async function GET(
     return NextResponse.json({ error: "Missing verification code" }, { status: 400 });
   }
 
-  const { data, error } = await supabasePublic
+  const { data, error } = await supabaseAdmin
     .from("certificates")
     .select(
       "id, role_title, started_at, completed_at, verification_code, created_at, receiver:profiles!receiver_id(id, name, full_name, username), issuer:profiles!issued_by(id, name, full_name, company), project:projects(id, title, domain)",

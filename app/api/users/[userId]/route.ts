@@ -34,12 +34,16 @@ export async function GET(
       .order("created_at", { ascending: false }),
     s
       .from("user_badges")
-      .select("*,badge:badge_definitions(*),project:projects(id,title)")
+      .select(
+        "id,badge_id,project_id,created_at,badge:badge_definitions(id,name,description,icon,category),project:projects(id,title)",
+      )
       .eq("receiver_id", userId)
       .order("created_at", { ascending: false }),
     s
       .from("certificates")
-      .select("*,project:projects(id,title),issuer:profiles!issued_by(id,name)")
+      .select(
+        "id,role_title,started_at,completed_at,created_at,project:projects(id,title),issuer:profiles!issued_by(id,name)",
+      )
       .eq("receiver_id", userId)
       .order("created_at", { ascending: false }),
   ]);
